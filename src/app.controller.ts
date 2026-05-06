@@ -1,0 +1,17 @@
+import { Controller, Get } from '@nestjs/common';
+import { AppService } from '@/app.service';
+
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+  @Get('/health')
+  async health() {
+    return this.appService.health();
+  }
+
+  @Get('/')
+  welcome(): { message: string; version: string } {
+    return this.appService.welcome();
+  }
+}

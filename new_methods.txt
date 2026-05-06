@@ -1,0 +1,38 @@
+  async restoreStudent(studentId: string, companyId: string) {
+    const student = await this.prisma.studentProfile.findUnique({
+      where: { id: studentId },
+    });
+
+    if (!student || student.companyId !== companyId) {
+      throw new NotFoundException('Student not found');
+    }
+
+    if (student.isActive) {
+      throw new ConflictException('Student is already active');
+    }
+
+    return this.prisma.studentProfile.update({
+      where: { id: studentId },
+      data: {
+        isActive: true,
+        deletedAt: null,
+        deletionReason: null,
+      },
+    });
+  }
+
+  async getDeletedStudents(companyId: string, skip = 0, take = 10) {
+    return this.prisma.studentProfile.findMany({
+      where: {
+        companyId,
+        isActive: false,
+      },
+      include: {
+        user: true,
+      },
+      skip,
+      take,
+      orderBy: { deletedAt: 'desc' },
+    });
+  }
+}

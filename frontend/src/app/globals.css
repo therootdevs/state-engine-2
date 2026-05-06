@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --erp-royale-blue: #15296e;
+  --erp-royale-blue-deep: #0b1a53;
+  --erp-active-orange: #ff7a00;
+}
+
+* {
+  @apply scroll-smooth;
+}
+
+html {
+  @apply bg-slate-50;
+  font-family: 'Google Sans', 'Product Sans', 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  @apply text-neutral-900;
+  font-family: 'Google Sans', 'Product Sans', 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(21, 41, 110, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(255, 122, 0, 0.1), transparent 40%),
+    linear-gradient(180deg, #f8faff 0%, #f2f5ff 100%);
+}
+
+.erp-main {
+  transition: padding-left 0.3s ease;
+}
+
+.erp-page-shell {
+  min-height: 100vh;
+  padding: 5.25rem 1rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .erp-has-sidebar .erp-main {
+    padding-left: var(--erp-sidebar-width, 16rem);
+  }
+
+  .erp-page-shell {
+    padding: 1.5rem;
+  }
+}
+
+/* Smooth transitions */
+@layer components {
+  .fade-in {
+    @apply animate-fade-in;
+  }
+
+  .transition-smooth {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+/* Custom animations */
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9c0d4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7f89a6;
+}
+
+/* Form elements */
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none;
+}

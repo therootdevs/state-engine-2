@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": true,
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "plugins": []
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "frontend",
+    "src/app/**/*",
+    "src/components/**/*",
+    "next-env.d.ts",
+    "**/*.spec.ts"
+  ]
+}

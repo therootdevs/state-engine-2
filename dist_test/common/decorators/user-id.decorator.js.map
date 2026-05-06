@@ -1,0 +1,1 @@
+{"version":3,"file":"user-id.decorator.js","sourceRoot":"","sources":["../../../src/common/decorators/user-id.decorator.ts"],"names":[],"mappings":";;;AAAA,2CAAwE;AAE3D,QAAA,SAAS,GAAG,IAAA,6BAAoB,EAC3C,CAAC,IAAa,EAAE,GAAqB,EAAE,EAAE;IACvC,MAAM,OAAO,GAAG,GAAG,CAAC,YAAY,EAAE,CAAC,UAAU,EAAE,CAAC;IAChD,OAAO,OAAO,CAAC,IAAI,EAAE,EAAE,IAAI,IAAI,CAAC;AAClC,CAAC,CACF,CAAC"}

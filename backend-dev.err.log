@@ -1,0 +1,3035 @@
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:54:55.935Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:54:57.585Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:54:57.606Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:54:58.897Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:24:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:54:58.910Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:00.217Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:00.234Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:01.833Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:01.847Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:02.903Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:02.918Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:04.137Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:04.166Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:05.329Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:05.343Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:06.605Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:06.689Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:08.164Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:08.174Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:09.205Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:09.217Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:10.226Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:10.243Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:11.622Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:11.635Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:13.244Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:13.262Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:15.952Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:15.963Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:17.177Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:17.188Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:18.524Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:25:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:55:18.533Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:26.380Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:26.393Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:27.492Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:27.502Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:28 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:28 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:28.779Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:28 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:28 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:28.792Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:30 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:29.999Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:30 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:30 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:30.013Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:31.126Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:31.137Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:32 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:32 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:32.202Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:32 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:32 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:32.212Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:33.377Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:33.389Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:34.419Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:34.430Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:35.827Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:35.843Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:36.909Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:36.922Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:38.262Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:38.271Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:39.399Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:39.408Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:40.980Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:40.988Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:42.399Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:42.409Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:44.000Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:44.009Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:45.795Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:45.806Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:47.454Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:47.463Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:48.816Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:48.827Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:50.521Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:50.528Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:52.206Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:52.234Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:56 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:56 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:56.215Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:56 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:56 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:56.227Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:57.784Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:57.795Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:59 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:59 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:59.364Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:59 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:26:59 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:56:59.373Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:00.845Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:00.854Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:02.839Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:02.852Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:04.402Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:04.413Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:05.806Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:05.818Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:07.184Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:07.192Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:08.564Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:08.575Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:09.876Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:09.889Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:11.307Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:11.316Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:12.664Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:12.677Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:14.038Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:14.046Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:15.324Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:15.333Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:16 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:16 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:16.553Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:16 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:16 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:16.568Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:17.933Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:17 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:17.944Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:19 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:19 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:19.188Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:19 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:19 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:19.198Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:20.457Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:20.469Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:22 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:22 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:22.165Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:22 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:22 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:22.175Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:23.496Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:23.507Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:24 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:24 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:24.777Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:24 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:24 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:24.788Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:26.295Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:26.306Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:27.606Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:27 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:27.617Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:29.940Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:29.951Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:36.342Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:36.375Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:38.312Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:38 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:38.323Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:39.855Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:39.864Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:41 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:41 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:41.465Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:41 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:41 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:41.476Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:43 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:43 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:43.529Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:43 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:43 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:43.541Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:48.617Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:48.628Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:50.422Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:50.433Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:51.985Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:51.995Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:53.298Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:53.307Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:54.688Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:54.698Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:55.996Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:56 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:56 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:56.006Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:57.280Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:57.290Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:58.591Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:27:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:57:58.603Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:00.335Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:00.344Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:01.718Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:01.728Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:03.434Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:03.444Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:04.849Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:04.857Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:06.320Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:06.346Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:07.981Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:07 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:07.994Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:09.768Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:09 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:09.780Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:11.331Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:11 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:11.339Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:13.071Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3656  - [39m05/05/2026, 2:28:13 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T08:58:13.081Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:42.003Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:42.039Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:45.388Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:45.400Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:47.885Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:47.901Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:49 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:49.997Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:50.089Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:52.397Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:33:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:03:52.412Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:34:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:34:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:04:00.138Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:34:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:34:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:04:00.150Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:05.772Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:05 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:05.805Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:08.285Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:08 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:08.314Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:10.786Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:10 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:10.802Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:12.720Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:12 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:12.736Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:14.403Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:14.417Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:15.955Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:15 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:15.969Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:18.359Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:18 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:18.370Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:20.764Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:20 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:20.774Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:23.180Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:23 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:23.282Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:26.251Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:26 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:26.354Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:29.185Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:29.199Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:30 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:30 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:30.946Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:31.259Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:33.725Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:33 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:33.735Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:35.856Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:35 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:35.914Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:37 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:37 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:37.960Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:37 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:37 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:37.976Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:40.254Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:40 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:40.266Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:42.591Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:42 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:42.613Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:44.204Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:44.214Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:45.841Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:45 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:45.852Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:47.423Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:47.434Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:48.916Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:48 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:48.926Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:50.277Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:50 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:50.287Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:51.790Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:51 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:51.801Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:53.043Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:53.052Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:54.307Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:54 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:54.318Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:55.894Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:55 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:55.905Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:57.317Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:57 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:57.328Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:58.820Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:35:58 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:05:58.831Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:00.659Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:00 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:00.671Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:02.066Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:02 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:02.078Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:03.659Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:03 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:03.673Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:04 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:04.504Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:06.956Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:36:06 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:06:06.967Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:42:21 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:42:21 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:12:21.115Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:42:28 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:42:28 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:12:28.930Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:43:25 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:43:25 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:13:25.785Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:43:25 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/auth/me[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:43:25 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:13:25.804Z",
+  "path": "/api/auth/me",
+  "method": "GET",
+  "message": "Invalid token or not authenticated",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:43:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:43:52 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:13:52.282Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:44:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:44:01 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:14:01.381Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:44:24 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:44:24 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:14:24.281Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/employees?take=25&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:29.340Z",
+  "path": "/api/employees?take=25&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/employees/stats[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:29.350Z",
+  "path": "/api/employees/stats",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/employees?take=25&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:34.320Z",
+  "path": "/api/employees?take=25&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/employees/stats[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:34 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:34.333Z",
+  "path": "/api/employees/stats",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/employees?take=25&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:39.314Z",
+  "path": "/api/employees?take=25&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/employees/stats[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:39.325Z",
+  "path": "/api/employees/stats",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/workflows/stats[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:58:53 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:28:53.887Z",
+  "path": "/api/workflows/stats",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/payments?approvalStatus=PENDING&take=30&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:29:39.883Z",
+  "path": "/api/finance/payments?approvalStatus=PENDING&take=30&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FINANCE",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/payments?approvalStatus=APPROVED&take=100&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:29:39.895Z",
+  "path": "/api/finance/payments?approvalStatus=APPROVED&take=100&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FINANCE",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/fee-demands?take=30&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:39 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 404,
+  "timestamp": "2026-05-05T09:29:39.917Z",
+  "path": "/api/finance/fee-demands?take=30&skip=0",
+  "method": "GET",
+  "message": "Student profile not found",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/payments?approvalStatus=PENDING&take=30&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:29:44.862Z",
+  "path": "/api/finance/payments?approvalStatus=PENDING&take=30&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FINANCE",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/payments?approvalStatus=APPROVED&take=100&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:29:44.877Z",
+  "path": "/api/finance/payments?approvalStatus=APPROVED&take=100&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FINANCE",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/fee-demands?take=30&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:44 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 404,
+  "timestamp": "2026-05-05T09:29:44.887Z",
+  "path": "/api/finance/fee-demands?take=30&skip=0",
+  "method": "GET",
+  "message": "Student profile not found",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:46 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/finance/receipts?take=300&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 2:59:46 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:29:46.646Z",
+  "path": "/api/finance/receipts?take=300&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FINANCE",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/academics/curriculums?take=30&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:14 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:30:14.677Z",
+  "path": "/api/academics/curriculums?take=30&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:19 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/academics/curriculums?take=30&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:19 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:30:19.534Z",
+  "path": "/api/academics/curriculums?take=30&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/admissions/applications[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:30:31.331Z",
+  "path": "/api/admissions/applications",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/admissions/parents?take=20&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:31 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:30:31.344Z",
+  "path": "/api/admissions/parents?take=20&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/admissions/applications[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:30:36.316Z",
+  "path": "/api/admissions/applications",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD, FACULTY",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[GET] /api/admissions/parents?take=20&skip=0[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:00:36 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 403,
+  "timestamp": "2026-05-05T09:30:36.329Z",
+  "path": "/api/admissions/parents?take=20&skip=0",
+  "method": "GET",
+  "message": "You do not have permission to access this resource. Required roles: ADMIN, HOD",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 3:01:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 3:01:47 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T09:31:47.223Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+[31m[Nest] 3864  - [39m05/05/2026, 4:25:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m[POST] /api/auth/login[39m
+[31m[Nest] 3864  - [39m05/05/2026, 4:25:29 pm [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mObject:[39m
+{
+  "statusCode": 401,
+  "timestamp": "2026-05-05T10:55:29.893Z",
+  "path": "/api/auth/login",
+  "method": "POST",
+  "message": "Invalid email or password",
+  "details": null
+}
+
+node:internal/modules/cjs/loader:1386
+  throw err;
+  ^
+
+Error: Cannot find module 'N:\PROJECTS\erp\dist\main'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Function._load (node:internal/modules/cjs/loader:1192:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.20.0
+node:internal/modules/cjs/loader:1386
+  throw err;
+  ^
+
+Error: Cannot find module 'N:\PROJECTS\erp\dist\main'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Function._load (node:internal/modules/cjs/loader:1192:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.20.0
+node:internal/modules/cjs/loader:1386
+  throw err;
+  ^
+
+Error: Cannot find module 'N:\PROJECTS\erp\dist\main'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Function._load (node:internal/modules/cjs/loader:1192:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.20.0
