@@ -49,7 +49,7 @@ export default function FacultyTimetablePage() {
     hasCapabilityAction(capabilities, 'attendance', 'create') ||
     hasCapabilityAction(capabilities, 'attendance', 'update');
 
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const { data: timetablePayload, loading } = useApi<
     { data?: TimetableRow[] } | TimetableRow[]
   >('/timetables?take=200&skip=0', options);
@@ -219,3 +219,4 @@ export default function FacultyTimetablePage() {
     </div>
   );
 }
+

@@ -1,4 +1,5 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -19,7 +20,10 @@ import { EmployeesModule } from '@/modules/employees/employees.module';
 import { CampusModule } from '@/modules/campus/campus.module';
 import { WorkflowsModule } from '@/modules/workflows/workflows.module';
 import { AdminModule } from '@/modules/admin/admin.module';
+import { PlatformModule } from '@/modules/platform/platform.module';
 import { RealtimeGateway } from '@/gateways/socket.gateway';
+import { TenantContextGuard } from '@/common/guards/tenant-context.guard';
+import { RequestContextMiddleware } from '@/common/middleware/request-context.middleware';
 
 @Module({
   imports: [
@@ -59,8 +63,20 @@ import { RealtimeGateway } from '@/gateways/socket.gateway';
     CampusModule,
     WorkflowsModule,
     AdminModule,
+    PlatformModule,
   ],
   controllers: [AppController],
-  providers: [AppService, RealtimeGateway],
+  providers: [
+    AppService,
+    RealtimeGateway,
+    {
+      provide: APP_GUARD,
+      useClass: TenantContextGuard,
+    },
+  ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RequestContextMiddleware).forRoutes('*');
+  }
+}

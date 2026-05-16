@@ -53,7 +53,7 @@ export default function StudentAttendancePage() {
     'attendance',
     'view',
   );
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
 
   const { data: me } = useApi<StudentMe>(
     canAttendanceView ? '/students/me' : null,
@@ -148,3 +148,4 @@ export default function StudentAttendancePage() {
     </div>
   );
 }
+

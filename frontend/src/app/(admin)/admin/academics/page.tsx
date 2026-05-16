@@ -40,7 +40,7 @@ interface Paged<T> {
 }
 
 export default function AdminAcademicsPage() {
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const {
     data: subjectsData,
     loading,
@@ -134,12 +134,6 @@ export default function AdminAcademicsPage() {
           >
             Subject Prerequisites
           </Link>
-          <Link
-            href="/admin/academics/operations"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            Academic Ops
-          </Link>
         </div>
 
         <h2 className="text-lg font-semibold text-slate-900">
@@ -171,3 +165,4 @@ export default function AdminAcademicsPage() {
     </div>
   );
 }
+

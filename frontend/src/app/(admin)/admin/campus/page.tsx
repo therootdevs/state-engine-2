@@ -16,7 +16,7 @@ interface GenericRow {
 }
 
 export default function AdminCampusPage() {
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const {
     data: feedbackForms,
     loading,
@@ -87,10 +87,10 @@ export default function AdminCampusPage() {
       <Card>
         <div className="mb-4 flex flex-wrap gap-2">
           <Link
-            href="/admin/campus/operations"
+            href="/admin/campus"
             className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700"
           >
-            Campus Operations
+            Campus
           </Link>
           <Link
             href="/admin/notifications"
@@ -143,3 +143,4 @@ export default function AdminCampusPage() {
     </div>
   );
 }
+

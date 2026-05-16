@@ -39,8 +39,18 @@ export class RolesGuard implements CanActivate {
     const userRoles = (user.roles || []).map(normalizeRole);
     const normalizedRequiredRoles = requiredRoles.map(normalizeRole);
 
+    const expandedUserRoles = new Set<string>(userRoles);
+    if (expandedUserRoles.has('SUPER_ADMIN')) {
+      expandedUserRoles.add('ADMIN');
+      expandedUserRoles.add('HOD');
+      expandedUserRoles.add('FACULTY');
+      expandedUserRoles.add('FINANCE');
+      expandedUserRoles.add('STUDENT');
+      expandedUserRoles.add('PARENT');
+    }
+
     const hasRequiredRole = normalizedRequiredRoles.some((role) =>
-      userRoles.includes(role),
+      expandedUserRoles.has(role),
     );
 
     if (!hasRequiredRole) {

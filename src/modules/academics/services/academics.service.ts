@@ -18,6 +18,8 @@ import {
   AssignSectionSubjectsDto,
   CreateDepartmentDto,
   UpdateDepartmentDto,
+  CreateProgramDto,
+  UpdateProgramDto,
   CreateBranchDto,
   UpdateBranchDto,
   CreateAcademicSessionDto,
@@ -162,11 +164,21 @@ export class AcademicsService {
       });
     }
 
+    if (dto.programId) {
+      const program = await this.prisma.program.findUnique({
+        where: { id: dto.programId },
+      });
+      if (!program || program.companyId !== companyId || !program.isActive) {
+        throw new NotFoundException('Program not found');
+      }
+    }
+
     return this.prisma.semester.create({
       data: {
         id: uuidv4(),
         companyId,
         academicYearId: dto.academicYearId,
+        programId: dto.programId,
         number: dto.number,
         name: dto.name,
         startDate: new Date(dto.startDate),
@@ -216,9 +228,19 @@ export class AcademicsService {
       });
     }
 
+    if (dto.programId) {
+      const program = await this.prisma.program.findUnique({
+        where: { id: dto.programId },
+      });
+      if (!program || program.companyId !== companyId || !program.isActive) {
+        throw new NotFoundException('Program not found');
+      }
+    }
+
     return this.prisma.semester.update({
       where: { id: semesterId },
       data: {
+        programId: dto.programId,
         name: dto.name,
         startDate: dto.startDate ? new Date(dto.startDate) : undefined,
         endDate: dto.endDate ? new Date(dto.endDate) : undefined,
@@ -501,24 +523,76 @@ export class AcademicsService {
       throw new ConflictException('Section code already exists');
     }
 
-    // Verify department exists
-    const department = await this.prisma.department.findUnique({
-      where: { id: createSectionDto.departmentId },
-    });
+    const [branch, department, program, semester, academicYear] =
+      await Promise.all([
+        this.prisma.branch.findUnique({ where: { id: createSectionDto.branchId } }),
+        this.prisma.department.findUnique({
+          where: { id: createSectionDto.departmentId },
+        }),
+        createSectionDto.programId
+          ? this.prisma.program.findUnique({ where: { id: createSectionDto.programId } })
+          : Promise.resolve(null),
+        createSectionDto.semesterId
+          ? this.prisma.semester.findUnique({ where: { id: createSectionDto.semesterId } })
+          : Promise.resolve(null),
+        createSectionDto.academicYearId
+          ? this.prisma.academicYear.findUnique({ where: { id: createSectionDto.academicYearId } })
+          : Promise.resolve(null),
+      ]);
+
+    if (!branch || branch.companyId !== companyId) {
+      throw new NotFoundException('Branch not found');
+    }
 
     if (!department || department.companyId !== companyId) {
       throw new NotFoundException('Department not found');
+    }
+    if (department.branchId !== createSectionDto.branchId) {
+      throw new BadRequestException('Department does not belong to branch');
+    }
+
+    if (program) {
+      if (program.companyId !== companyId || !program.isActive) {
+        throw new NotFoundException('Program not found');
+      }
+      if (
+        program.branchId !== createSectionDto.branchId ||
+        program.departmentId !== createSectionDto.departmentId
+      ) {
+        throw new BadRequestException('Program does not belong to selected branch and department');
+      }
+    }
+
+    if (semester) {
+      if (semester.companyId !== companyId || !semester.isActive) {
+        throw new NotFoundException('Semester not found');
+      }
+      if (createSectionDto.programId && semester.programId && semester.programId !== createSectionDto.programId) {
+        throw new BadRequestException('Semester does not belong to selected program');
+      }
+      if (createSectionDto.academicYearId && semester.academicYearId !== createSectionDto.academicYearId) {
+        throw new BadRequestException('Semester does not belong to selected academic year');
+      }
+    }
+
+    if (academicYear && (academicYear.companyId !== companyId || !academicYear.isActive)) {
+      throw new NotFoundException('Academic year not found');
     }
 
     return this.prisma.section.create({
       data: {
         id: uuidv4(),
         companyId,
+        programId: createSectionDto.programId,
+        semesterId: createSectionDto.semesterId,
         ...createSectionDto,
       },
       include: {
         branch: true,
         department: true,
+        program: true,
+        semester: true,
+        academicYearRef: true,
       },
     });
   }
@@ -530,6 +604,11 @@ export class AcademicsService {
         sectionSubjects: true,
         enrollments: true,
         timetables: true,
+        branch: true,
+        department: true,
+        program: true,
+        semester: true,
+        academicYearRef: true,
       },
     });
 
@@ -551,6 +630,9 @@ export class AcademicsService {
         sectionSubjects: true,
         branch: true,
         department: true,
+        program: true,
+        semester: true,
+        academicYearRef: true,
         enrollments: true,
       },
       skip,
@@ -851,6 +933,111 @@ export class AcademicsService {
     });
 
     return result;
+  }
+
+  async createProgram(companyId: string, userId: string, dto: CreateProgramDto) {
+    const [branch, department, existingCode] = await Promise.all([
+      this.prisma.branch.findUnique({ where: { id: dto.branchId } }),
+      this.prisma.department.findUnique({ where: { id: dto.departmentId } }),
+      this.prisma.program.findFirst({ where: { companyId, code: dto.code } }),
+    ]);
+
+    if (!branch || branch.companyId !== companyId) {
+      throw new NotFoundException('Branch not found');
+    }
+    if (!department || department.companyId !== companyId) {
+      throw new NotFoundException('Department not found');
+    }
+    if (department.branchId !== dto.branchId) {
+      throw new BadRequestException('Department does not belong to branch');
+    }
+    if (existingCode) {
+      throw new ConflictException('Program code already exists for this company');
+    }
+
+    const program = await this.prisma.program.create({
+      data: {
+        id: uuidv4(),
+        companyId,
+        branchId: dto.branchId,
+        departmentId: dto.departmentId,
+        name: dto.name,
+        code: dto.code.trim().toUpperCase(),
+        durationSemesters: dto.durationSemesters ?? 8,
+      },
+      include: { branch: true, department: true },
+    });
+
+    await this.audit.log({
+      userId,
+      companyId,
+      action: 'CREATE_PROGRAM',
+      entity: 'Program',
+      entityId: program.id,
+      newValues: program,
+    });
+
+    return program;
+  }
+
+  async getProgramsForCompany(companyId: string, skip = 0, take = 10) {
+    return this.prisma.program.findMany({
+      where: { companyId, isActive: true },
+      include: { branch: true, department: true },
+      skip,
+      take,
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async getProgramsCountForCompany(companyId: string): Promise<number> {
+    return this.prisma.program.count({
+      where: { companyId, isActive: true },
+    });
+  }
+
+  async updateProgram(
+    programId: string,
+    companyId: string,
+    userId: string,
+    dto: UpdateProgramDto,
+  ) {
+    const program = await this.prisma.program.findUnique({ where: { id: programId } });
+    if (!program || program.companyId !== companyId) {
+      throw new NotFoundException('Program not found');
+    }
+
+    if (dto.code && dto.code !== program.code) {
+      const existing = await this.prisma.program.findFirst({
+        where: { companyId, code: dto.code },
+      });
+      if (existing) {
+        throw new ConflictException('Program code already exists for this company');
+      }
+    }
+
+    const updated = await this.prisma.program.update({
+      where: { id: programId },
+      data: {
+        name: dto.name,
+        code: dto.code?.trim().toUpperCase(),
+        durationSemesters: dto.durationSemesters,
+        isActive: dto.isActive,
+      },
+      include: { branch: true, department: true },
+    });
+
+    await this.audit.log({
+      userId,
+      companyId,
+      action: 'UPDATE_PROGRAM',
+      entity: 'Program',
+      entityId: programId,
+      oldValues: program,
+      newValues: updated,
+    });
+
+    return updated;
   }
   async getDepartment(departmentId: string, companyId: string) {
     const department = await this.prisma.department.findUnique({

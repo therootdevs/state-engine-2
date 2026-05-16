@@ -61,7 +61,7 @@ export default function StudentTimetablePage() {
     new Date().getDay() === 0 ? 1 : Math.min(new Date().getDay(), 5),
   );
 
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const { data: me } = useApi<StudentMe>('/students/me', options);
   const { data: timetablePayload, loading } = useApi<
     { data?: TimetableRow[] } | TimetableRow[]
@@ -208,3 +208,4 @@ export default function StudentTimetablePage() {
     </div>
   );
 }
+

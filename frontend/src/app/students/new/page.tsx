@@ -94,7 +94,6 @@ export default function CreateStudentPage() {
   // Step 2: Student creation form data
   const [studentFormData, setStudentFormData] = useState<CreateStudentRequest>({
     userId: '',
-    registrationNo: '',
     branchId: '',
     departmentId: '',
     dateOfBirth: '',
@@ -232,8 +231,6 @@ export default function CreateStudentPage() {
   const validateStudentForm = (): boolean => {
     const errors: Record<string, string> = {};
 
-    if (!studentFormData.registrationNo.trim())
-      errors.registrationNo = 'Registration number is required';
     if (!studentFormData.branchId) errors.branchId = 'Branch is required';
     if (!departmentId) errors.departmentId = 'Department is required';
     if (!studentFormData.dateOfBirth)
@@ -363,8 +360,8 @@ export default function CreateStudentPage() {
         type: 'success',
         title: 'Success',
         message: sectionId
-          ? 'Student profile created and section assigned successfully'
-          : 'Student profile created successfully',
+          ? `Student profile created and section assigned. Registration/Login ID: ${createdStudent?.registrationNo}`
+          : `Student profile created. Registration/Login ID: ${createdStudent?.registrationNo}`,
       });
       router.push(studentsHomePath);
     } catch (err: any) {
@@ -570,11 +567,9 @@ export default function CreateStudentPage() {
                     />
                     <Input
                       label="Registration Number"
-                      name="registrationNo"
-                      value={studentFormData.registrationNo}
-                      onChange={handleStudentChange}
-                      error={validation.registrationNo}
-                      required
+                      value="Auto-generated on student profile creation"
+                      disabled
+                      helperText="This registration number will be used as the student's login identifier."
                     />
                     {branchesLoading ? (
                       <div className="h-10 bg-neutral-100 rounded-lg animate-pulse" />

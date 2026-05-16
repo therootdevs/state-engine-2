@@ -41,6 +41,14 @@ interface CacheEntry<T> {
 const responseCache = new Map<string, CacheEntry<unknown>>();
 const inFlightRequests = new Map<string, Promise<unknown>>();
 
+function isPermanentRequestError(statusCode?: number): boolean {
+  if (!statusCode) {
+    return false;
+  }
+
+  return statusCode === 401 || statusCode === 403 || statusCode === 404;
+}
+
 function invalidateRelatedCache(resource: string) {
   const target = normalizeEndpoint(resource);
   Array.from(responseCache.keys()).forEach((key) => {
@@ -156,12 +164,16 @@ export function useApi<T>(
       return;
     }
 
+    if (isPermanentRequestError(error?.statusCode)) {
+      return;
+    }
+
     const timer = setInterval(() => {
       fetchData(true);
     }, options.refetchIntervalMs);
 
     return () => clearInterval(timer);
-  }, [url, options.skip, options.refetchIntervalMs, fetchData]);
+  }, [url, options.skip, options.refetchIntervalMs, fetchData, error?.statusCode]);
 
   useEffect(() => {
     if (!url) return;

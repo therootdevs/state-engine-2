@@ -1,6 +1,7 @@
 import { User } from '@/types';
 
 const USER_KEY = 'user';
+const ACTIVE_COMPANY_KEY = 'activeCompanyId';
 
 /**
  * CRITICAL: JWT tokens now stored in httpOnly cookies set by the server.
@@ -12,6 +13,9 @@ export const AuthService = {
   setAuth: (user: User) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem(USER_KEY, JSON.stringify(user));
+      if (user?.companyId) {
+        localStorage.setItem(ACTIVE_COMPANY_KEY, user.companyId);
+      }
     }
   },
 
@@ -46,6 +50,7 @@ export const AuthService = {
     if (typeof window !== 'undefined') {
       // CRITICAL: Clear user info on logout (server clears httpOnly cookie via /auth/logout)
       localStorage.removeItem(USER_KEY);
+      localStorage.removeItem(ACTIVE_COMPANY_KEY);
       // Cookie is cleared by server via /auth/logout endpoint
     }
   },
@@ -54,6 +59,19 @@ export const AuthService = {
   setUser: (user: User) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem(USER_KEY, JSON.stringify(user));
+      if (user?.companyId) {
+        localStorage.setItem(ACTIVE_COMPANY_KEY, user.companyId);
+      }
     }
+  },
+
+  getActiveCompanyId: (): string | null => {
+    if (typeof window === 'undefined') return null;
+    return localStorage.getItem(ACTIVE_COMPANY_KEY);
+  },
+
+  setActiveCompanyId: (companyId: string) => {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem(ACTIVE_COMPANY_KEY, companyId);
   },
 };

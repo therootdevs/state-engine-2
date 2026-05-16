@@ -5,7 +5,7 @@ export const api = axios.create({
   baseURL:
     process.env.NEXT_PUBLIC_API_BASE_URL ||
     process.env.NEXT_PUBLIC_API_URL ||
-    'http://localhost:3000/api',
+    'http://localhost:3000/api/v1',
   withCredentials: true,
 });
 

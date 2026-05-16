@@ -93,6 +93,18 @@ export class CreateSectionDto {
   @IsUUID()
   departmentId: string;
 
+  @IsOptional()
+  @IsUUID()
+  programId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  semesterId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  academicYearId?: string;
+
   @IsString()
   academicYear: string;
 
@@ -248,6 +260,10 @@ export class CreateSemesterDto {
   @IsUUID()
   academicYearId: string;
 
+  @IsOptional()
+  @IsUUID()
+  programId?: string;
+
   @IsInt()
   number: number;
 
@@ -266,6 +282,10 @@ export class CreateSemesterDto {
 }
 
 export class UpdateSemesterDto {
+  @IsOptional()
+  @IsUUID()
+  programId?: string;
+
   @IsOptional()
   @IsString()
   name?: string;
@@ -376,6 +396,44 @@ export class ListSubjectFacultyAssignmentsQueryDto {
   @IsOptional()
   @IsUUID()
   semesterId?: string;
+}
+
+export class CreateProgramDto {
+  @IsString()
+  name: string;
+
+  @IsString()
+  code: string;
+
+  @IsUUID()
+  branchId: string;
+
+  @IsUUID()
+  departmentId: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  durationSemesters?: number;
+}
+
+export class UpdateProgramDto {
+  @IsOptional()
+  @IsString()
+  name?: string;
+
+  @IsOptional()
+  @IsString()
+  code?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  durationSemesters?: number;
+
+  @IsOptional()
+  @IsBoolean()
+  isActive?: boolean;
 }
 
 export class CalculateGpaDto {

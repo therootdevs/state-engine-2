@@ -1,1 +1,5 @@
-export { default } from '../enhanced.page';
+import { redirect } from 'next/navigation';
+
+export default function EnhancedStudentsPage() {
+  redirect('/students');
+}

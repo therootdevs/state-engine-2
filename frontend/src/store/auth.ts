@@ -55,8 +55,20 @@ export const useAuthStore = create<AuthState>((set) => ({
         AuthService.setUser(payload);
         return;
       }
-    } catch {
-      // Fall back to local cache if the session cannot be refreshed.
+    } catch (error: any) {
+      // If backend explicitly says unauthenticated, clear stale local cache.
+      if (error?.statusCode === 401) {
+        AuthService.clearAuth();
+        set({
+          user: null,
+          isAuthenticated: false,
+          capabilities: [],
+          capabilitiesLoaded: false,
+          isLoading: false,
+        });
+        return;
+      }
+      // Fall back to local cache only for transient/network failures.
     }
 
     if (fallbackUser) {

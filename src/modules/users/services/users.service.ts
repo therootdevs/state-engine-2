@@ -37,6 +37,8 @@ export class UsersService {
     const trimmed = identifier.trim();
     const normalizedEmail = trimmed.toLowerCase();
     const normalizedEmployeeLogin = trimmed.toUpperCase();
+    const normalizedStudentLogin = trimmed.toUpperCase();
+    const normalizedErpLogin = trimmed.toLowerCase();
 
     return this.prisma.user.findFirst({
       where: {
@@ -45,6 +47,16 @@ export class UsersService {
           {
             employeeProfile: {
               is: { employeeLoginId: normalizedEmployeeLogin },
+            },
+          },
+          {
+            studentProfile: {
+              is: {
+                OR: [
+                  { registrationNo: normalizedStudentLogin },
+                  { erpLoginId: normalizedErpLogin },
+                ],
+              },
             },
           },
         ],

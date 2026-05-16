@@ -30,6 +30,7 @@ import { extname, join } from 'path';
 import { StorageService } from '@/common/services/storage.service';
 import { MalwareScanService } from '@/common/services/malware-scan.service';
 import { FieldEncryptionService } from '@/common/services/field-encryption.service';
+import { IdentityGeneratorService } from '@/common/services/identity-generator.service';
 
 @Injectable()
 export class StudentsService {
@@ -42,6 +43,7 @@ export class StudentsService {
     private storage: StorageService,
     private malwareScan: MalwareScanService,
     private fieldEncryption: FieldEncryptionService,
+    private identityGenerator: IdentityGeneratorService,
   ) {}
 
   async createStudent(companyId: string, createStudentDto: CreateStudentDto) {
@@ -63,31 +65,63 @@ export class StudentsService {
       throw new ConflictException('User already has a student profile');
     }
 
-    // Check if registration number is unique
-    const existingReg = await this.prisma.studentProfile.findFirst({
-      where: {
-        companyId,
-        registrationNo: createStudentDto.registrationNo,
-      },
-    });
+    const [branch, department, program, section, semester] = await Promise.all([
+      this.prisma.branch.findUnique({ where: { id: createStudentDto.branchId } }),
+      this.prisma.department.findUnique({
+        where: { id: createStudentDto.departmentId },
+      }),
+      createStudentDto.programId
+        ? this.prisma.program.findUnique({ where: { id: createStudentDto.programId } })
+        : Promise.resolve(null),
+      createStudentDto.sectionId
+        ? this.prisma.section.findUnique({ where: { id: createStudentDto.sectionId } })
+        : Promise.resolve(null),
+      createStudentDto.semesterId
+        ? this.prisma.semester.findUnique({ where: { id: createStudentDto.semesterId } })
+        : Promise.resolve(null),
+    ]);
 
-    if (existingReg) {
-      throw new ConflictException('Registration number already exists');
+    if (!branch || branch.companyId !== companyId) {
+      throw new NotFoundException('Branch not found');
     }
-
-    // Verify department exists
-    const department = await this.prisma.department.findUnique({
-      where: { id: createStudentDto.departmentId },
-    });
-
     if (!department || department.companyId !== companyId) {
       throw new NotFoundException('Department not found');
     }
-
     if (department.branchId !== createStudentDto.branchId) {
-      throw new ConflictException(
-        'Selected department does not belong to selected branch',
-      );
+      throw new ConflictException('Selected department does not belong to selected branch');
+    }
+    if (program) {
+      if (program.companyId !== companyId || !program.isActive) {
+        throw new NotFoundException('Program not found');
+      }
+      if (
+        program.branchId !== createStudentDto.branchId ||
+        program.departmentId !== createStudentDto.departmentId
+      ) {
+        throw new BadRequestException('Program does not belong to selected branch and department');
+      }
+    }
+    if (section) {
+      if (section.companyId !== companyId || !section.isActive) {
+        throw new NotFoundException('Section not found');
+      }
+      if (section.branchId !== createStudentDto.branchId || section.departmentId !== createStudentDto.departmentId) {
+        throw new BadRequestException('Section does not belong to selected branch and department');
+      }
+      if (createStudentDto.programId && section.programId && section.programId !== createStudentDto.programId) {
+        throw new BadRequestException('Section does not belong to selected program');
+      }
+    }
+    if (semester) {
+      if (semester.companyId !== companyId || !semester.isActive) {
+        throw new NotFoundException('Semester not found');
+      }
+      if (createStudentDto.programId && semester.programId && semester.programId !== createStudentDto.programId) {
+        throw new BadRequestException('Semester does not belong to selected program');
+      }
+      if (section?.semesterId && section.semesterId !== createStudentDto.semesterId) {
+        throw new BadRequestException('Selected section is mapped to a different semester');
+      }
     }
 
     const initialFeePayment = Number(createStudentDto.initialFeePayment || 0);
@@ -95,15 +129,43 @@ export class StudentsService {
       throw new BadRequestException('Initial fee payment cannot be negative');
     }
 
-    // Create student profile in its own transaction
+    const sectionToken = String(createStudentDto.studentClass || '')
+      .trim()
+      .split(/[\s-]+/)
+      .filter(Boolean)[0];
+
+    // Create student profile with transaction-safe identity generation
     const createdStudent = await this.prisma.$transaction(async (tx) => {
-      return await tx.studentProfile.create(<any>{
+      const generatedIdentity = await this.identityGenerator.generateStudentIdentity(
+        {
+          companyId,
+          departmentId: createStudentDto.departmentId,
+          sectionCode: section?.sectionCode || sectionToken || undefined,
+          admissionDate: new Date(createStudentDto.admissionDate),
+          registrationNo: createStudentDto.registrationNo,
+          rollNumber: createStudentDto.rollNumber,
+        },
+        tx,
+      );
+
+      if (section) {
+        const activeSectionEnrollments = await tx.studentEnrollment.count({
+          where: { companyId, sectionId: section.id, isActive: true },
+        });
+        if (activeSectionEnrollments >= section.capacity) {
+          throw new ConflictException('Section capacity reached');
+        }
+      }
+
+      const created = await tx.studentProfile.create(<any>{
         data: {
           id: uuidv4(),
           userId: createStudentDto.userId,
-          registrationNo: createStudentDto.registrationNo,
+          registrationNo: generatedIdentity.registrationNo,
+          erpLoginId: generatedIdentity.loginUsername,
           branchId: createStudentDto.branchId,
           departmentId: createStudentDto.departmentId,
+          programId: createStudentDto.programId,
           companyId,
           dateOfBirth: new Date(createStudentDto.dateOfBirth),
           gender: createStudentDto.gender,
@@ -111,7 +173,7 @@ export class StudentsService {
           admissionRoute: createStudentDto.admissionRoute,
           studyYear: createStudentDto.studyYear,
           studentClass: createStudentDto.studentClass,
-          rollNumber: createStudentDto.rollNumber,
+          rollNumber: generatedIdentity.rollNumber,
           admissionDate: new Date(createStudentDto.admissionDate),
           aadhaarNumber: this.fieldEncryption.encrypt(
             createStudentDto.aadhaarNumber,
@@ -161,6 +223,21 @@ export class StudentsService {
           },
         },
       });
+
+      if (section) {
+        await tx.studentEnrollment.create({
+          data: {
+            id: uuidv4(),
+            studentId: created.id,
+            sectionId: section.id,
+            semesterId: createStudentDto.semesterId || section.semesterId || null,
+            companyId,
+            isActive: true,
+          },
+        });
+      }
+
+      return created;
     });
 
     // Get default fee for the category
@@ -187,6 +264,7 @@ export class StudentsService {
       studentId: createdStudent.id,
       companyId,
       userId: createdStudent.userId,
+      erpLoginId: (createdStudent as any).erpLoginId,
       category: createStudentDto.category,
       admissionDate: createStudentDto.admissionDate,
       defaultFeeAmount,

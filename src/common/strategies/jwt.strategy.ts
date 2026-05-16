@@ -25,10 +25,16 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       },
       ignoreExpiration: false,
       secretOrKey: configService.get<string>('JWT_SECRET'),
+      passReqToCallback: true,
     });
   }
 
-  async validate(payload: any) {
+  async validate(req: Request, payload: any) {
+    const tenantHeader = req.headers['x-company-id'];
+    const requestedTenantId = Array.isArray(tenantHeader)
+      ? tenantHeader[0]
+      : tenantHeader;
+
     if (payload?.sessionId) {
       const session = await (this.prisma as any).adminSession.findUnique({
         where: { id: payload.sessionId },
@@ -56,15 +62,37 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         roles.add(roleName);
       }
 
+      if (roleName.startsWith('SUPER_ADMIN')) {
+        roles.add('SUPER_ADMIN');
+      }
+
+      if (roleName.startsWith('ADMIN')) {
+        roles.add('ADMIN');
+      }
+
       if ((assignment.role?.permissions || []).includes('*')) {
         roles.add('ADMIN');
       }
+
+      if ((assignment.role?.permissions || []).includes('platform:*')) {
+        roles.add('SUPER_ADMIN');
+      }
+    }
+
+    const isSuperAdmin = roles.has('SUPER_ADMIN');
+    if (
+      requestedTenantId &&
+      requestedTenantId !== payload?.companyId &&
+      !isSuperAdmin
+    ) {
+      return null;
     }
 
     return {
       id: user.id,
       email: user.email,
       companyId: user.companyId,
+      tenantId: requestedTenantId || user.companyId,
       roles: Array.from(roles),
       sessionId: payload?.sessionId,
     };

@@ -28,6 +28,8 @@ import {
   AssignSectionSubjectsDto,
   CreateDepartmentDto,
   UpdateDepartmentDto,
+  CreateProgramDto,
+  UpdateProgramDto,
   CreateBranchDto,
   UpdateBranchDto,
   CreateAcademicSessionDto,
@@ -577,6 +579,44 @@ export class AcademicsController {
       companyId,
       userId,
     );
+  }
+
+  @Post('programs')
+  @Roles('ADMIN', 'HOD')
+  @HttpCode(HttpStatus.CREATED)
+  async createProgram(
+    @GetCompanyId() companyId: string,
+    @GetUserId() userId: string,
+    @Body() dto: CreateProgramDto,
+  ) {
+    return this.academicsService.createProgram(companyId, userId, dto);
+  }
+
+  @Get('programs')
+  @Roles('ADMIN', 'HOD', 'FACULTY', 'STUDENT')
+  async getPrograms(
+    @GetCompanyId() companyId: string,
+    @Query('skip') skip = 0,
+    @Query('take') take = 10,
+  ) {
+    const data = await this.academicsService.getProgramsForCompany(
+      companyId,
+      Number(skip),
+      Number(take),
+    );
+    const total = await this.academicsService.getProgramsCountForCompany(companyId);
+    return { data, pagination: { total, skip: Number(skip), take: Number(take) } };
+  }
+
+  @Put('programs/:id')
+  @Roles('ADMIN', 'HOD')
+  async updateProgram(
+    @Param('id') programId: string,
+    @GetCompanyId() companyId: string,
+    @GetUserId() userId: string,
+    @Body() dto: UpdateProgramDto,
+  ) {
+    return this.academicsService.updateProgram(programId, companyId, userId, dto);
   }
 
   // BRANCH ENDPOINTS

@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { useApi } from '@/hooks/useApi';
 import { Card, CardBody, CardHeader } from '@/components/Card';
@@ -171,14 +170,6 @@ export default function NotificationsPage() {
                 subtitle="Create and review reusable message templates"
               />
               <CardBody>
-                <div className="mb-4">
-                  <Link
-                    href="/admin/notifications/operations"
-                    className="rounded-lg border border-neutral-300 px-3 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
-                  >
-                    Open Communication Ops
-                  </Link>
-                </div>
                 {templatesError ? (
                   <Alert
                     type="error"

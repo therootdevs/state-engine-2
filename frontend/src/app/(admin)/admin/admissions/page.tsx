@@ -37,7 +37,7 @@ interface Paged<T> {
 }
 
 export default function AdminAdmissionsPage() {
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const {
     data: applications,
     loading,
@@ -245,3 +245,4 @@ export default function AdminAdmissionsPage() {
     </div>
   );
 }
+

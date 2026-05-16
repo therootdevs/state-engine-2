@@ -1,5 +1,7 @@
 'use client';
 
-import AttendanceHeatmapPage from '@/app/attendance/heatmap/page';
+import AttendanceHeatmap from '@/app/attendance/heatmap';
 
-export default AttendanceHeatmapPage;
+export default function AdminAttendanceHeatmapPage() {
+  return <AttendanceHeatmap />;
+}

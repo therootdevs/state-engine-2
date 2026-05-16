@@ -57,21 +57,36 @@ export class AuthService {
       .toUpperCase();
   }
 
-  private extractRoles(user: { userRoles?: any[] }): string[] {
-    const roles = new Set<string>();
+  private resolveCanonicalRoleFromAssignment(assignment: any): string | null {
+    const raw = this.normalizeRole(assignment?.role?.name);
+    const perms: string[] = assignment?.role?.permissions || [];
 
-    for (const assignment of user.userRoles || []) {
-      const roleName = this.normalizeRole(assignment.role?.name);
-      if (roleName) {
-        roles.add(roleName);
-      }
-
-      if ((assignment.role?.permissions || []).includes('*')) {
-        roles.add('ADMIN');
-      }
+    if (perms.includes('platform:*') || raw.startsWith('SUPER_ADMIN')) {
+      return 'SUPER_ADMIN';
     }
+    if (perms.includes('*') || raw.startsWith('ADMIN')) {
+      return 'ADMIN';
+    }
+    if (raw.startsWith('HOD')) return 'HOD';
+    if (raw.startsWith('FACULTY') || raw.startsWith('TEACHER')) return 'FACULTY';
+    if (raw.startsWith('FINANCE')) return 'FINANCE';
+    if (raw.startsWith('PARENT')) return 'PARENT';
+    if (raw.startsWith('STUDENT')) return 'STUDENT';
 
+    return raw || null;
+  }
+
+  private resolveCanonicalRoles(assignments: any[]): string[] {
+    const roles = new Set<string>();
+    for (const assignment of assignments || []) {
+      const role = this.resolveCanonicalRoleFromAssignment(assignment);
+      if (role) roles.add(role);
+    }
     return Array.from(roles);
+  }
+
+  private extractRoles(user: { userRoles?: any[] }): string[] {
+    return this.resolveCanonicalRoles((user.userRoles || []) as any[]);
   }
 
   async login(
@@ -577,10 +592,14 @@ export class AuthService {
       throw new NotFoundException('User not found');
     }
 
+    const canonicalRoles = this.resolveCanonicalRoles(
+      (((user as any).userRoles || []) as any[]),
+    );
     const roleNames = (((user as any).userRoles || []) as any[])
       .map((r) => r.role?.name)
       .filter(Boolean);
-    const permissions = await (this.prisma as any).rolePermission.findMany({
+
+    let permissions = await (this.prisma as any).rolePermission.findMany({
       where: {
         companyId,
         role: {
@@ -592,6 +611,21 @@ export class AuthService {
         },
       },
     });
+
+    // Fallback for tenant-specific role naming where explicit rolePermission rows are missing.
+    if (!permissions.length) {
+      const matrix = this.buildDefaultRoleMatrix() as Record<string, any[]>;
+      permissions = canonicalRoles.flatMap((role) =>
+        (matrix[role] || []).map((rule) => ({
+          feature: rule.feature,
+          canView: !!rule.canView,
+          canCreate: !!rule.canCreate,
+          canUpdate: !!rule.canUpdate,
+          canDelete: !!rule.canDelete,
+          dataScope: rule.dataScope || 'ALL',
+        })),
+      );
+    }
 
     const capabilityByFeature: Record<string, any> = {};
     for (const permission of permissions) {
@@ -627,7 +661,7 @@ export class AuthService {
 
     return {
       userId,
-      roles: roleNames,
+      roles: canonicalRoles.length ? canonicalRoles : roleNames,
       capabilities: Object.values(capabilityByFeature),
     };
   }
@@ -906,21 +940,32 @@ export class AuthService {
 
   private async ensureDefaultRolePermissions(companyId: string) {
     const matrix = this.buildDefaultRoleMatrix();
-    const roleNames = Object.keys(matrix);
-
     const roles = await this.prisma.role.findMany({
-      where: {
-        companyId,
-        name: {
-          in: roleNames,
-        },
-      },
+      where: { companyId },
     });
 
     if (!roles.length) return;
 
     const upserts = roles.flatMap((role) => {
-      const rules = (matrix as any)[role.name] || [];
+      const normalized = this.normalizeRole(role.name);
+      const roleKey = normalized.startsWith('SUPER_ADMIN')
+        ? 'ADMIN'
+        : normalized.startsWith('ADMIN')
+          ? 'ADMIN'
+          : normalized.startsWith('HOD')
+            ? 'HOD'
+            : normalized.startsWith('FACULTY') || normalized.startsWith('TEACHER')
+              ? 'FACULTY'
+              : normalized.startsWith('STUDENT')
+                ? 'STUDENT'
+                : normalized.startsWith('FINANCE')
+                  ? 'FINANCE'
+                  : normalized.startsWith('PARENT')
+                    ? 'PARENT'
+                    : null;
+
+      if (!roleKey) return [];
+      const rules = (matrix as any)[roleKey] || [];
 
       return rules.map((rule: any) =>
         (this.prisma as any).rolePermission.upsert({

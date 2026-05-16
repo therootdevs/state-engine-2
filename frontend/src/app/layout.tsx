@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { Navbar } from '@/components/Navbar';
 import { ToastContainer } from '@/components/Alert';
 import ClientWrapper from '@/app/client-wrapper';
 
@@ -23,7 +22,6 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ClientWrapper>
-          <Navbar />
           {children}
           <ToastContainer />
         </ClientWrapper>

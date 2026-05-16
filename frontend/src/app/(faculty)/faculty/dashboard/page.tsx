@@ -187,11 +187,6 @@ export default function FacultyDashboardPage() {
               Notifications
             </Button>
           </Link>
-          <Link href="/faculty/operations" className="block">
-            <Button className="h-14 w-full text-base" variant="secondary">
-              Faculty Operations
-            </Button>
-          </Link>
         </div>
       </Card>
 

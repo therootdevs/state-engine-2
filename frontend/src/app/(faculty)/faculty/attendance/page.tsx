@@ -41,7 +41,7 @@ export default function FacultyAttendancePage() {
     message: string;
   } | null>(null);
 
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
 
   const { data: sessionsPayload } = useApi<
     { data?: AttendanceSession[] } | AttendanceSession[]
@@ -334,3 +334,4 @@ export default function FacultyAttendancePage() {
     </div>
   );
 }
+

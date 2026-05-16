@@ -91,7 +91,7 @@ export default function AdminAdmissionsAdvancedPage() {
   const [importForm, setImportForm] = useState({
     sourceFormat: 'CSV',
     applicationsJson:
-      '[{"applicantName":"Demo Applicant","applicantEmail":"demo@example.com","studyYear":"FIRST","admissionRoute":"FIRST_YEAR"}]',
+      '[]',
   });
 
   const run = async (
@@ -341,3 +341,4 @@ export default function AdminAdmissionsAdvancedPage() {
     </div>
   );
 }
+

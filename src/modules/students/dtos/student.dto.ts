@@ -22,14 +22,27 @@ export class CreateStudentDto {
   @IsUUID()
   userId: string;
 
+  @IsOptional()
   @IsString()
-  registrationNo: string;
+  registrationNo?: string;
 
   @IsUUID()
   branchId: string;
 
   @IsUUID()
   departmentId: string;
+
+  @IsOptional()
+  @IsUUID()
+  programId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  sectionId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  semesterId?: string;
 
   @IsDateString()
   dateOfBirth: string;
@@ -49,8 +62,9 @@ export class CreateStudentDto {
   @IsString()
   studentClass: string;
 
+  @IsOptional()
   @IsInt()
-  rollNumber: number;
+  rollNumber?: number;
 
   @IsDateString()
   admissionDate: string;
@@ -401,6 +415,7 @@ export class StudentResponseDto {
   id: string;
   userId: string;
   registrationNo: string;
+  erpLoginId?: string;
   branchId: string;
   dateOfBirth: Date;
   gender: string;

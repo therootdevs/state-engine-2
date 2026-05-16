@@ -100,7 +100,7 @@ export default function StudentCampusPage() {
     'create',
   );
 
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const { data: me } = useApi<StudentMe>('/students/me', options);
   const studentId = me?.id || '';
 
@@ -573,3 +573,4 @@ export default function StudentCampusPage() {
     </div>
   );
 }
+

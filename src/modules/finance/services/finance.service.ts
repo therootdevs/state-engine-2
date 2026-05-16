@@ -42,6 +42,7 @@ import {
 } from '@/modules/finance/dtos/finance.dto';
 import { join } from 'path';
 import { promises as fs } from 'fs';
+import { IdentityGeneratorService } from '@/common/services/identity-generator.service';
 
 type FeeCategory = 'GENERAL' | 'SC_ST' | 'OBC';
 
@@ -50,6 +51,7 @@ export class FinanceService {
   constructor(
     private prisma: PrismaService,
     private eventEmitter: EventEmitter2,
+    private identityGenerator: IdentityGeneratorService,
   ) {}
 
   private readonly defaultPolicyByCategory: Record<FeeCategory, number> = {
@@ -426,9 +428,12 @@ export class FinanceService {
       (sum, line) => sum + Number(line.amount || 0),
       0,
     );
-    const invoiceNo = `INV-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
-
     const invoice = await this.prisma.$transaction(async (tx) => {
+      const invoiceNo = await this.identityGenerator.generateInvoiceNumber(
+        companyId,
+        new Date(),
+        tx,
+      );
       const createdInvoice = await tx.feeInvoice.create({
         data: {
           id: uuidv4(),
@@ -982,14 +987,6 @@ export class FinanceService {
     return `${year - 1}-${year}`;
   }
 
-  private buildReceiptNo(paymentDate: Date, paymentId: string): string {
-    const yy = paymentDate.getFullYear();
-    const mm = `${paymentDate.getMonth() + 1}`.padStart(2, '0');
-    const dd = `${paymentDate.getDate()}`.padStart(2, '0');
-    const suffix = paymentId.replace(/-/g, '').slice(-6).toUpperCase();
-    return `RCPT-${yy}${mm}${dd}-${suffix}`;
-  }
-
   private async createOrGetGeneratedReceiptInTransaction(
     tx: any,
     payment: {
@@ -1014,7 +1011,11 @@ export class FinanceService {
 
     const receiptNo =
       latestGenerated?.receiptNo ||
-      this.buildReceiptNo(payment.paymentDate, payment.id);
+      (await this.identityGenerator.generateReceiptNumber(
+        payment.companyId,
+        payment.paymentDate,
+        tx,
+      ));
     const financialYear = this.getFinancialYear(payment.paymentDate);
 
     if (latestGenerated) {
@@ -1925,7 +1926,10 @@ export class FinanceService {
 
     const receiptNo =
       latestGenerated?.receiptNo ||
-      this.buildReceiptNo(payment.paymentDate, payment.id);
+      (await this.identityGenerator.generateReceiptNumber(
+        companyId,
+        payment.paymentDate,
+      ));
     const financialYear = this.getFinancialYear(payment.paymentDate);
 
     const receiptLog = await this.prisma.financeReceipt.create({
@@ -1988,7 +1992,10 @@ export class FinanceService {
     const finalReceiptNo =
       receiptNo ||
       latestGenerated?.receiptNo ||
-      this.buildReceiptNo(payment.paymentDate, payment.id);
+      (await this.identityGenerator.generateReceiptNumber(
+        companyId,
+        payment.paymentDate,
+      ));
     const financialYear = this.getFinancialYear(payment.paymentDate);
 
     const log = await this.prisma.financeReceipt.create({
@@ -2077,7 +2084,10 @@ export class FinanceService {
     return {
       receiptNo:
         latestGenerated?.receiptNo ||
-        this.buildReceiptNo(payment.paymentDate, payment.id),
+        (await this.identityGenerator.generateReceiptNumber(
+          companyId,
+          payment.paymentDate,
+        )),
       financialYear: this.getFinancialYear(payment.paymentDate),
       generatedAt: latestGenerated?.createdAt || payment.paymentDate,
       downloadCount,
@@ -2644,7 +2654,10 @@ export class FinanceService {
     const refund = await (this.prisma as any).financeRefund.create({
       data: { id: uuidv4(), companyId, ...dto, status: 'APPROVED' },
     });
-    const receiptNo = `RFD-${Date.now()}`;
+    const receiptNo = await this.identityGenerator.generateRefundReceiptNumber(
+      companyId,
+      new Date(),
+    );
     await (this.prisma as any).financeRefund.update({
       where: { id: refund.id },
       data: { receiptNo },

@@ -51,7 +51,7 @@ export default function StudentFeesPage() {
     'finance',
     'create',
   );
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
 
   const { data: me } = useApi<StudentMe>(
     canFinanceView ? '/students/me' : null,
@@ -355,3 +355,4 @@ export default function StudentFeesPage() {
     </div>
   );
 }
+

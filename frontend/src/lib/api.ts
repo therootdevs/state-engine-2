@@ -5,9 +5,10 @@ import axios, {
   AxiosRequestConfig,
 } from 'axios';
 import { ApiError } from '@/types';
+import { AuthService } from '@/lib/auth';
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api';
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api/v1';
 
 // Create axios instance
 export const apiClient: AxiosInstance = axios.create({
@@ -25,6 +26,13 @@ apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // CRITICAL: Token is automatically sent in httpOnly cookie
     // No need to manually add Authorization header
+    if (typeof window !== 'undefined') {
+      const activeCompanyId =
+        AuthService.getActiveCompanyId() || AuthService.getUser()?.companyId;
+      if (activeCompanyId) {
+        config.headers['x-company-id'] = activeCompanyId;
+      }
+    }
     return config;
   },
   (error) => {

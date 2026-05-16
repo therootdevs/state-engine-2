@@ -23,12 +23,14 @@ import {
 import * as bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 import { DataScopeService } from '@/common/services/data-scope.service';
+import { IdentityGeneratorService } from '@/common/services/identity-generator.service';
 
 @Injectable()
 export class EmployeesService {
   constructor(
     private prisma: PrismaService,
     private readonly dataScopeService: DataScopeService,
+    private readonly identityGenerator: IdentityGeneratorService,
   ) {}
 
   private async ensureEmployee(companyId: string, employeeId: string) {
@@ -41,70 +43,17 @@ export class EmployeesService {
     return employee;
   }
 
-  private normalizeDepartmentCode(code: string): string {
-    return code.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-  }
-
-  private async getNextEmployeeNumber(
-    companyId: string,
-    departmentId: string,
-  ): Promise<number> {
-    const latest = await this.prisma.employeeProfile.findFirst({
-      where: { companyId, departmentId },
-      orderBy: { employeeNumber: 'desc' },
-      select: { employeeNumber: true },
-    });
-
-    return (latest?.employeeNumber ?? 0) + 1;
-  }
-
-  private formatEmployeeLoginId(
-    companyCode: string,
-    departmentCode: string,
-    employeeNumber: number,
-  ): string {
-    return `${companyCode}${departmentCode}${String(employeeNumber).padStart(2, '0')}`;
-  }
-
   async getEmployeeIdPreview(companyId: string, departmentId: string) {
-    const [company, department] = await Promise.all([
-      this.prisma.company.findUnique({
-        where: { id: companyId },
-        select: { id: true, companyCode: true },
-      }),
-      this.prisma.department.findUnique({
-        where: { id: departmentId },
-        select: { id: true, companyId: true, code: true, isActive: true },
-      }),
-    ]);
-
-    if (!company) {
-      throw new NotFoundException('Company not found');
-    }
-
-    if (
-      !department ||
-      department.companyId !== companyId ||
-      !department.isActive
-    ) {
-      throw new NotFoundException('Department not found');
-    }
-
-    const nextNumber = await this.getNextEmployeeNumber(
+    const preview = await this.identityGenerator.previewEmployeeIdentity({
       companyId,
       departmentId,
-    );
-    const departmentCode = this.normalizeDepartmentCode(department.code);
-
+      roleType: 'FACULTY',
+    });
     return {
-      employeeLoginId: this.formatEmployeeLoginId(
-        company.companyCode,
-        departmentCode,
-        nextNumber,
-      ),
-      nextNumber,
-      companyCode: company.companyCode,
-      departmentCode,
+      employeeLoginId: preview.employeeLoginId,
+      nextNumber: preview.nextNumber,
+      companyCode: preview.companyCode,
+      departmentCode: preview.departmentCode,
     };
   }
 
@@ -132,37 +81,29 @@ export class EmployeesService {
       throw new NotFoundException('Department not found');
     }
 
-    const departmentCode = this.normalizeDepartmentCode(department.code);
-    const nextNumber = await this.getNextEmployeeNumber(
-      companyId,
-      dto.departmentId,
-    );
-    const employeeLoginId = this.formatEmployeeLoginId(
-      company.companyCode,
-      departmentCode,
-      nextNumber,
+    const roleName = dto.role || 'FACULTY';
+    const roleType =
+      roleName === 'ADMIN'
+        ? 'ADMIN'
+        : roleName === 'FACULTY'
+          ? 'FACULTY'
+          : 'EMPLOYEE';
+    const emailBaseIdentity = await this.identityGenerator.previewEmployeeIdentity(
+      {
+        companyId,
+        departmentId: dto.departmentId,
+        roleType,
+      },
     );
     const email = (
-      dto.email || `${employeeLoginId.toLowerCase()}@erp.local`
+      dto.email || `${emailBaseIdentity.employeeLoginId.toLowerCase()}@erp.local`
     ).toLowerCase();
-    const roleName = dto.role || 'FACULTY';
 
     const existingByEmail = await this.prisma.user.findUnique({
       where: { email },
     });
     if (existingByEmail) {
       throw new ConflictException('User with this email already exists');
-    }
-
-    const existingByLoginId = await this.prisma.employeeProfile.findFirst({
-      where: { companyId, employeeLoginId },
-      select: { id: true },
-    });
-
-    if (existingByLoginId) {
-      throw new ConflictException(
-        'Generated employee login ID already exists, please retry',
-      );
     }
 
     const role = await this.prisma.role.findFirst({
@@ -201,14 +142,23 @@ export class EmployeesService {
         },
       });
 
+      const generatedIdentity = await this.identityGenerator.generateEmployeeIdentity(
+        {
+          companyId,
+          departmentId: dto.departmentId,
+          roleType,
+        },
+        tx,
+      );
+
       return tx.employeeProfile.create({
         data: {
           id: uuidv4(),
           userId: user.id,
           companyId,
           departmentId: dto.departmentId,
-          employeeLoginId,
-          employeeNumber: nextNumber,
+          employeeLoginId: generatedIdentity.employeeLoginId,
+          employeeNumber: generatedIdentity.employeeNumber,
           designation: dto.designation,
           joiningDate: dto.joiningDate ? new Date(dto.joiningDate) : new Date(),
           employmentType: dto.employmentType || 'FULL_TIME',

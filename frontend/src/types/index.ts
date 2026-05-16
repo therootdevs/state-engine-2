@@ -34,6 +34,7 @@ export interface User {
     | 'student'
     | 'parent'
     | 'ADMIN'
+    | 'SUPER_ADMIN'
     | 'HOD'
     | 'FACULTY'
     | 'STUDENT'
@@ -83,7 +84,7 @@ export interface Student {
 
 export interface CreateStudentRequest {
   userId: string;
-  registrationNo: string;
+  registrationNo?: string;
   branchId: string;
   departmentId: string;
   dateOfBirth: string;

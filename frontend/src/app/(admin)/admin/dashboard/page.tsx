@@ -34,7 +34,7 @@ interface NotificationPayload {
 }
 
 export default function AdminDashboardPage() {
-  const commonOptions = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const commonOptions = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
   const {
     data: studentPayload,
     loading: loadingStudents,
@@ -289,3 +289,4 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+

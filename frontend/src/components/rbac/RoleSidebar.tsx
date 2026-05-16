@@ -16,8 +16,8 @@ import {
   LogOut,
   School,
   Shield,
+  Building2,
   LineChart,
-  Wrench,
   User,
   Users,
 } from 'lucide-react';
@@ -46,14 +46,8 @@ const iconByLabel: Record<
   Exams: ClipboardList,
   Notifications: Bell,
   Control: Shield,
+  Platform: Building2,
   Reports: LineChart,
-  Operations: Wrench,
-  'Faculty Ops': Wrench,
-  'Admit Ops': Wrench,
-  'Finance Ops': Wrench,
-  'Academic Ops': Wrench,
-  'Comm Ops': Wrench,
-  'System Core': Shield,
   Timeline: LineChart,
   Fees: CreditCard,
   Subjects: BookCopy,
@@ -78,9 +72,24 @@ export function RoleSidebar({ experience }: RoleSidebarProps) {
   const logout = useAuthStore((state) => state.logout);
 
   const normalizedRole = normalizeRole(user?.role);
-  const items = menuByRole[experience].filter((item) =>
-    canAccessMenuItemByCapability(item.href, normalizedRole, capabilities),
+  const isSuperAdmin = (user?.roles || []).some(
+    (role) => String(role).toUpperCase() === 'SUPER_ADMIN',
   );
+  const superAdminAllowedHrefs = new Set([
+    '/admin/dashboard',
+    '/admin/platform',
+    '/admin/academics',
+  ]);
+
+  const items = menuByRole[experience].filter((item) => {
+    if (isSuperAdmin && experience === 'ADMIN') {
+      return superAdminAllowedHrefs.has(item.href);
+    }
+    if (item.href === '/admin/platform' && !isSuperAdmin) {
+      return false;
+    }
+    return canAccessMenuItemByCapability(item.href, normalizedRole, capabilities);
+  });
 
   return (
     <aside
@@ -160,12 +169,26 @@ export function MobileRoleNav({ experience }: MobileRoleNavProps) {
   const user = useAuthStore((state) => state.user);
   const capabilities = useAuthStore((state) => state.capabilities);
   const normalizedRole = normalizeRole(user?.role);
+  const isSuperAdmin = (user?.roles || []).some(
+    (role) => String(role).toUpperCase() === 'SUPER_ADMIN',
+  );
+  const superAdminAllowedHrefs = new Set([
+    '/admin/dashboard',
+    '/admin/platform',
+    '/admin/academics',
+  ]);
   const maxItems =
     experience === 'ADMIN' ? 10 : experience === 'FACULTY' ? 6 : 8;
   const items = menuByRole[experience]
-    .filter((item) =>
-      canAccessMenuItemByCapability(item.href, normalizedRole, capabilities),
-    )
+    .filter((item) => {
+      if (isSuperAdmin && experience === 'ADMIN') {
+        return superAdminAllowedHrefs.has(item.href);
+      }
+      if (item.href === '/admin/platform' && !isSuperAdmin) {
+        return false;
+      }
+      return canAccessMenuItemByCapability(item.href, normalizedRole, capabilities);
+    })
     .slice(0, maxItems);
 
   return (

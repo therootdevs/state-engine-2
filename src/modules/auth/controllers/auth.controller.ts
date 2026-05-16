@@ -58,7 +58,7 @@ export class AuthController {
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         maxAge: 30 * 24 * 60 * 60 * 1000,
-        path: '/auth',
+        path: '/api/v1/auth',
       });
     }
   }
@@ -192,7 +192,7 @@ export class AuthController {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      path: '/auth',
+      path: '/api/v1/auth',
     });
     return { message: 'Logged out successfully' };
   }
@@ -206,9 +206,32 @@ export class AuthController {
       return null;
     }
 
-    const roles = (((user as any).userRoles || []) as any[])
-      .map((assignment) => assignment.role?.name)
-      .filter(Boolean);
+    const rawAssignments = (((user as any).userRoles || []) as any[]);
+    const roleSet = new Set<string>();
+    for (const assignment of rawAssignments) {
+      const raw = String(assignment.role?.name || '')
+        .trim()
+        .toUpperCase();
+      const perms: string[] = assignment.role?.permissions || [];
+      if (perms.includes('platform:*') || raw.startsWith('SUPER_ADMIN')) {
+        roleSet.add('SUPER_ADMIN');
+      } else if (perms.includes('*') || raw.startsWith('ADMIN')) {
+        roleSet.add('ADMIN');
+      } else if (raw.startsWith('HOD')) {
+        roleSet.add('HOD');
+      } else if (raw.startsWith('FACULTY') || raw.startsWith('TEACHER')) {
+        roleSet.add('FACULTY');
+      } else if (raw.startsWith('FINANCE')) {
+        roleSet.add('FINANCE');
+      } else if (raw.startsWith('PARENT')) {
+        roleSet.add('PARENT');
+      } else if (raw.startsWith('STUDENT')) {
+        roleSet.add('STUDENT');
+      } else if (raw) {
+        roleSet.add(raw);
+      }
+    }
+    const roles = Array.from(roleSet);
 
     return {
       id: user.id,

@@ -76,8 +76,7 @@ export function RoleRouteGuard({
       capabilitiesLoaded &&
       !canAccessRouteByCapability(pathname, normalizedRole, capabilities)
     ) {
-      const redirectTarget = `/access-restricted?from=${encodeURIComponent(pathname)}`;
-      router.replace(redirectTarget);
+      router.replace(getRoleHomePath(normalizedRole));
     }
   }, [
     capabilities,

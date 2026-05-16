@@ -1,5 +1,6 @@
 export type AppRole =
   | 'ADMIN'
+  | 'SUPER_ADMIN'
   | 'HOD'
   | 'FACULTY'
   | 'STUDENT'
@@ -30,28 +31,23 @@ const menuFeatureByHref: Record<string, string | null> = {
   '/admin/users': null,
   '/admin/students': 'students',
   '/admin/employees': null,
-  '/admin/employees/operations': null,
   '/admin/finance': 'finance',
-  '/admin/finance/operations': 'finance',
   '/admin/academics': null,
-  '/admin/academics/operations': null,
   '/admin/admissions': null,
   '/admin/admissions/advanced': null,
   '/admin/attendance': 'attendance',
   '/admin/workflows': null,
   '/admin/control': null,
-  '/admin/system/core': null,
+  '/admin/platform': null,
   '/admin/reports': null,
   '/admin/entity/timeline': null,
   '/admin/timetables': 'attendance',
   '/admin/exams': null,
   '/admin/notifications': null,
-  '/admin/notifications/operations': null,
 
   '/faculty/dashboard': null,
   '/faculty/attendance': 'attendance',
   '/faculty/students': 'students',
-  '/faculty/operations': null,
   '/faculty/timetable': 'attendance',
   '/faculty/exams': null,
   '/faculty/notifications': null,
@@ -89,11 +85,6 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       description: 'Faculty and staff control',
     },
     {
-      label: 'Faculty Ops',
-      href: '/admin/employees/operations',
-      description: 'Workload, leave, transfer, contracts',
-    },
-    {
       label: 'Attendance',
       href: '/admin/attendance',
       description: 'Policies, marking, and governance',
@@ -109,9 +100,9 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       description: 'System settings, sessions, and security',
     },
     {
-      label: 'System Core',
-      href: '/admin/system/core',
-      description: 'Auth, permissions, and runtime session ops',
+      label: 'Platform',
+      href: '/admin/platform',
+      description: 'Tenant and organization governance',
     },
     {
       label: 'Reports',
@@ -139,19 +130,9 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       description: 'Fees, ledgers, and receipts',
     },
     {
-      label: 'Finance Ops',
-      href: '/admin/finance/operations',
-      description: 'Waivers, refunds, reconciliation, day-book',
-    },
-    {
       label: 'Academics',
       href: '/admin/academics',
       description: 'Subjects, sections, and exam control',
-    },
-    {
-      label: 'Academic Ops',
-      href: '/admin/academics/operations',
-      description: 'GPA, electives, progression, locks',
     },
     {
       label: 'Admissions',
@@ -159,19 +140,9 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       description: 'Admission pipeline and compliance',
     },
     {
-      label: 'Admit Ops',
-      href: '/admin/admissions/advanced',
-      description: 'Seat matrix, allotment, waitlist, offers',
-    },
-    {
       label: 'Notifications',
       href: '/admin/notifications',
       description: 'Templates and communication control',
-    },
-    {
-      label: 'Comm Ops',
-      href: '/admin/notifications/operations',
-      description: 'Broadcast, campaign, announcements',
     },
   ],
   FACULTY: [
@@ -189,11 +160,6 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       label: 'Students',
       href: '/faculty/students',
       description: 'Assigned learners',
-    },
-    {
-      label: 'Operations',
-      href: '/faculty/operations',
-      description: 'Leave, publications, workload',
     },
     {
       label: 'Timetable',
@@ -260,12 +226,22 @@ export function normalizeRole(rawRole: unknown): AppRole {
     .trim()
     .toUpperCase();
 
+  // SUPER_ADMIN uses the same experience surface as ADMIN on web routes.
+  if (role === 'SUPER_ADMIN') return 'ADMIN';
+  if (role.startsWith('SUPER_ADMIN')) return 'ADMIN';
   if (role === 'ADMIN') return 'ADMIN';
+  if (role.startsWith('ADMIN')) return 'ADMIN';
   if (role === 'HOD') return 'HOD';
+  if (role.startsWith('HOD')) return 'HOD';
   if (role === 'FACULTY' || role === 'TEACHER') return 'FACULTY';
+  if (role.startsWith('FACULTY') || role.startsWith('TEACHER'))
+    return 'FACULTY';
   if (role === 'STUDENT') return 'STUDENT';
+  if (role.startsWith('STUDENT')) return 'STUDENT';
   if (role === 'FINANCE') return 'FINANCE';
+  if (role.startsWith('FINANCE')) return 'FINANCE';
   if (role === 'PARENT') return 'PARENT';
+  if (role.startsWith('PARENT')) return 'PARENT';
 
   return 'UNKNOWN';
 }

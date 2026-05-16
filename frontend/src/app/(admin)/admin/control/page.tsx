@@ -8,7 +8,6 @@ import { Input } from '@/components/Input';
 import { useApi } from '@/hooks/useApi';
 import apiClient from '@/lib/api';
 import { Activity, ShieldCheck, Users, WifiOff } from 'lucide-react';
-import Link from 'next/link';
 
 interface InstituteSettings {
   instituteName?: string;
@@ -269,15 +268,6 @@ export default function AdminControlPage() {
         <MetricCard title="IP Allowlist" value={ipRows.length} subtitle="Allowed entries" icon={ShieldCheck} tone="warning" />
         <MetricCard title="Delegations" value={delegationRows.length} subtitle="Approval fallback rules" icon={WifiOff} tone="danger" />
       </section>
-
-      <div>
-        <Link
-          href="/admin/system/core"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          Open System Core Ops
-        </Link>
-      </div>
 
       <Card>
         <h2 className="text-lg font-semibold text-slate-900">Institute And System Settings</h2>

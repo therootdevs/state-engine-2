@@ -37,7 +37,7 @@ interface ResultRow {
 export default function StudentExamsPage() {
   const capabilities = useAuthStore((state) => state.capabilities || []);
   const canStudentsView = hasCapabilityAction(capabilities, 'students', 'view');
-  const options = { staleTimeMs: 1000, refetchIntervalMs: 5000 };
+  const options = { staleTimeMs: 10000, refetchIntervalMs: 15000 };
 
   const { data: me } = useApi<StudentMe>(
     canStudentsView ? '/students/me' : null,
@@ -174,3 +174,4 @@ export default function StudentExamsPage() {
     </div>
   );
 }
+
