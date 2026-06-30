@@ -1,4 +1,9 @@
-import { PrismaClient } from '@prisma/client';
+import {
+  PrismaClient,
+  type EmployeeProfile,
+  type StudentProfile,
+  type AdmissionApplicationStatus,
+} from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -328,7 +333,7 @@ async function main() {
   ];
 
   const facultyPassword = await bcrypt.hash('faculty123', 10);
-  const facultyProfiles = [];
+  const facultyProfiles: EmployeeProfile[] = [];
   for (const faculty of facultySeed) {
     const user = await prisma.user.upsert({
       where: { email: faculty.email },
@@ -408,7 +413,7 @@ async function main() {
     'SC_ST',
   ];
   const studyYears: Array<'FIRST' | 'SECOND'> = ['FIRST', 'SECOND'];
-  const studentProfiles = [];
+  const studentProfiles: StudentProfile[] = [];
 
   for (let i = 1; i <= 30; i += 1) {
     const dept = departments[i % departments.length];
@@ -814,7 +819,7 @@ async function main() {
     }
   }
 
-  const admissionStatuses = [
+  const admissionStatuses: AdmissionApplicationStatus[] = [
     'ENQUIRY',
     'APPLICATION_SUBMITTED',
     'DOCUMENTS_PENDING',
@@ -883,6 +888,41 @@ async function main() {
       },
     });
   }
+
+  await prisma.scholarshipPortal.createMany({
+  data: [
+    {
+      name: 'MahaDBT',
+      state: 'Maharashtra',
+      portalUrl: 'https://mahadbt.maharashtra.gov.in',
+      portalType: 'STATE',
+    },
+    {
+      name: 'National Scholarship Portal',
+      portalUrl: 'https://scholarships.gov.in',
+      portalType: 'CENTRAL',
+    },
+    {
+      name: 'Odisha State Scholarship Portal',
+      state: 'Odisha',
+      portalUrl: 'https://scholarship.odisha.gov.in',
+      portalType: 'STATE',
+    },
+    {
+      name: 'SSP Karnataka',
+      state: 'Karnataka',
+      portalUrl: 'https://ssp.postmatric.karnataka.gov.in',
+      portalType: 'STATE',
+    },
+    {
+      name: 'ePASS Telangana',
+      state: 'Telangana',
+      portalUrl: 'https://telanganaepass.cgg.gov.in',
+      portalType: 'STATE',
+    },
+  ],
+  skipDuplicates: true,
+});
 
   console.log('🎉 Seeding completed successfully!');
 }

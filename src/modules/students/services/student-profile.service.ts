@@ -292,7 +292,7 @@ export class StudentProfileService {
    */
   async getAttendanceStatsOnly(studentId: string, companyId: string) {
     const student = await this.prisma.studentProfile.findFirst({
-      where: { id: studentId, companyId },
+      where: { id: studentId, companyId: companyId },
     });
 
     if (!student) {

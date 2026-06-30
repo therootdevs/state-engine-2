@@ -13,7 +13,10 @@
   UseInterceptors,
   UploadedFile,
   BadRequestException,
+  ForbiddenException,
   ParseFilePipeBuilder,
+  Patch,
+  Req,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
@@ -43,6 +46,8 @@ import {
   CreateGrievanceDto,
   ResolveGrievanceDto,
 } from '@/modules/students/dtos/student.dto';
+
+import { VerifyDocumentDto } from '@/modules/students/dtos/verify-document.dto';
 
 @Controller('students')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -129,6 +134,11 @@ export class StudentsController {
       Number(take),
     );
   }
+
+  @Get('documents/pending')
+async getPendingDocuments() {
+  return this.studentsService.getPendingDocuments();
+}
 
   @Get(':id')
   @Roles('ADMIN', 'HOD', 'FACULTY', 'STUDENT')
@@ -566,13 +576,14 @@ export class StudentsController {
   }
 
   @Post(':id/documents')
-  @Roles('ADMIN', 'HOD')
+  @Roles('STUDENT', 'ADMIN', 'HOD')
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
   async uploadStudentDocument(
     @Param('id') studentId: string,
     @GetCompanyId() companyId: string,
     @GetUserId() userId: string,
     @Body('documentType') documentType: string,
+    @Req() req: any,
     @UploadedFile(
       new ParseFilePipeBuilder()
         .addFileTypeValidator({
@@ -588,6 +599,22 @@ export class StudentsController {
       throw new BadRequestException('documentType is required');
     }
 
+    const roles = ((req?.user?.roles || []) as string[]).map((role) =>
+      String(role).toUpperCase(),
+    );
+    const canUploadForAnyStudent =
+      roles.includes('ADMIN') || roles.includes('HOD');
+
+    if (!canUploadForAnyStudent) {
+      const profile = await this.studentsService.getStudentByUserId(
+        userId,
+        companyId,
+      );
+      if (profile.id !== studentId) {
+        throw new ForbiddenException('You can only upload your own documents');
+      }
+    }
+
     return this.studentsService.uploadStudentDocument(
       studentId,
       companyId,
@@ -595,5 +622,16 @@ export class StudentsController {
       file,
       userId,
     );
+  }
+
+  @Patch(':id/documents/verify')
+  async verifyDocument(
+    @Param('id') id: string,
+    @Body() dto: VerifyDocumentDto,
+  ){
+    return this.studentsService.verifyDocument(
+      id,
+      dto.documentType,
+    )
   }
 }

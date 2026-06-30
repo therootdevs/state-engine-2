@@ -6,9 +6,10 @@ import { StudentProfileController } from '@/modules/students/controllers/student
 import { StudentsEnhancedService } from '@/modules/students/services/students-enhanced.service';
 import { StudentsEnhancedController } from '@/modules/students/controllers/students-enhanced.controller';
 import { CommonModule } from '@/common/common.module';
+import { NotificationsModule } from '@/modules/notifications/notifications.module';
 
 @Module({
-  imports: [CommonModule],
+  imports: [CommonModule, NotificationsModule],
   controllers: [
     StudentsController,
     StudentProfileController,

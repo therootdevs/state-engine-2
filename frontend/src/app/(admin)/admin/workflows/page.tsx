@@ -511,7 +511,20 @@ export default function AdminWorkflowsPage() {
       </section>
 
       <Card>
-        <h2 className="text-lg font-semibold text-slate-900">Pending Queue</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Pending Queue
+          </h2>
+
+          <Button
+            variant="secondary"
+            onClick={() => {
+              window.location.href = '/admin/workflow/document-reviews';
+            }}
+          >
+            Document Verification Queue
+          </Button>
+        </div>
         <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
           <label className="block text-sm font-medium text-slate-700">
             Role Filter

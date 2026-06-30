@@ -101,6 +101,10 @@ export class PermissionGuard implements CanActivate {
       parts.shift();
     }
 
+    if(parts[0]?.match(/^v\d+$/)){
+      parts.shift();
+    }
+
     if (!parts.length) return null;
 
     let feature = parts[0];

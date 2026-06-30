@@ -26,6 +26,10 @@ export interface RoleMenuItem {
   description: string;
 }
 
+const groupedFeaturePrefixes: Record<string, string[]> = {
+  campus: ['campus.'],
+};
+
 const menuFeatureByHref: Record<string, string | null> = {
   '/admin/dashboard': null,
   '/admin/users': null,
@@ -36,6 +40,7 @@ const menuFeatureByHref: Record<string, string | null> = {
   '/admin/admissions': null,
   '/admin/admissions/advanced': null,
   '/admin/attendance': 'attendance',
+  '/admin/campus': 'campus',
   '/admin/workflows': null,
   '/admin/control': null,
   '/admin/platform': null,
@@ -54,6 +59,7 @@ const menuFeatureByHref: Record<string, string | null> = {
 
   '/student/dashboard': null,
   '/student/attendance': 'attendance',
+  '/student/campus': 'campus',
   '/student/fees': 'finance',
   '/student/subjects': 'students',
   '/student/profile': 'students',
@@ -88,6 +94,11 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       label: 'Attendance',
       href: '/admin/attendance',
       description: 'Policies, marking, and governance',
+    },
+    {
+      label: 'Campus',
+      href: '/admin/campus',
+      description: 'Campus services and requests',
     },
     {
       label: 'Workflows',
@@ -194,6 +205,11 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       description: 'My class schedule',
     },
     {
+      label: 'Campus',
+      href: '/student/campus',
+      description: 'Campus services and requests',
+    },
+    {
       label: 'Fees',
       href: '/student/fees',
       description: 'My fee dues and payments',
@@ -218,6 +234,11 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       href: '/student/profile',
       description: 'My profile details',
     },
+    {
+  label: 'Documents',
+  href: '/student/documents',
+  description: 'Upload and manage certificates',
+},
   ],
 };
 
@@ -283,9 +304,12 @@ function hasFeatureCapability(
   capabilities: Capability[],
   feature: string,
 ): boolean {
-  if (feature === 'campus') {
+  const groupedPrefixes = groupedFeaturePrefixes[feature];
+  if (groupedPrefixes) {
     return capabilities.some(
-      (cap) => cap.feature.startsWith('campus.') && cap.canView,
+      (cap) =>
+        groupedPrefixes.some((prefix) => cap.feature.startsWith(prefix)) &&
+        cap.canView,
     );
   }
 
@@ -296,15 +320,16 @@ export function getFeatureCapability(
   capabilities: Capability[],
   feature: string,
 ): Capability | null {
-  if (feature === 'campus') {
-    const campusCaps = capabilities.filter((cap) =>
-      cap.feature.startsWith('campus.'),
+  const groupedPrefixes = groupedFeaturePrefixes[feature];
+  if (groupedPrefixes) {
+    const groupedCaps = capabilities.filter((cap) =>
+      groupedPrefixes.some((prefix) => cap.feature.startsWith(prefix)),
     );
-    if (campusCaps.length === 0) return null;
+    if (groupedCaps.length === 0) return null;
 
-    return campusCaps.reduce<Capability>(
+    return groupedCaps.reduce<Capability>(
       (acc, cap) => ({
-        feature: 'campus',
+        feature,
         canView: acc.canView || cap.canView,
         canCreate: acc.canCreate || cap.canCreate,
         canUpdate: acc.canUpdate || cap.canUpdate,
@@ -314,7 +339,7 @@ export function getFeatureCapability(
         ),
       }),
       {
-        feature: 'campus',
+        feature,
         canView: false,
         canCreate: false,
         canUpdate: false,
@@ -347,6 +372,11 @@ export function canAccessMenuItemByCapability(
   capabilities: Capability[],
 ): boolean {
   if (role === 'ADMIN') return true;
+  if (role === 'FINANCE' && href.startsWith('/admin')) {
+    return (
+      href === '/admin/finance' && hasFeatureCapability(capabilities, 'finance')
+    );
+  }
 
   const requiredFeature = menuFeatureByHref[href] ?? null;
   if (!requiredFeature) {
@@ -368,10 +398,6 @@ export function canAccessRouteByCapability(
   if (role === 'ADMIN') return true;
 
   const normalized = pathname.toLowerCase();
-
-  if (normalized.startsWith('/admin/dashboard') && role === 'FINANCE') {
-    return true;
-  }
 
   const knownRoute = Object.keys(menuFeatureByHref)
     .sort((a, b) => b.length - a.length)

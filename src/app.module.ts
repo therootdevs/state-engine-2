@@ -24,6 +24,8 @@ import { PlatformModule } from '@/modules/platform/platform.module';
 import { RealtimeGateway } from '@/gateways/socket.gateway';
 import { TenantContextGuard } from '@/common/guards/tenant-context.guard';
 import { RequestContextMiddleware } from '@/common/middleware/request-context.middleware';
+import { ScholarshipsModule } from './modules/scholarships/scholarships.module';
+import { OcrModule } from './modules/ocr/ocr.module';
 
 @Module({
   imports: [
@@ -64,6 +66,8 @@ import { RequestContextMiddleware } from '@/common/middleware/request-context.mi
     WorkflowsModule,
     AdminModule,
     PlatformModule,
+    ScholarshipsModule,
+    OcrModule,
   ],
   controllers: [AppController],
   providers: [

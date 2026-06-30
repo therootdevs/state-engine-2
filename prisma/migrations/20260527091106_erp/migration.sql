@@ -1,0 +1,2 @@
+-- RenameIndex
+ALTER INDEX "identity_sequences_companyId_identityType_scopeKey_periodKey_ke" RENAME TO "identity_sequences_companyId_identityType_scopeKey_periodKe_key";

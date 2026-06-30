@@ -1,0 +1,5 @@
+ALTER TYPE "DocumentType" ADD VALUE IF NOT EXISTS 'AADHAAR';
+
+ALTER TABLE "student_profiles"
+  ADD COLUMN IF NOT EXISTS "aadhaarCardUrl" TEXT,
+  ADD COLUMN IF NOT EXISTS "hasAadhaarCard" BOOLEAN NOT NULL DEFAULT false;

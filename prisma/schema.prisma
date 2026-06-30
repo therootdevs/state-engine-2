@@ -50,6 +50,7 @@ enum NotificationType {
   FEE
   GENERAL
   SYSTEM
+  DOCUMENT_VERIFIED
 }
 
 enum AdmissionRoute {
@@ -310,6 +311,19 @@ enum TenantSubscriptionStatus {
   PAST_DUE
   SUSPENDED
   CANCELLED
+}
+
+enum PortalType {
+  STATE
+  CENTRAL
+  PRIVATE
+}
+
+enum DocumentType {
+  CASTE
+  DOMICILE
+  INCOME
+  AADHAAR
 }
 
 // ============================================
@@ -815,6 +829,15 @@ model StudentProfile {
   profileUpdateRequests        StudentProfileUpdateRequest[]
   grievances                   StudentGrievance[]
   idCardActionLogs             StudentIdCardActionLog[]
+  hasCasteCertificate          Boolean                       @default(false)
+  hasIncomeCertificate         Boolean                       @default(false)
+  hasDomicileCertificate       Boolean                       @default(false)
+  hasAadhaarCard               Boolean                       @default(false)
+
+  casteCertificateUrl    String?
+  incomeCertificateUrl   String?
+  domicileCertificateUrl String?
+  aadhaarCardUrl         String?
 
   @@unique([companyId, registrationNo])
   @@unique([companyId, erpLoginId])
@@ -3671,4 +3694,64 @@ model SubjectLecturePlan {
   @@index([companyId])
   @@index([subjectId])
   @@map("subject_lecture_plans")
+}
+
+model ScholarshipPortal {
+  id         String     @id @default(uuid())
+  state      String?
+  name       String
+  portalUrl  String
+  portalType PortalType
+  isActive   Boolean    @default(true)
+
+  scholarships Scholarship[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([state])
+  @@index([portalType])
+  @@index([isActive])
+  @@map("scholarship_portals")
+}
+
+model Scholarship {
+  id          String  @id @default(uuid())
+  name        String
+  description String?
+
+  eligibleCategory StudentCategory?
+  maxFamilyIncome  Int?
+
+  requiresDomicile         Boolean @default(true)
+  requiresCasteCertificate Boolean @default(false)
+
+  minimumPercentage Float?
+
+  eligibleGender String?
+
+  eligibleState String?
+
+  eligibleStudyYear StudyYear?
+
+  eligibleProgramId String?
+
+  requiresIncomeCertificate Boolean @default(true)
+
+  requiresAadhaar Boolean @default(true)
+
+  priority Int @default(1)
+
+  portalId String
+  portal   ScholarshipPortal @relation(fields: [portalId], references: [id], onDelete: Cascade)
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([eligibleCategory])
+  @@index([portalId])
+  @@index([isActive])
+  @@map("scholarships")
 }

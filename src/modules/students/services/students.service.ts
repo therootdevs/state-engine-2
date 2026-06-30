@@ -7,6 +7,7 @@
 import { PrismaService } from '@/common/database/prisma.service';
 import { AuditService } from '@/common/services/audit.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { NotificationType } from '@prisma/client';
 import {
   CreateStudentDto,
   UpdateStudentDto,
@@ -31,6 +32,7 @@ import { StorageService } from '@/common/services/storage.service';
 import { MalwareScanService } from '@/common/services/malware-scan.service';
 import { FieldEncryptionService } from '@/common/services/field-encryption.service';
 import { IdentityGeneratorService } from '@/common/services/identity-generator.service';
+import { NotificationsService } from '@/modules/notifications/services/notifications.service';
 
 @Injectable()
 export class StudentsService {
@@ -44,6 +46,7 @@ export class StudentsService {
     private malwareScan: MalwareScanService,
     private fieldEncryption: FieldEncryptionService,
     private identityGenerator: IdentityGeneratorService,
+   private notificationsService: NotificationsService,
   ) {}
 
   async createStudent(companyId: string, createStudentDto: CreateStudentDto) {
@@ -1607,30 +1610,127 @@ export class StudentsService {
     };
   }
 
-  async uploadStudentDocument(
-    studentId: string,
-    companyId: string,
-    documentType: string,
-    file: any,
-    userId?: string,
-  ) {
-    const stored = await this.storeStudentFile(
-      studentId,
-      companyId,
-      documentType,
-      file,
-      userId,
-    );
+ async uploadStudentDocument(
+  studentId: string,
+  companyId: string,
+  documentType: string,
+  file: any,
+  userId?: string,
+) {
 
-    return {
-      documentId: stored.id,
-      documentType: stored.documentType,
-      fileName: stored.fileName,
-      fileUrl: `/uploads/${stored.storageKey}`,
-      mimeType: stored.mimeType,
-      fileSizeBytes: stored.fileSizeBytes,
-    };
+  const stored = await this.storeStudentFile(
+    studentId,
+    companyId,
+    documentType,
+    file,
+    userId,
+  );
+
+  const updateData: any = {};
+
+  switch (documentType.toUpperCase()) {
+
+    case 'CASTE':
+      updateData.casteCertificateUrl =
+        `/uploads/${stored.storageKey}`;
+      break;
+
+    case 'DOMICILE':
+      updateData.domicileCertificateUrl =
+        `/uploads/${stored.storageKey}`;
+      break;
+
+    case 'INCOME':
+      updateData.incomeCertificateUrl =
+        `/uploads/${stored.storageKey}`;
+      break;
+
+    case 'AADHAAR':
+      updateData.aadhaarCardUrl =
+        `/uploads/${stored.storageKey}`;
+      break;
   }
+
+  if (Object.keys(updateData).length > 0) {
+    await this.prisma.studentProfile.update({
+      where: {
+        id: studentId,
+      },
+      data: updateData,
+    });
+  }
+
+  return {
+    documentId: stored.id,
+    documentType: stored.documentType,
+    fileName: stored.fileName,
+    fileUrl: `/uploads/${stored.storageKey}`,
+    mimeType: stored.mimeType,
+    fileSizeBytes: stored.fileSizeBytes,
+  };
+}
+
+  async verifyDocument(
+  studentId: string,
+  documentType: string,
+) {
+
+  console.log(documentType);
+  console.log(typeof documentType);
+
+  const updateData: any = {};
+
+  switch (documentType.toUpperCase()) {
+
+    case 'CASTE':
+      updateData.hasCasteCertificate = true;
+      break;
+
+    case 'DOMICILE':
+      updateData.hasDomicileCertificate = true;
+      break;
+
+    case 'INCOME':
+      updateData.hasIncomeCertificate = true;
+      break;
+
+    case 'AADHAAR':
+      updateData.hasAadhaarCard = true;
+      break;
+
+    default:
+      throw new Error('Invalid document type');
+  }
+
+  const updatedStudent =
+    await this.prisma.studentProfile.update({
+      where: {
+        id: studentId,
+      },
+      data: updateData,
+    });
+
+  await this.notificationsService.createNotification(
+    updatedStudent.companyId,
+    {
+      userId: updatedStudent.userId,
+
+      type: NotificationType.DOCUMENT_VERIFIED,
+
+      title: 'Document Verified',
+
+      message:
+        `${documentType} certificate has been verified successfully.`,
+
+      metadata: JSON.stringify({
+            studentId: updatedStudent.id,
+            documentType,
+    }),
+    },
+  );
+
+  return updatedStudent;
+}
 
   private sanitizeFileName(fileName: string) {
     return fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -1686,4 +1786,101 @@ export class StudentsService {
 
     return this.studyYearOrder[currentIndex + 1];
   }
+
+  async getPendingDocuments() {
+
+  const students = await this.prisma.studentProfile.findMany({
+    where: {
+      OR: [
+
+        {
+          casteCertificateUrl: {
+            not: null,
+          },
+          hasCasteCertificate: false,
+        },
+
+        {
+          domicileCertificateUrl: {
+            not: null,
+          },
+          hasDomicileCertificate: false,
+        },
+
+        {
+          incomeCertificateUrl: {
+            not: null,
+          },
+          hasIncomeCertificate: false,
+        },
+
+        {
+          aadhaarCardUrl: {
+            not: null,
+          },
+          hasAadhaarCard: false,
+        },
+      ],
+    },
+    include: {
+      user: true,
+    },
+  } as any) as any[];
+
+  return students.map((student) => {
+
+    const pendingDocuments: {
+  type: string;
+  url: string;
+}[] = [];
+
+    if (
+      student.casteCertificateUrl &&
+      !student.hasCasteCertificate
+    ) {
+      pendingDocuments.push({
+        type: 'CASTE',
+        url: student.casteCertificateUrl,
+      });
+    }
+
+    if (
+      student.domicileCertificateUrl &&
+      !student.hasDomicileCertificate
+    ) {
+      pendingDocuments.push({
+        type: 'DOMICILE',
+        url: student.domicileCertificateUrl,
+      });
+    }
+
+    if (
+      student.incomeCertificateUrl &&
+      !student.hasIncomeCertificate
+    ) {
+      pendingDocuments.push({
+        type: 'INCOME',
+        url: student.incomeCertificateUrl,
+      });
+    }
+
+    if (
+      student.aadhaarCardUrl &&
+      !student.hasAadhaarCard
+    ) {
+      pendingDocuments.push({
+        type: 'AADHAAR',
+        url: student.aadhaarCardUrl,
+      });
+    }
+
+    return {
+      studentId: student.id,
+      registrationNo: student.registrationNo,
+      studentName:
+  `${student.user?.firstName || ''} ${student.user?.lastName || ''}`.trim(),
+      pendingDocuments,
+    };
+  });
+}
 }

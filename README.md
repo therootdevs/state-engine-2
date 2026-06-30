@@ -1,6 +1,6 @@
-# Education ERP Backend - Production Ready
+# Education ERP - Production Ready
 
-A complete, production-ready Education ERP backend built with **NestJS**, **TypeScript**, **PostgreSQL**, and **Prisma ORM**.
+A complete, production-ready Education ERP built with a **NestJS** backend, **Next.js** frontend, **TypeScript**, **PostgreSQL**, and **Prisma ORM**.
 
 ## Table of Contents
 
@@ -58,6 +58,15 @@ These define the stable frontend-facing routes, user flows, and the first 3 scre
 
 ```
 education-erp/
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── lib/
+│   │   │   └── rbac.ts
+│   │   └── store/
+│   ├── package.json
+│   └── README.md
 ├── src/
 │   ├── common/
 │   │   ├── database/
@@ -98,6 +107,12 @@ education-erp/
 ├── tsconfig.json
 └── README.md
 ```
+
+Key folders:
+- `src/` - Backend NestJS API code
+- `frontend/` - Frontend Next.js application
+- `prisma/` - Database schema, migrations, and seed data
+- `frontend/src/lib/rbac.ts` - Frontend role-based menu and route access logic
 
 ## Installation
 
@@ -141,7 +156,13 @@ JWT_EXPIRATION="24h"
 
 # Application
 NODE_ENV="development"
-PORT=3000
+PORT=5000
+```
+
+For the frontend, create `frontend/.env.local` if it does not exist:
+
+```env
+NEXT_PUBLIC_API_BASE_URL="http://localhost:5000/api/v1"
 ```
 
 **Security Notes:**
@@ -178,6 +199,7 @@ npm run prisma:seed
 Creates:
 - Sample company
 - Admin user (email: admin@globaledu.com, password: admin123)
+- Sample students (email: student01@globaledu.com through student30@globaledu.com, password: student123)
 - Roles (ADMIN, HOD, FACULTY, STUDENT, PARENT)
 - Sample branch, department, section
 - Sample subjects
@@ -187,11 +209,25 @@ Creates:
 
 ### Development Mode
 
+Backend:
+
 ```bash
+cd state-engine-2
 npm run start:dev
 ```
 
-Watches for file changes and auto-restarts.
+The backend runs on http://localhost:5000 by default.
+
+Frontend:
+
+```bash
+cd state-engine-2/frontend
+npm run dev
+```
+
+The frontend usually runs on http://localhost:3000 or the next available Next.js port.
+
+Backend and frontend both watch for file changes and auto-restart during development.
 
 ### Production Build
 
@@ -233,6 +269,37 @@ POST /auth/register
 ```
 
 Response includes JWT token for subsequent requests.
+
+**Sample Seed Credentials:**
+
+Admin:
+```text
+email: admin@globaledu.com
+password: admin123
+```
+
+Student:
+```text
+email: student01@globaledu.com
+password: student123
+```
+
+## RBAC Notes
+
+Frontend RBAC is handled in `frontend/src/lib/rbac.ts`.
+
+Current RBAC behavior includes:
+- Role-based menus for Admin, Faculty, and Student experiences
+- Campus menu and route access for Admin and Student users with campus permissions
+- Grouped `campus.*` capability handling, such as `campus.feedback`, `campus.lms`, and `campus.hostel`
+- Finance role access limited to `/admin/finance`
+
+After RBAC changes, validate the frontend with:
+
+```bash
+cd frontend
+npm run type-check
+```
 
 ### Users Management
 
@@ -399,7 +466,7 @@ GET    /admissions/parents/:id/students
 
 **Example Request:**
 ```bash
-curl -H "Authorization: Bearer eyJhbGc..." http://localhost:3000/users
+curl -H "Authorization: Bearer eyJhbGc..." http://localhost:5000/users
 ```
 
 ### Token Claims

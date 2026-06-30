@@ -20,6 +20,7 @@ import {
   LineChart,
   User,
   Users,
+  FileText,
 } from 'lucide-react';
 import {
   canAccessMenuItemByCapability,
@@ -52,6 +53,7 @@ const iconByLabel: Record<
   Fees: CreditCard,
   Subjects: BookCopy,
   Profile: User,
+  Documents: FileText,
 };
 
 const themeByRole: Record<ExperienceRole, string> = {

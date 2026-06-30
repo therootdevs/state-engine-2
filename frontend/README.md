@@ -80,7 +80,7 @@ src/
 2. **Configure environment**:
    Create `.env.local` file with:
    ```env
-   NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/api
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api
    NODE_ENV=development
    ```
 
@@ -100,7 +100,7 @@ npm start
 
 ## API Integration
 
-The frontend integrates with the backend API running on `http://localhost:3000/api`.
+The frontend integrates with the backend API running on `http://localhost:5000/api`.
 
 ### Authentication Flow
 
