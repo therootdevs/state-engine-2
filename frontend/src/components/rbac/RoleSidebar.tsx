@@ -50,6 +50,8 @@ const iconByLabel: Record<
   Platform: Building2,
   Reports: LineChart,
   Timeline: LineChart,
+  Scholarships: GraduationCap,
+  'Scholarship Applications': GraduationCap,
   Fees: CreditCard,
   Subjects: BookCopy,
   Profile: User,

@@ -217,9 +217,11 @@ export default function DocumentReviewsPage() {
         />
         <CardBody>
           <div className="mb-5 grid gap-3 lg:grid-cols-[1fr_220px]">
-            <label className="relative block">
+            <label className="relative block text-sm font-medium text-neutral-700" htmlFor="document-search">
+              <span className="sr-only">Search documents</span>
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <input
+                id="document-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search by student, registration number, or document"
@@ -227,9 +229,11 @@ export default function DocumentReviewsPage() {
               />
             </label>
 
-            <label className="relative block">
+            <label className="relative block text-sm font-medium text-neutral-700" htmlFor="document-type-filter">
+              <span className="sr-only">Filter by document type</span>
               <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <select
+                id="document-type-filter"
                 value={documentType}
                 onChange={(event) =>
                   setDocumentType(event.target.value as DocumentType | 'ALL')

@@ -326,6 +326,12 @@ enum DocumentType {
   AADHAAR
 }
 
+enum ScholarshipApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 // ============================================
 // AUTH MODULE
 // ============================================
@@ -838,6 +844,8 @@ model StudentProfile {
   incomeCertificateUrl   String?
   domicileCertificateUrl String?
   aadhaarCardUrl         String?
+
+  applications ScholarshipApplication[]
 
   @@unique([companyId, registrationNo])
   @@unique([companyId, erpLoginId])
@@ -3709,6 +3717,7 @@ model ScholarshipPortal {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([portalUrl])
   @@index([state])
   @@index([portalType])
   @@index([isActive])
@@ -3747,6 +3756,8 @@ model Scholarship {
 
   isActive Boolean @default(true)
 
+  applications ScholarshipApplication[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -3754,4 +3765,31 @@ model Scholarship {
   @@index([portalId])
   @@index([isActive])
   @@map("scholarships")
+}
+
+model ScholarshipApplication {
+  id String @id @default(uuid())
+
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  scholarshipId String
+  scholarship   Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  status ScholarshipApplicationStatus @default(PENDING)
+
+  remarks String?
+
+  appliedAt DateTime @default(now())
+
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@index([studentId])
+  @@index([scholarshipId])
+  @@index([status])
+  @@map("scholarship_applications")
 }

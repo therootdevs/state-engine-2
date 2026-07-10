@@ -26,6 +26,7 @@ import { TenantContextGuard } from '@/common/guards/tenant-context.guard';
 import { RequestContextMiddleware } from '@/common/middleware/request-context.middleware';
 import { ScholarshipsModule } from './modules/scholarships/scholarships.module';
 import { OcrModule } from './modules/ocr/ocr.module';
+import { ScholarshipApplicationsModule } from './modules/scholarship-applications/scholarship-applications.module';
 
 @Module({
   imports: [
@@ -68,6 +69,7 @@ import { OcrModule } from './modules/ocr/ocr.module';
     PlatformModule,
     ScholarshipsModule,
     OcrModule,
+    ScholarshipApplicationsModule,
   ],
   controllers: [AppController],
   providers: [

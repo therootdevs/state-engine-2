@@ -42,6 +42,7 @@ const menuFeatureByHref: Record<string, string | null> = {
   '/admin/attendance': 'attendance',
   '/admin/campus': 'campus',
   '/admin/workflows': null,
+  '/admin/scholarship-applications': null,
   '/admin/control': null,
   '/admin/platform': null,
   '/admin/reports': null,
@@ -104,6 +105,11 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       label: 'Workflows',
       href: '/admin/workflows',
       description: 'Approval queues and process states',
+    },
+    {
+      label: 'Scholarship Applications',
+      href: '/admin/scholarship-applications',
+      description: 'Review student scholarship requests',
     },
     {
       label: 'Control',
@@ -235,10 +241,15 @@ export const menuByRole: Record<ExperienceRole, RoleMenuItem[]> = {
       description: 'My profile details',
     },
     {
-  label: 'Documents',
-  href: '/student/documents',
-  description: 'Upload and manage certificates',
-},
+      label: 'Documents',
+      href: '/student/documents',
+      description: 'Upload and manage certificates',
+    },
+    {
+      label: 'Scholarships',
+      href: '/student/scholarships',
+      description: 'Find and apply for scholarships',
+    },
   ],
 };
 
