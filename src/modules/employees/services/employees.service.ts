@@ -88,15 +88,15 @@ export class EmployeesService {
         : roleName === 'FACULTY'
           ? 'FACULTY'
           : 'EMPLOYEE';
-    const emailBaseIdentity = await this.identityGenerator.previewEmployeeIdentity(
-      {
+    const emailBaseIdentity =
+      await this.identityGenerator.previewEmployeeIdentity({
         companyId,
         departmentId: dto.departmentId,
         roleType,
-      },
-    );
+      });
     const email = (
-      dto.email || `${emailBaseIdentity.employeeLoginId.toLowerCase()}@erp.local`
+      dto.email ||
+      `${emailBaseIdentity.employeeLoginId.toLowerCase()}@erp.local`
     ).toLowerCase();
 
     const existingByEmail = await this.prisma.user.findUnique({
@@ -142,14 +142,15 @@ export class EmployeesService {
         },
       });
 
-      const generatedIdentity = await this.identityGenerator.generateEmployeeIdentity(
-        {
-          companyId,
-          departmentId: dto.departmentId,
-          roleType,
-        },
-        tx,
-      );
+      const generatedIdentity =
+        await this.identityGenerator.generateEmployeeIdentity(
+          {
+            companyId,
+            departmentId: dto.departmentId,
+            roleType,
+          },
+          tx,
+        );
 
       return tx.employeeProfile.create({
         data: {
@@ -248,7 +249,8 @@ export class EmployeesService {
           where: { id: requesterUserId },
           select: { employeeProfile: { select: { departmentId: true } } },
         });
-        where.departmentId = requester?.employeeProfile?.departmentId || '__none__';
+        where.departmentId =
+          requester?.employeeProfile?.departmentId || '__none__';
       }
     }
 
@@ -533,7 +535,8 @@ export class EmployeesService {
     const request = await (this.prisma as any).facultyLeaveRequest.findFirst({
       where: { id: requestId, companyId },
     });
-    if (!request) throw new NotFoundException('Faculty leave request not found');
+    if (!request)
+      throw new NotFoundException('Faculty leave request not found');
     return (this.prisma as any).facultyLeaveRequest.update({
       where: { id: requestId },
       data: {
@@ -544,14 +547,20 @@ export class EmployeesService {
     });
   }
 
-  async getFacultyWorkload(companyId: string, employeeProfileId: string, semesterId?: string) {
+  async getFacultyWorkload(
+    companyId: string,
+    employeeProfileId: string,
+    semesterId?: string,
+  ) {
     const employee = await this.ensureEmployee(companyId, employeeProfileId);
     const faculty = await (this.prisma as any).facultyMaster.findFirst({
       where: { companyId, employeeProfileId: employee.id, isActive: true },
     });
     if (!faculty) throw new NotFoundException('Faculty profile not found');
 
-    const assignments = await (this.prisma as any).subjectFacultyAssignment.findMany({
+    const assignments = await (
+      this.prisma as any
+    ).subjectFacultyAssignment.findMany({
       where: {
         companyId,
         facultyMasterId: faculty.id,
@@ -583,14 +592,26 @@ export class EmployeesService {
     return { snapshot, assignmentsCount: assignments.length, assignments };
   }
 
-  async createFacultyAppraisal(companyId: string, reviewerUserId: string, dto: CreateFacultyAppraisalDto) {
+  async createFacultyAppraisal(
+    companyId: string,
+    reviewerUserId: string,
+    dto: CreateFacultyAppraisalDto,
+  ) {
     await this.ensureEmployee(companyId, dto.employeeProfileId);
     return (this.prisma as any).facultyAppraisal.create({
-      data: { id: uuidv4(), companyId, reviewedByUserId: reviewerUserId, ...dto },
+      data: {
+        id: uuidv4(),
+        companyId,
+        reviewedByUserId: reviewerUserId,
+        ...dto,
+      },
     });
   }
 
-  async addFacultyPublication(companyId: string, dto: CreateFacultyPublicationDto) {
+  async addFacultyPublication(
+    companyId: string,
+    dto: CreateFacultyPublicationDto,
+  ) {
     await this.ensureEmployee(companyId, dto.employeeProfileId);
     return (this.prisma as any).facultyPublication.create({
       data: {
@@ -615,14 +636,20 @@ export class EmployeesService {
     });
   }
 
-  async addFacultyQualification(companyId: string, dto: AddFacultyQualificationDto) {
+  async addFacultyQualification(
+    companyId: string,
+    dto: AddFacultyQualificationDto,
+  ) {
     await this.ensureEmployee(companyId, dto.employeeProfileId);
     return (this.prisma as any).facultyQualificationDocument.create({
       data: { id: uuidv4(), companyId, ...dto },
     });
   }
 
-  async addFacultyAvailability(companyId: string, dto: AddFacultyAvailabilityDto) {
+  async addFacultyAvailability(
+    companyId: string,
+    dto: AddFacultyAvailabilityDto,
+  ) {
     await this.ensureEmployee(companyId, dto.employeeProfileId);
     return (this.prisma as any).facultyAvailabilityBlock.create({
       data: {
@@ -638,7 +665,9 @@ export class EmployeesService {
 
   async assignHodTerm(companyId: string, dto: AssignHodTermDto) {
     await this.ensureEmployee(companyId, dto.employeeProfileId);
-    const department = await this.prisma.department.findUnique({ where: { id: dto.departmentId } });
+    const department = await this.prisma.department.findUnique({
+      where: { id: dto.departmentId },
+    });
     if (!department || department.companyId !== companyId) {
       throw new NotFoundException('Department not found');
     }
@@ -666,8 +695,11 @@ export class EmployeesService {
     dto: TransferFacultyDto,
   ) {
     const employee = await this.ensureEmployee(companyId, employeeProfileId);
-    const department = await this.prisma.department.findUnique({ where: { id: dto.toDepartmentId } });
-    if (!department || department.companyId !== companyId) throw new NotFoundException('Department not found');
+    const department = await this.prisma.department.findUnique({
+      where: { id: dto.toDepartmentId },
+    });
+    if (!department || department.companyId !== companyId)
+      throw new NotFoundException('Department not found');
     const result = await this.prisma.$transaction(async (tx) => {
       const updated = await tx.employeeProfile.update({
         where: { id: employeeProfileId },
@@ -689,7 +721,11 @@ export class EmployeesService {
     return result;
   }
 
-  async createRelievingRecord(companyId: string, employeeProfileId: string, dto: CreateRelievingRecordDto) {
+  async createRelievingRecord(
+    companyId: string,
+    employeeProfileId: string,
+    dto: CreateRelievingRecordDto,
+  ) {
     await this.ensureEmployee(companyId, employeeProfileId);
     return (this.prisma as any).facultyRelievingRecord.upsert({
       where: { employeeProfileId },
@@ -711,7 +747,10 @@ export class EmployeesService {
     });
   }
 
-  async createVisitingContract(companyId: string, dto: CreateVisitingContractDto) {
+  async createVisitingContract(
+    companyId: string,
+    dto: CreateVisitingContractDto,
+  ) {
     await this.ensureEmployee(companyId, dto.employeeProfileId);
     return (this.prisma as any).visitingFacultyContract.create({
       data: {
@@ -727,8 +766,14 @@ export class EmployeesService {
     });
   }
 
-  async addVisitingPayment(companyId: string, contractId: string, dto: AddVisitingPaymentDto) {
-    const contract = await (this.prisma as any).visitingFacultyContract.findFirst({
+  async addVisitingPayment(
+    companyId: string,
+    contractId: string,
+    dto: AddVisitingPaymentDto,
+  ) {
+    const contract = await (
+      this.prisma as any
+    ).visitingFacultyContract.findFirst({
       where: { id: contractId, companyId },
     });
     if (!contract) throw new NotFoundException('Visiting contract not found');
@@ -745,7 +790,10 @@ export class EmployeesService {
     });
   }
 
-  async detectFacultyTimetableConflicts(companyId: string, facultyMasterId: string) {
+  async detectFacultyTimetableConflicts(
+    companyId: string,
+    facultyMasterId: string,
+  ) {
     const slots = await this.prisma.timetableSlot.findMany({
       where: { companyId, facultyMasterId },
       orderBy: [{ dayOfWeek: 'asc' }, { startTime: 'asc' }],
@@ -754,8 +802,15 @@ export class EmployeesService {
     for (let i = 0; i < slots.length; i += 1) {
       for (let j = i + 1; j < slots.length; j += 1) {
         if (slots[i].dayOfWeek !== slots[j].dayOfWeek) break;
-        if (slots[i].endTime > slots[j].startTime && slots[i].startTime < slots[j].endTime) {
-          conflicts.push({ slotA: slots[i].id, slotB: slots[j].id, dayOfWeek: slots[i].dayOfWeek });
+        if (
+          slots[i].endTime > slots[j].startTime &&
+          slots[i].startTime < slots[j].endTime
+        ) {
+          conflicts.push({
+            slotA: slots[i].id,
+            slotB: slots[j].id,
+            dayOfWeek: slots[i].dayOfWeek,
+          });
         }
       }
     }
@@ -766,12 +821,14 @@ export class EmployeesService {
     const employee = await this.prisma.employeeProfile.findFirst({
       where: { companyId, userId, isActive: true },
     });
-    if (!employee) throw new NotFoundException('Faculty employee profile not found');
+    if (!employee)
+      throw new NotFoundException('Faculty employee profile not found');
 
     const faculty = await (this.prisma as any).facultyMaster.findFirst({
       where: { companyId, employeeProfileId: employee.id, isActive: true },
     });
-    if (!faculty) throw new NotFoundException('Faculty master profile not found');
+    if (!faculty)
+      throw new NotFoundException('Faculty master profile not found');
 
     const [assignments, lmsMaterials, timetableSlots] = await Promise.all([
       (this.prisma as any).subjectFacultyAssignment.findMany({

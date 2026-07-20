@@ -26,7 +26,11 @@ import { promises as fs } from 'fs';
 export class AttendanceService {
   constructor(private prisma: PrismaService) {}
 
-  private async ensureNotFrozen(companyId: string, sectionId?: string, date?: Date) {
+  private async ensureNotFrozen(
+    companyId: string,
+    sectionId?: string,
+    date?: Date,
+  ) {
     if (!sectionId || !date) return;
     const month = date.getMonth() + 1;
     const year = date.getFullYear();
@@ -286,7 +290,11 @@ export class AttendanceService {
     markAttendanceDto: MarkAttendanceDto,
   ) {
     const session = await this.getSession(sessionId, companyId);
-    await this.ensureNotFrozen(companyId, session.sectionId || undefined, session.sessionDate);
+    await this.ensureNotFrozen(
+      companyId,
+      session.sectionId || undefined,
+      session.sessionDate,
+    );
 
     // Check if student exists
     const student = await this.prisma.studentProfile.findUnique({
@@ -317,7 +325,10 @@ export class AttendanceService {
         },
       });
       if (markAttendanceDto.status === 'ABSENT') {
-        await this.dispatchSameDayAbsentAlert(companyId, markAttendanceDto.studentId);
+        await this.dispatchSameDayAbsentAlert(
+          companyId,
+          markAttendanceDto.studentId,
+        );
       }
       return updated;
     }
@@ -334,7 +345,10 @@ export class AttendanceService {
       },
     });
     if (markAttendanceDto.status === 'ABSENT') {
-      await this.dispatchSameDayAbsentAlert(companyId, markAttendanceDto.studentId);
+      await this.dispatchSameDayAbsentAlert(
+        companyId,
+        markAttendanceDto.studentId,
+      );
     }
     return created;
   }
@@ -345,7 +359,11 @@ export class AttendanceService {
     markBulkAttendanceDto: MarkBulkAttendanceDto,
   ) {
     const session = await this.getSession(sessionId, companyId);
-    await this.ensureNotFrozen(companyId, session.sectionId || undefined, session.sessionDate);
+    await this.ensureNotFrozen(
+      companyId,
+      session.sectionId || undefined,
+      session.sessionDate,
+    );
 
     // CRITICAL: Replace N queries with 2 queries (check existing + bulk upsert)
     return this.prisma.$transaction(async (tx: any) => {
@@ -564,7 +582,11 @@ export class AttendanceService {
 
   async deleteSession(sessionId: string, companyId: string) {
     const session = await this.getSession(sessionId, companyId);
-    await this.ensureNotFrozen(companyId, session.sectionId || undefined, session.sessionDate);
+    await this.ensureNotFrozen(
+      companyId,
+      session.sectionId || undefined,
+      session.sessionDate,
+    );
 
     return this.prisma.attendanceSession.delete({
       where: { id: sessionId },
@@ -608,7 +630,11 @@ export class AttendanceService {
     dto: MarkMedicalLeaveDto,
   ) {
     const session = await this.getSession(sessionId, companyId);
-    await this.ensureNotFrozen(companyId, session.sectionId || undefined, session.sessionDate);
+    await this.ensureNotFrozen(
+      companyId,
+      session.sectionId || undefined,
+      session.sessionDate,
+    );
     const existing = await this.prisma.attendanceRecord.findUnique({
       where: { sessionId_studentId: { sessionId, studentId: dto.studentId } },
     });
@@ -649,10 +675,7 @@ export class AttendanceService {
     });
   }
 
-  async detectProxyAttendanceAnomalies(
-    companyId: string,
-    date: Date,
-  ) {
+  async detectProxyAttendanceAnomalies(companyId: string, date: Date) {
     const startOfDay = new Date(date);
     startOfDay.setHours(0, 0, 0, 0);
     const endOfDay = new Date(startOfDay);
@@ -674,7 +697,9 @@ export class AttendanceService {
     }
     const anomalies: any[] = [];
     byStudent.forEach((list, studentId) => {
-      const sections = new Set(list.map((x) => x.session.sectionId).filter(Boolean));
+      const sections = new Set(
+        list.map((x) => x.session.sectionId).filter(Boolean),
+      );
       if (sections.size > 1) {
         anomalies.push({
           studentId,
@@ -700,11 +725,15 @@ export class AttendanceService {
     requestId: string,
     dto: ReviewCondonationRequestDto,
   ) {
-    const req = await (this.prisma as any).attendanceCondonationRequest.findFirst({
+    const req = await (
+      this.prisma as any
+    ).attendanceCondonationRequest.findFirst({
       where: { id: requestId, companyId },
     });
     if (!req) throw new NotFoundException('Condonation request not found');
-    const updated = await (this.prisma as any).attendanceCondonationRequest.update({
+    const updated = await (
+      this.prisma as any
+    ).attendanceCondonationRequest.update({
       where: { id: requestId },
       data: {
         status: dto.status,
@@ -714,7 +743,10 @@ export class AttendanceService {
     if (dto.status === 'APPROVED') {
       await this.prisma.attendanceRecord.updateMany({
         where: { companyId, studentId: req.studentId },
-        data: { isCondoned: true, condonationPercent: req.requestedPercent } as any,
+        data: {
+          isCondoned: true,
+          condonationPercent: req.requestedPercent,
+        } as any,
       });
     }
     return updated;
@@ -784,7 +816,10 @@ export class AttendanceService {
         },
       },
     });
-    const byFaculty = new Map<string, { scheduled: number; conducted: number }>();
+    const byFaculty = new Map<
+      string,
+      { scheduled: number; conducted: number }
+    >();
     for (const slot of slots) {
       const key = String(slot.facultyMasterId);
       const existing = byFaculty.get(key) || { scheduled: 0, conducted: 0 };
@@ -825,7 +860,9 @@ export class AttendanceService {
       include: { session: true, studentProfile: true },
     });
     const total = records.length;
-    const present = records.filter((r) => ['PRESENT', 'LATE', 'OD'].includes(r.status)).length;
+    const present = records.filter((r) =>
+      ['PRESENT', 'LATE', 'OD'].includes(r.status),
+    ).length;
     const byDept = new Map<string, { total: number; present: number }>();
     for (const r of records) {
       const dept = r.studentProfile.departmentId || 'UNKNOWN';
@@ -836,12 +873,16 @@ export class AttendanceService {
     }
     return {
       totalRecords: total,
-      overallPercentage: total > 0 ? Number(((present / total) * 100).toFixed(2)) : 0,
-      departmentBreakdown: Array.from(byDept.entries()).map(([departmentId, v]) => ({
-        departmentId,
-        total: v.total,
-        percentage: v.total > 0 ? Number(((v.present / v.total) * 100).toFixed(2)) : 0,
-      })),
+      overallPercentage:
+        total > 0 ? Number(((present / total) * 100).toFixed(2)) : 0,
+      departmentBreakdown: Array.from(byDept.entries()).map(
+        ([departmentId, v]) => ({
+          departmentId,
+          total: v.total,
+          percentage:
+            v.total > 0 ? Number(((v.present / v.total) * 100).toFixed(2)) : 0,
+        }),
+      ),
     };
   }
 
@@ -866,7 +907,10 @@ export class AttendanceService {
     return where;
   }
 
-  private async dispatchSameDayAbsentAlert(companyId: string, studentId: string) {
+  private async dispatchSameDayAbsentAlert(
+    companyId: string,
+    studentId: string,
+  ) {
     const student: any = await this.prisma.studentProfile.findUnique(<any>{
       where: { id: studentId },
       include: {
@@ -907,7 +951,11 @@ export class AttendanceService {
     }
   }
 
-  private async getHolidayDatesInRange(companyId: string, fromDate?: Date, toDate?: Date) {
+  private async getHolidayDatesInRange(
+    companyId: string,
+    fromDate?: Date,
+    toDate?: Date,
+  ) {
     if (!fromDate || !toDate) return new Set<string>();
     const holidays = await (this.prisma as any).academicCalendarEvent.findMany({
       where: {

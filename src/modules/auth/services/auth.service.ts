@@ -68,7 +68,8 @@ export class AuthService {
       return 'ADMIN';
     }
     if (raw.startsWith('HOD')) return 'HOD';
-    if (raw.startsWith('FACULTY') || raw.startsWith('TEACHER')) return 'FACULTY';
+    if (raw.startsWith('FACULTY') || raw.startsWith('TEACHER'))
+      return 'FACULTY';
     if (raw.startsWith('FINANCE')) return 'FINANCE';
     if (raw.startsWith('PARENT')) return 'PARENT';
     if (raw.startsWith('STUDENT')) return 'STUDENT';
@@ -131,7 +132,9 @@ export class AuthService {
     const roles = this.extractRoles(user as any);
     const hasAdminRole = roles.includes('ADMIN');
     if (hasAdminRole) {
-      const security = await (this.prisma as any).adminUserSecuritySetting.findUnique({
+      const security = await (
+        this.prisma as any
+      ).adminUserSecuritySetting.findUnique({
         where: { userId: user.id },
       });
       if (security?.twoFactorEnabled) {
@@ -593,7 +596,7 @@ export class AuthService {
     }
 
     const canonicalRoles = this.resolveCanonicalRoles(
-      (((user as any).userRoles || []) as any[]),
+      ((user as any).userRoles || []) as any[],
     );
     const roleNames = (((user as any).userRoles || []) as any[])
       .map((r) => r.role?.name)
@@ -954,7 +957,8 @@ export class AuthService {
           ? 'ADMIN'
           : normalized.startsWith('HOD')
             ? 'HOD'
-            : normalized.startsWith('FACULTY') || normalized.startsWith('TEACHER')
+            : normalized.startsWith('FACULTY') ||
+                normalized.startsWith('TEACHER')
               ? 'FACULTY'
               : normalized.startsWith('STUDENT')
                 ? 'STUDENT'

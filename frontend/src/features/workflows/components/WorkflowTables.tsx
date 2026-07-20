@@ -142,7 +142,11 @@ export function InboxTable({ tasks, onReview, onDetails }: InboxTableProps) {
             const workflow = getInboxWorkflow(row);
             return workflow ? (
               <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" onClick={() => onReview(workflow)}>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => onReview(workflow)}
+                >
                   Review
                 </Button>
                 <Button
@@ -256,4 +260,3 @@ export function DeadLetterList({
     </div>
   );
 }
-

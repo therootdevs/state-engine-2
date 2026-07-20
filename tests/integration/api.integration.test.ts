@@ -89,18 +89,24 @@ describe('ERP Backend APIs - Integration Tests', () => {
       expect(profile.attendanceStats).toHaveProperty('presentDays');
       expect(profile.attendanceStats).toHaveProperty('attendancePercentage');
       expect(profile.attendanceStats).toHaveProperty('status');
-      expect(['good', 'warning', 'critical']).toContain(profile.attendanceStats.status);
+      expect(['good', 'warning', 'critical']).toContain(
+        profile.attendanceStats.status,
+      );
 
       // Validate fee status
       expect(profile.feeStatus).toHaveProperty('totalFees');
       expect(profile.feeStatus).toHaveProperty('amountPaid');
       expect(profile.feeStatus).toHaveProperty('paymentPercentage');
-      expect(['CLEARED', 'CRITICAL', 'OVERDUE', 'PENDING']).toContain(profile.feeStatus.status);
+      expect(['CLEARED', 'CRITICAL', 'OVERDUE', 'PENDING']).toContain(
+        profile.feeStatus.status,
+      );
 
       // Validate academic stats
       expect(profile.academicStats).toHaveProperty('totalExams');
       expect(profile.academicStats).toHaveProperty('averageMarks');
-      expect(['A', 'B', 'C', 'D']).toContain(profile.academicStats.overallGrade);
+      expect(['A', 'B', 'C', 'D']).toContain(
+        profile.academicStats.overallGrade,
+      );
     });
 
     it('GET /students/profile/:id/attendance-stats - should return only attendance stats', async () => {
@@ -113,8 +119,11 @@ describe('ERP Backend APIs - Integration Tests', () => {
       expect(response.body).toHaveProperty('presentDays');
       expect(response.body).toHaveProperty('absentDays');
       expect(response.body).toHaveProperty('lateDays');
-      expect(response.body.presentDays + response.body.absentDays + response.body.lateDays)
-        .toBeLessThanOrEqual(response.body.totalDays);
+      expect(
+        response.body.presentDays +
+          response.body.absentDays +
+          response.body.lateDays,
+      ).toBeLessThanOrEqual(response.body.totalDays);
     });
 
     it('GET /students/profile/:id/fee-status - should return only fee status', async () => {
@@ -126,8 +135,9 @@ describe('ERP Backend APIs - Integration Tests', () => {
       expect(response.body).toHaveProperty('totalFees');
       expect(response.body).toHaveProperty('amountPaid');
       expect(response.body).toHaveProperty('pendingFees');
-      expect(response.body.amountPaid + response.body.pendingFees)
-        .toBe(response.body.totalFees);
+      expect(response.body.amountPaid + response.body.pendingFees).toBe(
+        response.body.totalFees,
+      );
     });
   });
 
@@ -419,7 +429,9 @@ describe('ERP Backend APIs - Integration Tests', () => {
           studentId: testStudentId,
           amount: 10000,
           particulars: 'Tuition Fee - Test Month',
-          dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+            .toISOString()
+            .split('T')[0],
           feeType: 'TUITION',
         })
         .expect(201);
@@ -477,7 +489,9 @@ describe('ERP Backend APIs - Integration Tests', () => {
       expect(response.body.financialSummary).toHaveProperty('totalStudents');
       expect(response.body.financialSummary).toHaveProperty('totalFees');
       expect(response.body.financialSummary).toHaveProperty('totalPayments');
-      expect(response.body.financialSummary).toHaveProperty('collectionPercentage');
+      expect(response.body.financialSummary).toHaveProperty(
+        'collectionPercentage',
+      );
     });
   });
 

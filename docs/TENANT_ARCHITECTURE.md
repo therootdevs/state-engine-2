@@ -26,8 +26,8 @@ SUPER ADMIN (Platform)
 
 Notes:
 
-1. Current code uses `companyId` as tenant boundary.  
-2. `organizationId` in this document maps to current `companyId` until explicit rename/migration is planned.  
+1. Current code uses `companyId` as tenant boundary.
+2. `organizationId` in this document maps to current `companyId` until explicit rename/migration is planned.
 3. New hierarchy entities must be introduced incrementally and backward-compatibly.
 
 ---
@@ -248,4 +248,3 @@ Any new tenant-related feature is compliant only if:
 4. Events/workflows include tenant context
 5. Auditing is included for privileged actions
 6. Changes are additive and backward-compatible with current modules
-

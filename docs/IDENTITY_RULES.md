@@ -328,4 +328,3 @@ Identity operations must be audit logged.
 3. All identity queries must be tenant-scoped.
 4. All identity formats must be configuration-driven or default-policy-driven, never hardcoded in controllers.
 5. Existing issued IDs remain backward-compatible and immutable.
-

@@ -16,7 +16,8 @@ export const useSocket = () => {
   const { user } = useAuth();
   const { setConnected, setUser, addEvent, setConnectionError } =
     useRealtimeStore();
-  const { addNotification, markAsRead, setUnreadCount } = useNotificationStore();
+  const { addNotification, markAsRead, setUnreadCount } =
+    useNotificationStore();
   const reconnectAttempts = useRef(0);
   const maxReconnectAttempts = 5;
   const realtimeEnabled = process.env.NEXT_PUBLIC_ENABLE_REALTIME === 'true';

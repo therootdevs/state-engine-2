@@ -1,4 +1,8 @@
-import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+} from '@nestjs/common';
 import { PrismaService } from '@/common/database/prisma.service';
 
 type TxClient = any;
@@ -25,7 +29,12 @@ export class IdentityGeneratorService {
   async generateStudentIdentity(
     input: StudentIdentityInput,
     tx?: TxClient,
-  ): Promise<{ studentId: string; loginUsername: string; registrationNo: string; rollNumber: number }> {
+  ): Promise<{
+    studentId: string;
+    loginUsername: string;
+    registrationNo: string;
+    rollNumber: number;
+  }> {
     const client = tx || this.prisma;
     const [company, department] = await Promise.all([
       client.company.findUnique({
@@ -42,7 +51,9 @@ export class IdentityGeneratorService {
       throw new BadRequestException('Company not found for student identity');
     }
     if (!department || department.companyId !== input.companyId) {
-      throw new BadRequestException('Department not found for student identity');
+      throw new BadRequestException(
+        'Department not found for student identity',
+      );
     }
 
     const companyCode = this.normalizeToken(company.companyCode);
@@ -114,7 +125,9 @@ export class IdentityGeneratorService {
       select: { id: true, companyCode: true },
     });
     if (!company) {
-      throw new BadRequestException('Company not found for employee identity preview');
+      throw new BadRequestException(
+        'Company not found for employee identity preview',
+      );
     }
 
     let departmentCode = 'GEN';
@@ -125,7 +138,9 @@ export class IdentityGeneratorService {
         select: { id: true, code: true, companyId: true },
       });
       if (!dept || dept.companyId !== input.companyId) {
-        throw new BadRequestException('Department not found for employee preview');
+        throw new BadRequestException(
+          'Department not found for employee preview',
+        );
       }
       departmentCode = this.normalizeToken(dept.code);
       scopeKey = dept.id;
@@ -141,14 +156,32 @@ export class IdentityGeneratorService {
     const companyCode = this.normalizeToken(company.companyCode);
     if (input.roleType === 'FACULTY') {
       const value = `FAC-${companyCode}-${departmentCode}-${String(seq).padStart(3, '0')}`;
-      return { employeeId: value, employeeLoginId: value, nextNumber: seq, companyCode, departmentCode };
+      return {
+        employeeId: value,
+        employeeLoginId: value,
+        nextNumber: seq,
+        companyCode,
+        departmentCode,
+      };
     }
     if (input.roleType === 'ADMIN') {
       const value = `ADMIN-${companyCode}-${String(seq).padStart(3, '0')}`;
-      return { employeeId: value, employeeLoginId: value, nextNumber: seq, companyCode, departmentCode: 'ORG' };
+      return {
+        employeeId: value,
+        employeeLoginId: value,
+        nextNumber: seq,
+        companyCode,
+        departmentCode: 'ORG',
+      };
     }
     const value = `EMP-${companyCode}-${departmentCode}-${String(seq).padStart(3, '0')}`;
-    return { employeeId: value, employeeLoginId: value, nextNumber: seq, companyCode, departmentCode };
+    return {
+      employeeId: value,
+      employeeLoginId: value,
+      nextNumber: seq,
+      companyCode,
+      departmentCode,
+    };
   }
 
   async generateEmployeeIdentity(input: EmployeeIdentityInput, tx?: TxClient) {
@@ -169,7 +202,9 @@ export class IdentityGeneratorService {
         select: { id: true, code: true, companyId: true },
       });
       if (!dept || dept.companyId !== input.companyId) {
-        throw new BadRequestException('Department not found for employee identity');
+        throw new BadRequestException(
+          'Department not found for employee identity',
+        );
       }
       departmentCode = this.normalizeToken(dept.code);
       scopeKey = dept.id;
@@ -220,7 +255,11 @@ export class IdentityGeneratorService {
     return `ADMIN-${companyCode}-${String(nextNumber).padStart(3, '0')}`;
   }
 
-  async generateInvoiceNumber(companyId: string, invoiceDate = new Date(), tx?: TxClient) {
+  async generateInvoiceNumber(
+    companyId: string,
+    invoiceDate = new Date(),
+    tx?: TxClient,
+  ) {
     const client = tx || this.prisma;
     const company = await client.company.findUnique({
       where: { id: companyId },
@@ -230,12 +269,22 @@ export class IdentityGeneratorService {
       throw new BadRequestException('Company not found for invoice identity');
     }
     const fy = this.financialYearToken(invoiceDate);
-    const seq = await this.nextSequence(companyId, 'INVOICE', 'ORG', fy, client);
+    const seq = await this.nextSequence(
+      companyId,
+      'INVOICE',
+      'ORG',
+      fy,
+      client,
+    );
     const companyCode = this.normalizeToken(company.companyCode);
     return `INV-${companyCode}-${fy}-${String(seq).padStart(4, '0')}`;
   }
 
-  async generateReceiptNumber(companyId: string, paymentDate = new Date(), tx?: TxClient) {
+  async generateReceiptNumber(
+    companyId: string,
+    paymentDate = new Date(),
+    tx?: TxClient,
+  ) {
     const client = tx || this.prisma;
     const company = await client.company.findUnique({
       where: { id: companyId },
@@ -245,12 +294,22 @@ export class IdentityGeneratorService {
       throw new BadRequestException('Company not found for receipt identity');
     }
     const fy = this.financialYearToken(paymentDate);
-    const seq = await this.nextSequence(companyId, 'RECEIPT', 'ORG', fy, client);
+    const seq = await this.nextSequence(
+      companyId,
+      'RECEIPT',
+      'ORG',
+      fy,
+      client,
+    );
     const companyCode = this.normalizeToken(company.companyCode);
     return `RCPT-${companyCode}-${fy}-${String(seq).padStart(5, '0')}`;
   }
 
-  async generateRefundReceiptNumber(companyId: string, paymentDate = new Date(), tx?: TxClient) {
+  async generateRefundReceiptNumber(
+    companyId: string,
+    paymentDate = new Date(),
+    tx?: TxClient,
+  ) {
     const client = tx || this.prisma;
     const company = await client.company.findUnique({
       where: { id: companyId },
@@ -260,7 +319,13 @@ export class IdentityGeneratorService {
       throw new BadRequestException('Company not found for refund identity');
     }
     const fy = this.financialYearToken(paymentDate);
-    const seq = await this.nextSequence(companyId, 'REFUND_RECEIPT', 'ORG', fy, client);
+    const seq = await this.nextSequence(
+      companyId,
+      'REFUND_RECEIPT',
+      'ORG',
+      fy,
+      client,
+    );
     const companyCode = this.normalizeToken(company.companyCode);
     return `RFD-${companyCode}-${fy}-${String(seq).padStart(5, '0')}`;
   }

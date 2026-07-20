@@ -46,7 +46,7 @@ npm run dev
 
 1. **Open Admin Dashboard**: http://localhost:3000/dashboard/admin
 2. **Open Browser DevTools**: Press F12
-3. **Check Network Tab**: 
+3. **Check Network Tab**:
    - Look for WebSocket connection to `/socket.io`
    - Should show "101 Web Socket Protocol Handshake"
 4. **Check Console**:
@@ -106,25 +106,25 @@ npm run web:start
 
 ### Endpoint Summary
 
-| Module | Method | Endpoint | Status |
-|--------|--------|----------|--------|
-| Students | GET | `/api/students` | ✅ |
-| Students | GET | `/api/students/:id` | ✅ |
-| Students | POST | `/api/students` | ✅ |
-| Students | PUT | `/api/students/:id` | ✅ |
-| Academics | GET | `/api/academics/branches` | ✅ |
-| Academics | GET | `/api/academics/branches/:id` | ✅ |
-| Academics | GET | `/api/academics/sections/:id` | ✅ |
-| Attendance | POST | `/api/attendance/sessions` | ✅ |
-| Attendance | POST | `/api/attendance/sessions/:id/records` | ✅ |
-| Attendance | GET | `/api/attendance/reports/:studentId` | ✅ |
-| Finance | POST | `/api/finance/fee-payments` | ✅ |
-| Finance | GET | `/api/finance/ledger/:studentId` | ✅ |
-| Finance | GET | `/api/finance/fee-demands/:studentId` | ✅ |
-| Exams | POST | `/api/exams/schedules` | ✅ |
-| Exams | GET | `/api/exams/results/:studentId` | ✅ |
-| Workflows | GET | `/api/workflows` | 🔲 |
-| Workflows | PUT | `/api/workflows/:id/approve` | 🔲 |
+| Module     | Method | Endpoint                               | Status |
+| ---------- | ------ | -------------------------------------- | ------ |
+| Students   | GET    | `/api/students`                        | ✅     |
+| Students   | GET    | `/api/students/:id`                    | ✅     |
+| Students   | POST   | `/api/students`                        | ✅     |
+| Students   | PUT    | `/api/students/:id`                    | ✅     |
+| Academics  | GET    | `/api/academics/branches`              | ✅     |
+| Academics  | GET    | `/api/academics/branches/:id`          | ✅     |
+| Academics  | GET    | `/api/academics/sections/:id`          | ✅     |
+| Attendance | POST   | `/api/attendance/sessions`             | ✅     |
+| Attendance | POST   | `/api/attendance/sessions/:id/records` | ✅     |
+| Attendance | GET    | `/api/attendance/reports/:studentId`   | ✅     |
+| Finance    | POST   | `/api/finance/fee-payments`            | ✅     |
+| Finance    | GET    | `/api/finance/ledger/:studentId`       | ✅     |
+| Finance    | GET    | `/api/finance/fee-demands/:studentId`  | ✅     |
+| Exams      | POST   | `/api/exams/schedules`                 | ✅     |
+| Exams      | GET    | `/api/exams/results/:studentId`        | ✅     |
+| Workflows  | GET    | `/api/workflows`                       | 🔲     |
+| Workflows  | PUT    | `/api/workflows/:id/approve`           | 🔲     |
 
 ### Frontend Hook Usage
 
@@ -138,20 +138,20 @@ import { useSocket } from '@/hooks/useSocket'
 export function MyComponent() {
   // Fetch data
   const { data: students, isLoading } = useStudents(companyId)
-  
+
   // Record mutation
   const { mutate: recordPayment } = useRecordPayment()
-  
+
   // WebSocket connection
   const { isConnected, subscribe } = useSocket()
-  
+
   // Subscribe to specific student updates
   useEffect(() => {
     if (isConnected && studentId) {
       subscribe('student', studentId)
     }
   }, [isConnected, studentId])
-  
+
   return (
     // Your JSX here
   )
@@ -165,18 +165,18 @@ export function MyComponent() {
 ### Listening to Events
 
 ```typescript
-import { useSocket } from '@/hooks/useSocket'
+import { useSocket } from '@/hooks/useSocket';
 
 export function MyComponent() {
-  const { socket } = useSocket()
-  const { addNotification } = useNotificationStore()
-  
+  const { socket } = useSocket();
+  const { addNotification } = useNotificationStore();
+
   useEffect(() => {
-    if (!socket) return
-    
+    if (!socket) return;
+
     // Listen for student enrollment
     socket.on('student:enrolled', (data) => {
-      console.log('✅ Student enrolled:', data)
+      console.log('✅ Student enrolled:', data);
       addNotification({
         id: `notif-${Date.now()}`,
         userId: userId,
@@ -187,11 +187,11 @@ export function MyComponent() {
         read: false,
         data,
         createdAt: new Date(),
-      })
-    })
-    
-    return () => socket.off('student:enrolled')
-  }, [socket])
+      });
+    });
+
+    return () => socket.off('student:enrolled');
+  }, [socket]);
 }
 ```
 
@@ -199,27 +199,27 @@ export function MyComponent() {
 
 ```javascript
 // Student Events
-socket.on('student:enrolled', data)
-socket.on('student:updated', data)
+socket.on('student:enrolled', data);
+socket.on('student:updated', data);
 
 // Attendance Events
-socket.on('attendance:recorded', data)
-socket.on('attendance-marked', data)
+socket.on('attendance:recorded', data);
+socket.on('attendance-marked', data);
 
 // Finance Events
-socket.on('payment-confirmed', data)
-socket.on('finance:balance-updated', data)
+socket.on('payment-confirmed', data);
+socket.on('finance:balance-updated', data);
 
 // Workflow Events
-socket.on('workflow:state-changed', data)
-socket.on('workflow:completed', data)
+socket.on('workflow:state-changed', data);
+socket.on('workflow:completed', data);
 
 // Notifications
-socket.on('notification', data)
+socket.on('notification', data);
 
 // System
-socket.on('alert', data)
-socket.on('metrics:updated', data)
+socket.on('alert', data);
+socket.on('metrics:updated', data);
 ```
 
 ---
@@ -268,7 +268,7 @@ npm run start:dev
 npm run dev
 ```
 
-###  Debugging
+### Debugging
 
 #### Backend Debugging
 
@@ -315,12 +315,12 @@ export function MyForm() {
     <Card>
       <CardHeader>My Form</CardHeader>
       <CardBody>
-        <Input 
-          label="Name" 
+        <Input
+          label="Name"
           type="text"
           placeholder="Enter name"
         />
-        <Select 
+        <Select
           label="Department"
           options={departments}
         />
@@ -341,6 +341,7 @@ export function MyForm() {
 ### Issue: WebSocket connection fails
 
 **Solution:**
+
 ```bash
 # Check backend is running on port 3000
 netstat -ano | findstr :3000
@@ -352,28 +353,31 @@ netstat -ano | findstr :3000
 ### Issue: React Query cache not updating
 
 **Solution:**
+
 ```typescript
 // Manually invalidate cache
-import { queryClient } from '@/lib/queryClient'
+import { queryClient } from '@/lib/queryClient';
 
-queryClient.invalidateQueries({ queryKey: ['students'] })
+queryClient.invalidateQueries({ queryKey: ['students'] });
 ```
 
 ### Issue: Notifications not appearing
 
 **Solution:**
+
 ```typescript
 // Check NotificationStore
-import { useNotificationStore } from '@/store/notifications'
+import { useNotificationStore } from '@/store/notifications';
 
-const { notifications, unreadCount } = useNotificationStore()
-console.log('Notifications:', notifications)
-console.log('Unread:', unreadCount)
+const { notifications, unreadCount } = useNotificationStore();
+console.log('Notifications:', notifications);
+console.log('Unread:', unreadCount);
 ```
 
 ### Issue: Git clone failed
 
 **Solution:**
+
 ```bash
 # If you encounter merge conflicts or npm issues:
 cd n:\PROJECTS\erp
@@ -421,6 +425,7 @@ npm install --legacy-peer-deps
 ### Getting Help
 
 1. **Check Logs:**
+
    ```bash
    # Backend logs show detailed error messages
    # Frontend browser console (F12)
@@ -448,13 +453,14 @@ npm install --legacy-peer-deps
 ✅ **Workflow Engine** - State machine for complex processes  
 ✅ **Responsive UI** - Tailwind CSS responsive design  
 ✅ **Type-Safe** - Full TypeScript implementation  
-✅ **Scalable** - Architecture supports 1000+ concurrent users  
+✅ **Scalable** - Architecture supports 1000+ concurrent users
 
 ---
 
 **Happy coding! 🚀**
 
 For detailed documentation, see:
+
 - Architecture: `ERP-SYSTEM-ARCHITECTURE.md`
 - Implementation: `ERP-REALTIME-IMPLEMENTATION.md`
 - Tests: `tests/flow*.test.ts`

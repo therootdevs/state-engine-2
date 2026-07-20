@@ -1,14 +1,14 @@
 import { AppService } from '@/app.service';
 export declare class AppController {
-    private readonly appService;
-    constructor(appService: AppService);
-    health(): {
-        status: string;
-        message: string;
-        timestamp: string;
-    };
-    welcome(): {
-        message: string;
-        version: string;
-    };
+  private readonly appService;
+  constructor(appService: AppService);
+  health(): {
+    status: string;
+    message: string;
+    timestamp: string;
+  };
+  welcome(): {
+    message: string;
+    version: string;
+  };
 }

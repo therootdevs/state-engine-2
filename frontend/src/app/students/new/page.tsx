@@ -195,9 +195,9 @@ export default function CreateStudentPage() {
               ? value
                 ? parseInt(value)
                 : undefined
-          : name === 'initialFeePayment'
-            ? Math.max(0, Number(value) || 0)
-            : value,
+              : name === 'initialFeePayment'
+                ? Math.max(0, Number(value) || 0)
+                : value,
     }));
     if (validation[name]) {
       setValidation((prev) => {

@@ -18,7 +18,9 @@ export class TenantContextGuard implements CanActivate {
     }
 
     if (!user.companyId) {
-      throw new UnauthorizedException('Authenticated user is missing company context');
+      throw new UnauthorizedException(
+        'Authenticated user is missing company context',
+      );
     }
 
     const roles = (user.roles || []).map((role: string) =>

@@ -53,8 +53,7 @@ function getDocumentUrl(url: string) {
     return url;
   }
 
-  const API_URL =
-    process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
   return `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
 }
@@ -64,15 +63,13 @@ export default function DocumentReviewsPage() {
   const [documentType, setDocumentType] = useState<DocumentType | 'ALL'>('ALL');
   const [verifyingKey, setVerifyingKey] = useState<string | null>(null);
 
-  const {
-    data,
-    loading,
-    error,
-    refetch,
-  } = useApi<StudentDocumentReview[]>('/students/documents/pending', {
-    staleTimeMs: 5000,
-    refetchIntervalMs: 15000,
-  });
+  const { data, loading, error, refetch } = useApi<StudentDocumentReview[]>(
+    '/students/documents/pending',
+    {
+      staleTimeMs: 5000,
+      refetchIntervalMs: 15000,
+    },
+  );
 
   const reviews = useMemo(() => data || [], [data]);
 
@@ -217,7 +214,10 @@ export default function DocumentReviewsPage() {
         />
         <CardBody>
           <div className="mb-5 grid gap-3 lg:grid-cols-[1fr_220px]">
-            <label className="relative block text-sm font-medium text-neutral-700" htmlFor="document-search">
+            <label
+              className="relative block text-sm font-medium text-neutral-700"
+              htmlFor="document-search"
+            >
               <span className="sr-only">Search documents</span>
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <input
@@ -229,7 +229,10 @@ export default function DocumentReviewsPage() {
               />
             </label>
 
-            <label className="relative block text-sm font-medium text-neutral-700" htmlFor="document-type-filter">
+            <label
+              className="relative block text-sm font-medium text-neutral-700"
+              htmlFor="document-type-filter"
+            >
               <span className="sr-only">Filter by document type</span>
               <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <select
@@ -242,7 +245,9 @@ export default function DocumentReviewsPage() {
               >
                 {DOCUMENT_FILTERS.map((filter) => (
                   <option key={filter} value={filter}>
-                    {filter === 'ALL' ? 'All documents' : DOCUMENT_LABELS[filter]}
+                    {filter === 'ALL'
+                      ? 'All documents'
+                      : DOCUMENT_LABELS[filter]}
                   </option>
                 ))}
               </select>
@@ -335,7 +340,10 @@ export default function DocumentReviewsPage() {
                               className="gap-2"
                               isLoading={isVerifying}
                               onClick={() =>
-                                verifyDocument(document.studentId, document.type)
+                                verifyDocument(
+                                  document.studentId,
+                                  document.type,
+                                )
                               }
                             >
                               <FileCheck2 className="h-4 w-4" />

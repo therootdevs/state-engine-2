@@ -206,7 +206,7 @@ export class AuthController {
       return null;
     }
 
-    const rawAssignments = (((user as any).userRoles || []) as any[]);
+    const rawAssignments = ((user as any).userRoles || []) as any[];
     const roleSet = new Set<string>();
     for (const assignment of rawAssignments) {
       const raw = String(assignment.role?.name || '')

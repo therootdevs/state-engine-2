@@ -5,9 +5,6 @@ import { PrismaService } from '@/common/database/prisma.service';
 
 @Module({
   controllers: [ScholarshipApplicationsController],
-  providers: [
-    ScholarshipApplicationsService,
-    PrismaService,
-  ],
+  providers: [ScholarshipApplicationsService, PrismaService],
 })
 export class ScholarshipApplicationsModule {}

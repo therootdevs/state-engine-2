@@ -35,7 +35,10 @@ export class FinanceReportJobProcessorService {
         });
 
         const completedAt = new Date();
-        const dateToken = completedAt.toISOString().slice(0, 10).replace(/-/g, '');
+        const dateToken = completedAt
+          .toISOString()
+          .slice(0, 10)
+          .replace(/-/g, '');
         const rows = await this.buildRows(
           job.companyId,
           job.type,
@@ -44,7 +47,10 @@ export class FinanceReportJobProcessorService {
         const ws = XLSX.utils.json_to_sheet(rows);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'report');
-        const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) as Buffer;
+        const buffer = XLSX.write(wb, {
+          type: 'buffer',
+          bookType: 'xlsx',
+        }) as Buffer;
         const dir = join(process.cwd(), 'uploads', 'reports', job.companyId);
         await fs.mkdir(dir, { recursive: true });
         const fileName = `${job.type.toLowerCase()}-${dateToken}-${job.id.slice(0, 8)}.xlsx`;
@@ -86,7 +92,13 @@ export class FinanceReportJobProcessorService {
     if (type === 'FINANCE_COLLECTION') {
       const rows = await this.prisma.feePayment.findMany({
         where: { companyId, approvalStatus: 'APPROVED' },
-        select: { id: true, studentId: true, amount: true, paymentDate: true, paymentMethod: true },
+        select: {
+          id: true,
+          studentId: true,
+          amount: true,
+          paymentDate: true,
+          paymentMethod: true,
+        },
         take: 5000,
         orderBy: { paymentDate: 'desc' },
       });
@@ -101,7 +113,13 @@ export class FinanceReportJobProcessorService {
     if (type === 'FINANCE_OUTSTANDING') {
       const rows = await this.prisma.feeDemand.findMany({
         where: { companyId, status: { in: ['PENDING', 'PARTIAL'] } as any },
-        select: { id: true, studentId: true, amount: true, dueDate: true, status: true },
+        select: {
+          id: true,
+          studentId: true,
+          amount: true,
+          dueDate: true,
+          status: true,
+        },
         take: 5000,
         orderBy: { dueDate: 'asc' },
       });
@@ -146,7 +164,11 @@ export class FinanceReportJobProcessorService {
         percentage:
           Number(r.exam.totalMarks || 0) > 0
             ? Number(
-                ((Number(r.marksObtained || 0) / Number(r.exam.totalMarks || 1)) * 100).toFixed(2),
+                (
+                  (Number(r.marksObtained || 0) /
+                    Number(r.exam.totalMarks || 1)) *
+                  100
+                ).toFixed(2),
               )
             : 0,
         grade: r.grade,

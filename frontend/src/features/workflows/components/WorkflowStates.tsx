@@ -27,13 +27,20 @@ export function WorkflowErrorState({
 }) {
   return (
     <div className="rounded-lg border border-red-200 bg-red-50 p-5">
-      <p className="text-sm font-semibold text-red-900">Unable to load workflows</p>
+      <p className="text-sm font-semibold text-red-900">
+        Unable to load workflows
+      </p>
       <p className="mt-1 text-sm text-red-800">{message}</p>
-      <Button type="button" size="sm" variant="secondary" className="mt-4 gap-2" onClick={onRetry}>
+      <Button
+        type="button"
+        size="sm"
+        variant="secondary"
+        className="mt-4 gap-2"
+        onClick={onRetry}
+      >
         <RefreshCw className="h-4 w-4" />
         Retry
       </Button>
     </div>
   );
 }
-

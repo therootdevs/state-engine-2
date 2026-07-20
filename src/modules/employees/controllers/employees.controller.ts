@@ -147,7 +147,11 @@ export class EmployeesController {
     @GetCompanyId() companyId: string,
     @Body() dto: CreateFacultyLeaveDto,
   ) {
-    return this.employeesService.createFacultyLeaveRequest(companyId, employeeId, dto);
+    return this.employeesService.createFacultyLeaveRequest(
+      companyId,
+      employeeId,
+      dto,
+    );
   }
 
   @Put('faculty-leave/:requestId/review')
@@ -158,7 +162,12 @@ export class EmployeesController {
     @GetUserId() userId: string,
     @Body() dto: ReviewFacultyLeaveDto,
   ) {
-    return this.employeesService.reviewFacultyLeaveRequest(companyId, requestId, userId, dto);
+    return this.employeesService.reviewFacultyLeaveRequest(
+      companyId,
+      requestId,
+      userId,
+      dto,
+    );
   }
 
   @Get(':id/workload')
@@ -168,7 +177,11 @@ export class EmployeesController {
     @GetCompanyId() companyId: string,
     @Query('semesterId') semesterId?: string,
   ) {
-    return this.employeesService.getFacultyWorkload(companyId, employeeId, semesterId);
+    return this.employeesService.getFacultyWorkload(
+      companyId,
+      employeeId,
+      semesterId,
+    );
   }
 
   @Post('appraisals')
@@ -234,7 +247,12 @@ export class EmployeesController {
     @GetUserId() userId: string,
     @Body() dto: TransferFacultyDto,
   ) {
-    return this.employeesService.transferFaculty(companyId, employeeId, userId, dto);
+    return this.employeesService.transferFaculty(
+      companyId,
+      employeeId,
+      userId,
+      dto,
+    );
   }
 
   @Post(':id/relieving')
@@ -244,7 +262,11 @@ export class EmployeesController {
     @GetCompanyId() companyId: string,
     @Body() dto: CreateRelievingRecordDto,
   ) {
-    return this.employeesService.createRelievingRecord(companyId, employeeId, dto);
+    return this.employeesService.createRelievingRecord(
+      companyId,
+      employeeId,
+      dto,
+    );
   }
 
   @Post('visiting-contracts')
@@ -272,7 +294,10 @@ export class EmployeesController {
     @Param('facultyMasterId') facultyMasterId: string,
     @GetCompanyId() companyId: string,
   ) {
-    return this.employeesService.detectFacultyTimetableConflicts(companyId, facultyMasterId);
+    return this.employeesService.detectFacultyTimetableConflicts(
+      companyId,
+      facultyMasterId,
+    );
   }
 
   @Get('faculty/self-service/portal')

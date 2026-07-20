@@ -604,8 +604,12 @@ export class AcademicsController {
       Number(skip),
       Number(take),
     );
-    const total = await this.academicsService.getProgramsCountForCompany(companyId);
-    return { data, pagination: { total, skip: Number(skip), take: Number(take) } };
+    const total =
+      await this.academicsService.getProgramsCountForCompany(companyId);
+    return {
+      data,
+      pagination: { total, skip: Number(skip), take: Number(take) },
+    };
   }
 
   @Put('programs/:id')
@@ -616,7 +620,12 @@ export class AcademicsController {
     @GetUserId() userId: string,
     @Body() dto: UpdateProgramDto,
   ) {
-    return this.academicsService.updateProgram(programId, companyId, userId, dto);
+    return this.academicsService.updateProgram(
+      programId,
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   // BRANCH ENDPOINTS

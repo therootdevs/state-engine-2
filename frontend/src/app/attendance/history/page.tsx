@@ -57,7 +57,8 @@ export default function AttendanceHistoryPage() {
   const { data: payload, loading } = useApi<
     { data?: HistorySession[] } | HistorySession[]
   >(endpoint, {
-    staleTimeMs: 10000, refetchIntervalMs: 15000,
+    staleTimeMs: 10000,
+    refetchIntervalMs: 15000,
   });
 
   const rows = Array.isArray(payload)
@@ -176,4 +177,3 @@ export default function AttendanceHistoryPage() {
     </div>
   );
 }
-

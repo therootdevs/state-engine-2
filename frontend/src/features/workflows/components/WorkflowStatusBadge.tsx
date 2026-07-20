@@ -3,7 +3,11 @@
 import { Badge } from '@/components/Badge';
 import { WorkflowState } from '../types';
 
-export function WorkflowStatusBadge({ state }: { state: WorkflowState | string }) {
+export function WorkflowStatusBadge({
+  state,
+}: {
+  state: WorkflowState | string;
+}) {
   const normalized = String(state || 'PENDING').toUpperCase();
 
   if (normalized === 'COMPLETED' || normalized === 'APPROVED') {
@@ -20,4 +24,3 @@ export function WorkflowStatusBadge({ state }: { state: WorkflowState | string }
 
   return <Badge variant="warning">PENDING</Badge>;
 }
-

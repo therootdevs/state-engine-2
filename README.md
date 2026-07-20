@@ -109,6 +109,7 @@ education-erp/
 ```
 
 Key folders:
+
 - `src/` - Backend NestJS API code
 - `frontend/` - Frontend Next.js application
 - `prisma/` - Database schema, migrations, and seed data
@@ -125,12 +126,14 @@ Key folders:
 ### Steps
 
 1. **Clone and Navigate**
+
    ```bash
    cd n:\PROJECTS\erp
    npm install
    ```
 
 2. **Install Dependencies**
+
    ```bash
    npm install
    ```
@@ -166,6 +169,7 @@ NEXT_PUBLIC_API_BASE_URL="http://localhost:5000/api/v1"
 ```
 
 **Security Notes:**
+
 - Change `JWT_SECRET` in production
 - Use strong, random secrets (min 32 characters)
 - Use PostgreSQL for production (not SQLite)
@@ -186,6 +190,7 @@ npm run prisma:migrate
 ```
 
 This will:
+
 - Create all tables
 - Set up indexes
 - Configure constraints
@@ -197,6 +202,7 @@ npm run prisma:seed
 ```
 
 Creates:
+
 - Sample company
 - Admin user (email: admin@globaledu.com, password: admin123)
 - Sample students (email: student01@globaledu.com through student30@globaledu.com, password: student123)
@@ -261,6 +267,7 @@ POST /auth/register
 ```
 
 **Login Example:**
+
 ```json
 {
   "email": "admin@globaledu.com",
@@ -273,12 +280,14 @@ Response includes JWT token for subsequent requests.
 **Sample Seed Credentials:**
 
 Admin:
+
 ```text
 email: admin@globaledu.com
 password: admin123
 ```
 
 Student:
+
 ```text
 email: student01@globaledu.com
 password: student123
@@ -289,6 +298,7 @@ password: student123
 Frontend RBAC is handled in `frontend/src/lib/rbac.ts`.
 
 Current RBAC behavior includes:
+
 - Role-based menus for Admin, Faculty, and Student experiences
 - Campus menu and route access for Admin and Student users with campus permissions
 - Grouped `campus.*` capability handling, such as `campus.feedback`, `campus.lms`, and `campus.hostel`
@@ -465,6 +475,7 @@ GET    /admissions/parents/:id/students
 4. **Automatic Extraction** - JWT guard validates automatically
 
 **Example Request:**
+
 ```bash
 curl -H "Authorization: Bearer eyJhbGc..." http://localhost:5000/users
 ```
@@ -484,60 +495,70 @@ curl -H "Authorization: Bearer eyJhbGc..." http://localhost:5000/users
 ## Modules
 
 ### Auth Module
+
 - JWT authentication
 - User registration/login
 - Token generation and validation
 - Password hashing with bcrypt
 
 ### Users Module
+
 - User CRUD operations
 - Role assignment
 - User activation/deactivation
 - Password updates
 
 ### Students Module
+
 - Student profiles
 - Parent linking
 - Enrollment management
 - Student reports
 
 ### Academics Module
+
 - Subject management
 - Curriculum design
 - Section creation
 - Academic structure
 
 ### Attendance Module
+
 - Attendance sessions
 - Mark attendance (single/bulk)
 - Attendance reports
 - Statistics calculation
 
 ### Timetable Module
+
 - Timetable creation
 - Slot management
 - Schedule conflict detection
 - Daily schedules
 
 ### Finance Module
+
 - Fee demand creation
 - Payment recording
 - Student ledger
 - Financial summary
 
 ### Exams Module
+
 - Exam management
 - Result recording
 - Grade calculation
 - Exam statistics
 
 ### Notifications Module
+
 - Create/send notifications
 - Mark as read
 - Unread count
 - Bulk notifications
 
 ### Admissions Module
+
 - Parent management
 - Student-parent mapping
 - Admission workflows
@@ -590,6 +611,7 @@ npm run test:e2e         # End-to-end tests
 ## Postman Collection
 
 Import [scripts/postman.json] for complete API testing collection with:
+
 - Pre-configured authorization
 - Example requests
 - Environment variables
@@ -598,6 +620,7 @@ Import [scripts/postman.json] for complete API testing collection with:
 ## Troubleshooting
 
 ### Database Connection Error
+
 ```
 Check DATABASE_URL in .env
 Ensure PostgreSQL is running
@@ -605,6 +628,7 @@ Verify credentials
 ```
 
 ### JWT Errors
+
 ```
 Regenerate token via login
 Check JWT_SECRET in .env
@@ -612,6 +636,7 @@ Verify token format in header
 ```
 
 ### Prisma Errors
+
 ```
 Clear node_modules: rm -rf node_modules
 Reinstall: npm install

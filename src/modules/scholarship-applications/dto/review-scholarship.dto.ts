@@ -1,8 +1,4 @@
-import {
-  IsEnum,
-  IsOptional,
-  IsString,
-} from 'class-validator';
+import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 export enum ReviewStatus {
   APPROVED = 'APPROVED',
@@ -15,5 +11,5 @@ export class ReviewScholarshipDto {
 
   @IsOptional()
   @IsString()
-  remarks?: string; 
+  remarks?: string;
 }

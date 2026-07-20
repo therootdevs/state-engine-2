@@ -10,11 +10,7 @@ export class QrCodeService {
       .raw()
       .toBuffer({ resolveWithObject: true });
 
-    const qr = jsQR(
-      new Uint8ClampedArray(data),
-      info.width,
-      info.height,
-    );
+    const qr = jsQR(new Uint8ClampedArray(data), info.width, info.height);
 
     if (!qr) {
       return {

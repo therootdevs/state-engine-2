@@ -1,4 +1,10 @@
-import { IsEmail, IsString, IsOptional, IsUUID, MinLength } from 'class-validator';
+import {
+  IsEmail,
+  IsString,
+  IsOptional,
+  IsUUID,
+  MinLength,
+} from 'class-validator';
 
 export class CreateUserDto {
   @IsEmail()

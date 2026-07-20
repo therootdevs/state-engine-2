@@ -44,10 +44,9 @@ export default function NotificationsPage() {
     loading: templatesLoading,
     error: templatesError,
     refetch: refetchTemplates,
-  } = useApi<MessageTemplate[]>(
-    isAdmin ? '/notifications/templates' : null,
-    { staleTimeMs: 1000 },
-  );
+  } = useApi<MessageTemplate[]>(isAdmin ? '/notifications/templates' : null, {
+    staleTimeMs: 1000,
+  });
 
   const [markingId, setMarkingId] = React.useState<string | null>(null);
   const [creatingTemplate, setCreatingTemplate] = React.useState(false);
@@ -70,7 +69,11 @@ export default function NotificationsPage() {
 
   const handleCreateTemplate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!templateForm.key.trim() || !templateForm.channel.trim() || !templateForm.body.trim()) {
+    if (
+      !templateForm.key.trim() ||
+      !templateForm.channel.trim() ||
+      !templateForm.body.trim()
+    ) {
       return;
     }
 
@@ -178,24 +181,37 @@ export default function NotificationsPage() {
                   />
                 ) : null}
 
-                <form className="grid grid-cols-1 gap-3 md:grid-cols-2" onSubmit={handleCreateTemplate}>
+                <form
+                  className="grid grid-cols-1 gap-3 md:grid-cols-2"
+                  onSubmit={handleCreateTemplate}
+                >
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-neutral-600">Key</label>
+                    <label className="mb-1 block text-xs font-semibold text-neutral-600">
+                      Key
+                    </label>
                     <input
                       value={templateForm.key}
                       onChange={(e) =>
-                        setTemplateForm((prev) => ({ ...prev, key: e.target.value }))
+                        setTemplateForm((prev) => ({
+                          ...prev,
+                          key: e.target.value,
+                        }))
                       }
                       className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
                       placeholder="admission.offer"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-neutral-600">Channel</label>
+                    <label className="mb-1 block text-xs font-semibold text-neutral-600">
+                      Channel
+                    </label>
                     <select
                       value={templateForm.channel}
                       onChange={(e) =>
-                        setTemplateForm((prev) => ({ ...prev, channel: e.target.value }))
+                        setTemplateForm((prev) => ({
+                          ...prev,
+                          channel: e.target.value,
+                        }))
                       }
                       className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
                     >
@@ -205,22 +221,32 @@ export default function NotificationsPage() {
                     </select>
                   </div>
                   <div className="md:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-neutral-600">Subject (optional)</label>
+                    <label className="mb-1 block text-xs font-semibold text-neutral-600">
+                      Subject (optional)
+                    </label>
                     <input
                       value={templateForm.subject}
                       onChange={(e) =>
-                        setTemplateForm((prev) => ({ ...prev, subject: e.target.value }))
+                        setTemplateForm((prev) => ({
+                          ...prev,
+                          subject: e.target.value,
+                        }))
                       }
                       className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
                       placeholder="Admission Decision"
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-neutral-600">Body</label>
+                    <label className="mb-1 block text-xs font-semibold text-neutral-600">
+                      Body
+                    </label>
                     <textarea
                       value={templateForm.body}
                       onChange={(e) =>
-                        setTemplateForm((prev) => ({ ...prev, body: e.target.value }))
+                        setTemplateForm((prev) => ({
+                          ...prev,
+                          body: e.target.value,
+                        }))
                       }
                       className="min-h-24 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
                       placeholder="Hello {{name}}, your application status is ..."
@@ -239,19 +265,31 @@ export default function NotificationsPage() {
                   ) : (templates || []).length > 0 ? (
                     <div className="space-y-3">
                       {(templates || []).map((template) => (
-                        <div key={template.id} className="rounded-lg border border-neutral-200 bg-white p-3">
+                        <div
+                          key={template.id}
+                          className="rounded-lg border border-neutral-200 bg-white p-3"
+                        >
                           <p className="text-sm font-semibold text-neutral-900">
-                            {template.key} <span className="text-neutral-500">[{template.channel}]</span>
+                            {template.key}{' '}
+                            <span className="text-neutral-500">
+                              [{template.channel}]
+                            </span>
                           </p>
                           {template.subject ? (
-                            <p className="mt-1 text-xs text-neutral-600">Subject: {template.subject}</p>
+                            <p className="mt-1 text-xs text-neutral-600">
+                              Subject: {template.subject}
+                            </p>
                           ) : null}
-                          <p className="mt-2 text-sm text-neutral-700 whitespace-pre-wrap">{template.body}</p>
+                          <p className="mt-2 text-sm text-neutral-700 whitespace-pre-wrap">
+                            {template.body}
+                          </p>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-neutral-600">No templates created yet.</p>
+                    <p className="text-neutral-600">
+                      No templates created yet.
+                    </p>
                   )}
                 </div>
               </CardBody>

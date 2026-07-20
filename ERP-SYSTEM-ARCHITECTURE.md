@@ -2,13 +2,14 @@
 
 **Version**: 1.0  
 **Date**: April 4, 2026  
-**Status**: Architecture Phase - Ready for Implementation  
+**Status**: Architecture Phase - Ready for Implementation
 
 ---
 
 ## 🎯 SYSTEM OVERVIEW
 
 ### Core Principles
+
 1. **Real-time Sync**: WebSocket-based live data updates across all modules
 2. **Workflow Engine**: State machine-based process management
 3. **Multi-module Integration**: Seamless data flow across academics, finance, attendance, exams
@@ -22,6 +23,7 @@
 ### 1. **Backend Infrastructure** (NestJS)
 
 #### Real-time Communication
+
 ```
 ┌─────────────┐
 │  Socket.io  │  ← Events & subscriptions
@@ -40,6 +42,7 @@
 ```
 
 #### New Backend Files to Create
+
 - `src/gateways/socket.gateway.ts` - WebSocket gateway
 - `src/events/student.events.ts` - Student event definitions
 - `src/events/finance.events.ts` - Finance event definitions
@@ -52,6 +55,7 @@
 ### 2. **Frontend Data Layer** (Next.js + React Query)
 
 #### State Management Structure
+
 ```
 store/
 ├── auth.ts                 ← User authentication (Zustand)
@@ -62,6 +66,7 @@ store/
 ```
 
 #### React Query Hooks Structure
+
 ```
 hooks/
 ├── useApi.ts               ← Base API hook (existing)
@@ -89,6 +94,7 @@ hooks/
 ## 🔌 ENDPOINT MAPPING
 
 ### Academic Module
+
 ```
 GET     /api/academics/branches              ← Branches list
 GET     /api/academics/branches/:id          ← Branch details with sections
@@ -100,6 +106,7 @@ GET     /api/academics/enrollments/:studentId
 ```
 
 ### Student Module
+
 ```
 GET     /api/students                        ← All students (paginated)
 GET     /api/students/:id                    ← Student profile + relations
@@ -110,6 +117,7 @@ GET     /api/students/:id/transcript         ← Academic transcript
 ```
 
 ### Attendance Module
+
 ```
 GET     /api/attendance/timetable/:sectionId ← Weekly schedule
 GET     /api/attendance/sessions             ← Active sessions
@@ -120,6 +128,7 @@ GET     /api/attendance/reports/batch/:sectionId ← Batch report
 ```
 
 ### Finance Module
+
 ```
 GET     /api/finance/fee-demands/:studentId  ← Student fees due
 POST    /api/finance/fee-payments            ← Record payment
@@ -131,6 +140,7 @@ POST    /api/finance/fee-demands/:id/approve ← Approve fee demand
 ```
 
 ### Exam Module
+
 ```
 GET     /api/exams/schedules/:sectionId      ← Exam schedule
 POST    /api/exams/schedules                 ← Create exam
@@ -140,6 +150,7 @@ GET     /api/exams/reports/performance       ← Performance report
 ```
 
 ### Timetable Module
+
 ```
 GET     /api/timetable/:sectionId            ← Section timetable
 POST    /api/timetable                       ← Create timetable
@@ -148,6 +159,7 @@ PUT     /api/timetable/:id                   ← Update timetable
 ```
 
 ### Notifications
+
 ```
 GET     /api/notifications                   ← User notifications
 POST    /api/notifications/:id/read          ← Mark read
@@ -159,6 +171,7 @@ ws      /socket.io                           ← WebSocket connection
 ## ⚙️ WORKFLOW ENGINE ARCHITECTURE
 
 ### Workflow State Machine Pattern
+
 ```
 ┌─────────────┐
 │   Initial   │
@@ -179,16 +192,18 @@ ws      /socket.io                           ← WebSocket connection
 ### Workflow Types
 
 #### 1. Student Enrollment Workflow
+
 - **Triggers**: POST /students/enroll
 - **States**: PENDING → APPROVED → ENROLLED → COMPLETED
 - **Approvers**: HOD, ADMIN
-- **Actions**: 
+- **Actions**:
   - Create enrollment record
   - Update section capacity
   - Send notifications
   - Update dashboard
 
 #### 2. Payment Approval Workflow
+
 - **Triggers**: POST /finance/fee-payments
 - **States**: SUBMITTED → VERIFIED → APPROVED → COMPLETED
 - **Validators**: FINANCE_OFFICER, ADMIN
@@ -199,6 +214,7 @@ ws      /socket.io                           ← WebSocket connection
   - Send confirmation
 
 #### 3. Exam Scheduling Workflow
+
 - **Triggers**: POST /exams/schedules
 - **States**: DRAFT → SCHEDULED → ONGOING → COMPLETED
 - **Roles**: ADMIN, HOD
@@ -209,6 +225,7 @@ ws      /socket.io                           ← WebSocket connection
   - Lock for grading
 
 #### 4. Attendance Workflow
+
 - **Triggers**: POST /attendance/sessions
 - **States**: PENDING → ACTIVE → LOCKED → COMPLETED
 - **Roles**: FACULTY, HOD
@@ -225,10 +242,11 @@ ws      /socket.io                           ← WebSocket connection
 ### WebSocket Events
 
 #### Student Events
+
 ```typescript
 // Emitted when student enrolled
 'student:enrolled' → {
-  studentId, sectionId, enrollmentId, 
+  studentId, sectionId, enrollmentId,
   timestamp, updatedBy
 }
 
@@ -244,10 +262,11 @@ ws      /socket.io                           ← WebSocket connection
 ```
 
 #### Attendance Events
+
 ```typescript
 // Real-time attendance recording
 'attendance:recorded' → {
-  sessionId, studentId, status, 
+  sessionId, studentId, status,
   recordedBy, timestamp
 }
 
@@ -263,31 +282,33 @@ ws      /socket.io                           ← WebSocket connection
 ```
 
 #### Finance Events
+
 ```typescript
 // Payment received
 'finance:payment-received' → {
-  paymentId, studentId, amount, 
+  paymentId, studentId, amount,
   balanceAfter, timestamp
 }
 
 // Fee demand created
 'finance:fee-demanded' → {
-  demandId, studentId, amount, 
+  demandId, studentId, amount,
   dueDate, status
 }
 
 // Balance updated
 'finance:balance-updated' → {
-  studentId, oldBalance, newBalance, 
+  studentId, oldBalance, newBalance,
   reason, timestamp
 }
 ```
 
 #### Workflow Events
+
 ```typescript
 // Workflow state changed
 'workflow:state-changed' → {
-  workflowId, workflowType, 
+  workflowId, workflowType,
   previousState, newState, timestamp
 }
 
@@ -309,6 +330,7 @@ ws      /socket.io                           ← WebSocket connection
 ### Dashboard Layouts (Role-based)
 
 #### Admin Dashboard
+
 ```
 ┌──────────────────────────────────────────┐
 │  System Health | Quick Actions | Alerts  │
@@ -328,6 +350,7 @@ ws      /socket.io                           ← WebSocket connection
 ```
 
 #### HOD Dashboard
+
 ```
 ┌──────────────────────────────────────────┐
 │  Department Overview | My Sections       │
@@ -346,6 +369,7 @@ ws      /socket.io                           ← WebSocket connection
 ```
 
 #### Student Dashboard
+
 ```
 ┌──────────────────────────────────────────┐
 │  My Profile | My Courses | Messages      │
@@ -366,6 +390,7 @@ ws      /socket.io                           ← WebSocket connection
 ```
 
 ### Page Structure
+
 ```
 frontend/src/app/
 ├── dashboard/
@@ -403,6 +428,7 @@ frontend/src/app/
 ## 🔐 DATABASE SCHEMA UPDATES
 
 ### New Tables (Workflow-related)
+
 ```sql
 -- Workflow instances
 CREATE TABLE WorkflowInstance (
@@ -443,6 +469,7 @@ CREATE TABLE EventLog (
 ## 📋 IMPLEMENTATION CHECKLIST
 
 ### Phase 1: Backend Infrastructure
+
 - [ ] Install Socket.io & dependencies
 - [ ] Create WebSocket gateway
 - [ ] Implement event emitters
@@ -451,6 +478,7 @@ CREATE TABLE EventLog (
 - [ ] Update database schema for workflows & events
 
 ### Phase 2: Frontend Infrastructure
+
 - [ ] Install React Query & Socket.io client
 - [ ] Create React Query client config
 - [ ] Set up Zustand stores
@@ -458,12 +486,14 @@ CREATE TABLE EventLog (
 - [ ] Implement real-time connection management
 
 ### Phase 3: API Client Layer
+
 - [ ] Create axios interceptors
 - [ ] Build React Query hooks for all endpoints
 - [ ] Implement error handling & retry logic
 - [ ] Add optimistic updates
 
 ### Phase 4: Workflow Implementation
+
 - [ ] Build workflow engine UI components
 - [ ] Implement enrollment workflow flow
 - [ ] Implement payment workflow flow
@@ -471,6 +501,7 @@ CREATE TABLE EventLog (
 - [ ] Add workflow state visualization
 
 ### Phase 5: Dashboard Implementation
+
 - [ ] Build admin dashboard with metrics
 - [ ] Build HOD dashboard with department overview
 - [ ] Build student dashboard with personal info
@@ -478,6 +509,7 @@ CREATE TABLE EventLog (
 - [ ] Implement activity feed
 
 ### Phase 6: Module Implementation
+
 - [ ] Academic module pages (branches, sections, enrollments)
 - [ ] Attendance module pages (sessions, recording, reports)
 - [ ] Finance module pages (fees, payments, ledgers)
@@ -485,6 +517,7 @@ CREATE TABLE EventLog (
 - [ ] Timetable pages
 
 ### Phase 7: Real-time Features
+
 - [ ] Implement live notifications
 - [ ] Add real-time attendance tracking
 - [ ] Implement live balance updates
@@ -492,6 +525,7 @@ CREATE TABLE EventLog (
 - [ ] Implement presence indicators
 
 ### Phase 8: Testing & Optimization
+
 - [ ] End-to-end workflow tests
 - [ ] Real-time sync tests
 - [ ] Performance optimization
@@ -503,6 +537,7 @@ CREATE TABLE EventLog (
 ## 📦 DEPENDENCIES TO ADD
 
 ### Backend
+
 ```bash
 npm install @nestjs/websockets @nestjs/socket.io socket.io socket.io-client
 npm install @nestjs/event-emitter events
@@ -510,6 +545,7 @@ npm install class-validator class-transformer
 ```
 
 ### Frontend
+
 ```bash
 npm install @tanstack/react-query @tanstack/react-query-devtools
 npm install zustand

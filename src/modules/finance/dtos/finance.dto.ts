@@ -459,7 +459,11 @@ export class CreateRefundDto {
 export class BulkCreateFeeDemandDto {
   @IsOptional() @IsUUID() sectionId?: string;
   @IsOptional() @IsUUID() departmentId?: string;
-  @IsOptional() @IsIn(['FIRST', 'SECOND', 'THIRD', 'FINAL']) studyYear?: 'FIRST'|'SECOND'|'THIRD'|'FINAL';
+  @IsOptional() @IsIn(['FIRST', 'SECOND', 'THIRD', 'FINAL']) studyYear?:
+    | 'FIRST'
+    | 'SECOND'
+    | 'THIRD'
+    | 'FINAL';
   @IsOptional() @IsUUID() semesterId?: string;
   @IsNumber() @Min(0.01) amount: number;
   @IsDateString() dueDate: string;

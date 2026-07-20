@@ -300,12 +300,17 @@ export class WorkflowEngine {
         workflow,
         `Invalid transition ${workflow.state} -> ${newState}`,
       );
-      throw new Error(`Invalid transition from ${workflow.state} to ${newState}`);
+      throw new Error(
+        `Invalid transition from ${workflow.state} to ${newState}`,
+      );
     }
 
     const previousState = workflow.state as WorkflowState;
-    const completedAt =
-      ['COMPLETED', 'REJECTED', 'CANCELLED'].includes(newState) ? new Date() : null;
+    const completedAt = ['COMPLETED', 'REJECTED', 'CANCELLED'].includes(
+      newState,
+    )
+      ? new Date()
+      : null;
     const updated = await this.prisma.$transaction(async (tx) => {
       await tx.workflowTransition.create({
         data: {
@@ -375,14 +380,22 @@ export class WorkflowEngine {
       include: { role: true },
     });
     const roleNames = roles.map((x) => String(x.role.name).toUpperCase());
-    const pendingTasks = await (this.prisma as any).workflowApprovalTask.findMany({
+    const pendingTasks = await (
+      this.prisma as any
+    ).workflowApprovalTask.findMany({
       where: { workflowInstanceId: workflowId, status: 'PENDING' },
     });
-    const mine = pendingTasks.find((t: any) => roleNames.includes(String(t.roleName).toUpperCase()));
+    const mine = pendingTasks.find((t: any) =>
+      roleNames.includes(String(t.roleName).toUpperCase()),
+    );
     if (mine) {
       await (this.prisma as any).workflowApprovalTask.update({
         where: { id: mine.id },
-        data: { status: 'APPROVED', approverUserId: approvedBy, completedAt: new Date() },
+        data: {
+          status: 'APPROVED',
+          approverUserId: approvedBy,
+          completedAt: new Date(),
+        },
       });
     }
 
@@ -393,12 +406,25 @@ export class WorkflowEngine {
       workflow.companyId,
       workflow.type as WorkflowType,
     );
-    const approvedCount = allTasks.filter((t: any) => t.status === 'APPROVED').length;
-    const required = Number((workflow.metadata as any)?.requiredApprovals || cfg.requiredApprovals || 1);
-    const remaining = allTasks.filter((t: any) => t.status === 'PENDING').length;
+    const approvedCount = allTasks.filter(
+      (t: any) => t.status === 'APPROVED',
+    ).length;
+    const required = Number(
+      (workflow.metadata as any)?.requiredApprovals ||
+        cfg.requiredApprovals ||
+        1,
+    );
+    const remaining = allTasks.filter(
+      (t: any) => t.status === 'PENDING',
+    ).length;
 
     if (approvedCount >= required || remaining === 0) {
-      return this.transitionWorkflow(workflowId, nextState, approvedBy, 'Approved');
+      return this.transitionWorkflow(
+        workflowId,
+        nextState,
+        approvedBy,
+        'Approved',
+      );
     }
     return this.getWorkflow(workflowId) as Promise<WorkflowInstance>;
   }
@@ -413,7 +439,12 @@ export class WorkflowEngine {
     }
     await (this.prisma as any).workflowApprovalTask.updateMany({
       where: { workflowInstanceId: workflowId, status: 'PENDING' },
-      data: { status: 'REJECTED', approverUserId: rejectedBy, reason, completedAt: new Date() },
+      data: {
+        status: 'REJECTED',
+        approverUserId: rejectedBy,
+        reason,
+        completedAt: new Date(),
+      },
     });
     return this.transitionWorkflow(workflowId, 'REJECTED', rejectedBy, reason);
   }
@@ -452,7 +483,9 @@ export class WorkflowEngine {
       where: taskWhere,
       select: { workflowInstanceId: true },
     });
-    const ids = [...new Set(tasks.map((t: any) => String(t.workflowInstanceId)))] as string[];
+    const ids = [
+      ...new Set(tasks.map((t: any) => String(t.workflowInstanceId))),
+    ] as string[];
     if (!ids.length) return [];
     const rows: any[] = await this.prisma.workflowInstance.findMany({
       where: { id: { in: ids } },
@@ -514,14 +547,22 @@ export class WorkflowEngine {
     const byState = new Map<WorkflowState, number>();
     const byType = new Map<WorkflowType, number>();
     for (const w of all) {
-      byState.set(w.state as WorkflowState, (byState.get(w.state as WorkflowState) || 0) + 1);
-      byType.set(w.type as WorkflowType, (byType.get(w.type as WorkflowType) || 0) + 1);
+      byState.set(
+        w.state as WorkflowState,
+        (byState.get(w.state as WorkflowState) || 0) + 1,
+      );
+      byType.set(
+        w.type as WorkflowType,
+        (byType.get(w.type as WorkflowType) || 0) + 1,
+      );
     }
     return {
       totalWorkflows: all.length,
       byState: Object.fromEntries(byState),
       byType: Object.fromEntries(byType),
-      pending: await this.prisma.workflowInstance.count({ where: { state: 'PENDING' } }),
+      pending: await this.prisma.workflowInstance.count({
+        where: { state: 'PENDING' },
+      }),
       active: await this.prisma.workflowInstance.count({
         where: { state: { notIn: ['COMPLETED', 'REJECTED', 'CANCELLED'] } },
       }),
@@ -576,7 +617,11 @@ export class WorkflowEngine {
     });
   }
 
-  async recoverDeadLetter(companyId: string, deadLetterId: string, recoveredBy: string) {
+  async recoverDeadLetter(
+    companyId: string,
+    deadLetterId: string,
+    recoveredBy: string,
+  ) {
     const dead = await (this.prisma as any).workflowDeadLetter.findFirst({
       where: { id: deadLetterId, companyId },
     });
@@ -632,7 +677,10 @@ export class WorkflowEngine {
     }
   }
 
-  private mapWorkflowInstance(workflow: any, transitions: any[]): WorkflowInstance {
+  private mapWorkflowInstance(
+    workflow: any,
+    transitions: any[],
+  ): WorkflowInstance {
     return {
       id: workflow.id,
       companyId: workflow.companyId,

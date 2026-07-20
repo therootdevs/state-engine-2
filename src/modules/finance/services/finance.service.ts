@@ -2494,10 +2494,18 @@ export class FinanceService {
     };
   }
 
-  async disburseScholarship(companyId: string, dto: CreateScholarshipDisbursementDto) {
-    const student = await this.prisma.studentProfile.findUnique({ where: { id: dto.studentId } });
-    if (!student || student.companyId !== companyId) throw new NotFoundException('Student not found');
-    const disb = await (this.prisma as any).financeScholarshipDisbursement.create({
+  async disburseScholarship(
+    companyId: string,
+    dto: CreateScholarshipDisbursementDto,
+  ) {
+    const student = await this.prisma.studentProfile.findUnique({
+      where: { id: dto.studentId },
+    });
+    if (!student || student.companyId !== companyId)
+      throw new NotFoundException('Student not found');
+    const disb = await (
+      this.prisma as any
+    ).financeScholarshipDisbursement.create({
       data: { id: uuidv4(), companyId, ...dto },
     });
     await this.addLedgerEntry(dto.studentId, companyId, {
@@ -2516,25 +2524,43 @@ export class FinanceService {
     });
   }
 
-  async reviewWaiverRequest(waiverId: string, companyId: string, userId: string, dto: ReviewWaiverRequestDto) {
+  async reviewWaiverRequest(
+    waiverId: string,
+    companyId: string,
+    userId: string,
+    dto: ReviewWaiverRequestDto,
+  ) {
     const req = await (this.prisma as any).financeWaiverRequest.findFirst({
       where: { id: waiverId, companyId },
     });
     if (!req) throw new NotFoundException('Waiver request not found');
-    if (req.status !== 'PENDING') throw new ConflictException('Waiver already reviewed');
+    if (req.status !== 'PENDING')
+      throw new ConflictException('Waiver already reviewed');
     const updated = await (this.prisma as any).financeWaiverRequest.update({
       where: { id: waiverId },
-      data: { status: dto.status, approverLevel: dto.approverLevel ?? null, approvedByUserId: userId },
+      data: {
+        status: dto.status,
+        approverLevel: dto.approverLevel ?? null,
+        approvedByUserId: userId,
+      },
     });
     if (dto.status === 'APPROVED' && req.invoiceId) {
       await this.prisma.$transaction(async (tx) => {
-        const invoice = await tx.feeInvoice.findUnique({ where: { id: req.invoiceId } });
+        const invoice = await tx.feeInvoice.findUnique({
+          where: { id: req.invoiceId },
+        });
         if (!invoice) return;
-        const reduceBy = Math.min(Number(req.requestedAmount), Number(invoice.balanceAmount));
+        const reduceBy = Math.min(
+          Number(req.requestedAmount),
+          Number(invoice.balanceAmount),
+        );
         await tx.feeInvoice.update({
           where: { id: req.invoiceId },
           data: {
-            balanceAmount: Math.max(0, Number(invoice.balanceAmount) - reduceBy),
+            balanceAmount: Math.max(
+              0,
+              Number(invoice.balanceAmount) - reduceBy,
+            ),
             status:
               Math.max(0, Number(invoice.balanceAmount) - reduceBy) <= 0
                 ? 'PAID'
@@ -2558,7 +2584,10 @@ export class FinanceService {
     return updated;
   }
 
-  async allocatePaymentToInstallment(companyId: string, dto: AllocatePaymentToInstallmentDto) {
+  async allocatePaymentToInstallment(
+    companyId: string,
+    dto: AllocatePaymentToInstallmentDto,
+  ) {
     const line = await this.prisma.feeInvoiceLine.findFirst({
       where: {
         companyId,
@@ -2566,7 +2595,8 @@ export class FinanceService {
         invoice: { installmentNumber: dto.installmentNumber },
       },
     });
-    if (!line) throw new NotFoundException('Installment line not found for invoice');
+    if (!line)
+      throw new NotFoundException('Installment line not found for invoice');
     return this.createFeeAllocation(companyId, {
       paymentId: dto.paymentId,
       invoiceId: dto.invoiceId,
@@ -2575,11 +2605,20 @@ export class FinanceService {
     });
   }
 
-  async handleChequeBounce(paymentId: string, companyId: string, dto: ChequeBounceDto) {
-    const payment = await this.prisma.feePayment.findUnique({ where: { id: paymentId } });
-    if (!payment || payment.companyId !== companyId) throw new NotFoundException('Payment not found');
+  async handleChequeBounce(
+    paymentId: string,
+    companyId: string,
+    dto: ChequeBounceDto,
+  ) {
+    const payment = await this.prisma.feePayment.findUnique({
+      where: { id: paymentId },
+    });
+    if (!payment || payment.companyId !== companyId)
+      throw new NotFoundException('Payment not found');
     if (String(payment.paymentMethod).toUpperCase() !== 'CHEQUE') {
-      throw new BadRequestException('Cheque bounce flow only for CHEQUE payments');
+      throw new BadRequestException(
+        'Cheque bounce flow only for CHEQUE payments',
+      );
     }
     return this.prisma.$transaction(async (tx) => {
       await tx.feePayment.update({
@@ -2674,10 +2713,20 @@ export class FinanceService {
 
   async generateDemandLetter(studentId: string, companyId: string) {
     const [student, demands] = await Promise.all([
-      this.prisma.studentProfile.findUnique({ where: { id: studentId }, include: { user: true } }),
-      this.prisma.feeDemand.findMany({ where: { studentId, companyId, status: { in: ['PENDING', 'PARTIAL'] } } as any }),
+      this.prisma.studentProfile.findUnique({
+        where: { id: studentId },
+        include: { user: true },
+      }),
+      this.prisma.feeDemand.findMany({
+        where: {
+          studentId,
+          companyId,
+          status: { in: ['PENDING', 'PARTIAL'] },
+        } as any,
+      }),
     ]);
-    if (!student || student.companyId !== companyId) throw new NotFoundException('Student not found');
+    if (!student || student.companyId !== companyId)
+      throw new NotFoundException('Student not found');
     const total = demands.reduce((s, d) => s + Number(d.amount), 0);
     const text = `Demand Letter\nStudent: ${student.user.firstName} ${student.user.lastName}\nRegistration: ${student.registrationNo}\nOutstanding: ${total}\nPenalty clause: Late fee applicable after due date.\n`;
     const dir = join(process.cwd(), 'uploads', 'finance-demand-letters');
@@ -2694,7 +2743,9 @@ export class FinanceService {
         isActive: true,
         studyYear: dto.studyYear as any,
         departmentId: dto.departmentId,
-        enrollments: dto.sectionId ? { some: { sectionId: dto.sectionId, isActive: true } } : undefined,
+        enrollments: dto.sectionId
+          ? { some: { sectionId: dto.sectionId, isActive: true } }
+          : undefined,
       } as any,
       select: { id: true },
     });
@@ -2713,7 +2764,11 @@ export class FinanceService {
       });
       created.push(d.id);
     }
-    return { targetedStudents: students.length, createdDemandCount: created.length, demandIds: created };
+    return {
+      targetedStudents: students.length,
+      createdDemandCount: created.length,
+      demandIds: created,
+    };
   }
 
   async closeFinancialYear(companyId: string, financialYear: string) {
@@ -2738,10 +2793,22 @@ export class FinanceService {
     return { financialYear, carryForwardEntries };
   }
 
-  async configureReceiptSequence(companyId: string, dto: ConfigureReceiptSequenceDto) {
+  async configureReceiptSequence(
+    companyId: string,
+    dto: ConfigureReceiptSequenceDto,
+  ) {
     return (this.prisma as any).financeReceiptSequenceConfig.upsert({
-      where: { companyId_financialYear: { companyId, financialYear: dto.financialYear } },
-      update: { prefix: dto.prefix, suffix: dto.suffix, nextNumber: dto.nextNumber },
+      where: {
+        companyId_financialYear: {
+          companyId,
+          financialYear: dto.financialYear,
+        },
+      },
+      update: {
+        prefix: dto.prefix,
+        suffix: dto.suffix,
+        nextNumber: dto.nextNumber,
+      },
       create: {
         id: uuidv4(),
         companyId,
@@ -2754,17 +2821,37 @@ export class FinanceService {
   }
 
   async getDayBook(companyId: string, date: Date) {
-    const start = new Date(date); start.setHours(0,0,0,0);
-    const end = new Date(date); end.setHours(23,59,59,999);
+    const start = new Date(date);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(date);
+    end.setHours(23, 59, 59, 999);
     const payments = await this.prisma.feePayment.findMany({
-      where: { companyId, paymentDate: { gte: start, lte: end }, approvalStatus: 'APPROVED' },
+      where: {
+        companyId,
+        paymentDate: { gte: start, lte: end },
+        approvalStatus: 'APPROVED',
+      },
     });
-    const cash = payments.filter((p) => p.paymentMethod === 'CASH').reduce((s,p)=>s+Number(p.amount),0);
-    const online = payments.filter((p) => p.paymentMethod !== 'CASH').reduce((s,p)=>s+Number(p.amount),0);
-    return { date: start.toISOString().slice(0,10), total: cash + online, cash, online, count: payments.length };
+    const cash = payments
+      .filter((p) => p.paymentMethod === 'CASH')
+      .reduce((s, p) => s + Number(p.amount), 0);
+    const online = payments
+      .filter((p) => p.paymentMethod !== 'CASH')
+      .reduce((s, p) => s + Number(p.amount), 0);
+    return {
+      date: start.toISOString().slice(0, 10),
+      total: cash + online,
+      cash,
+      online,
+      count: payments.length,
+    };
   }
 
-  async exportDayBook(companyId: string, date: Date, format: 'xlsx' | 'pdf' = 'xlsx') {
+  async exportDayBook(
+    companyId: string,
+    date: Date,
+    format: 'xlsx' | 'pdf' = 'xlsx',
+  ) {
     const dayBook = await this.getDayBook(companyId, date);
     const dir = join(process.cwd(), 'uploads', 'finance-daybook', companyId);
     await fs.mkdir(dir, { recursive: true });
@@ -2772,21 +2859,32 @@ export class FinanceService {
       const fileName = `daybook-${dayBook.date}-${Date.now()}.pdf`;
       const text = `Day Book ${dayBook.date}\nTotal: ${dayBook.total}\nCash: ${dayBook.cash}\nOnline: ${dayBook.online}\nTransactions: ${dayBook.count}`;
       await fs.writeFile(join(dir, fileName), text, 'utf-8');
-      return { ...dayBook, fileUrl: `/uploads/finance-daybook/${companyId}/${fileName}` };
+      return {
+        ...dayBook,
+        fileUrl: `/uploads/finance-daybook/${companyId}/${fileName}`,
+      };
     }
     const ws = XLSX.utils.json_to_sheet([dayBook]);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'day_book');
-    const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) as Buffer;
+    const buffer = XLSX.write(wb, {
+      type: 'buffer',
+      bookType: 'xlsx',
+    }) as Buffer;
     const fileName = `daybook-${dayBook.date}-${Date.now()}.xlsx`;
     await fs.writeFile(join(dir, fileName), buffer);
-    return { ...dayBook, fileUrl: `/uploads/finance-daybook/${companyId}/${fileName}` };
+    return {
+      ...dayBook,
+      fileUrl: `/uploads/finance-daybook/${companyId}/${fileName}`,
+    };
   }
 
   async importBankStatement(companyId: string, dto: ImportBankStatementDto) {
     const ids: string[] = [];
     for (const row of dto.rows) {
-      const e = await (this.prisma as any).financeBankReconciliationEntry.create({
+      const e = await (
+        this.prisma as any
+      ).financeBankReconciliationEntry.create({
         data: {
           id: uuidv4(),
           companyId,
@@ -2802,7 +2900,9 @@ export class FinanceService {
   }
 
   async runBankReconciliation(companyId: string) {
-    const entries = await (this.prisma as any).financeBankReconciliationEntry.findMany({
+    const entries = await (
+      this.prisma as any
+    ).financeBankReconciliationEntry.findMany({
       where: { companyId, status: 'UNMATCHED' },
     });
     let matched = 0;

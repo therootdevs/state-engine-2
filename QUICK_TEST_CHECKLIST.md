@@ -6,7 +6,8 @@
 
 ## ✅ PRE-TEST (5 minutes)
 
-- [ ] **Backend Running:** 
+- [ ] **Backend Running:**
+
   ```bash
   cd n:\PROJECTS\erp
   npm run start:dev
@@ -14,7 +15,8 @@
   ```
 
 - [ ] **Frontend Running:**
-  ```bash  
+
+  ```bash
   cd n:\PROJECTS\erp\frontend
   npm start
   # Should open http://localhost:3000
@@ -29,11 +31,12 @@
 ## 🧪 QUICK TEST FLOWS (30 minutes total)
 
 ### Test 1: Fast Student CRUD (5 min)
+
 - [ ] Go to `/students`
 - [ ] **Create:** Click "Add Student" → Fill form → Submit
   - Verify appears in table immediately (no refresh needed)
   - Check Network tab: `POST /students` → 201 status
-- [ ] **Search:** Type in search box → Results appear within 1 second  
+- [ ] **Search:** Type in search box → Results appear within 1 second
 - [ ] **Filter:** Select Department filter → Table updates
 - [ ] **View:** Click Eye icon → Modal shows details
 - [ ] **Delete:** Click Trash → Confirm → Disappears
@@ -44,17 +47,18 @@
 ---
 
 ### Test 2: Attendance Marking Speed (5 min)
+
 - [ ] Go to `/attendance`
 - [ ] Select a Section from dropdown
   - Students list appears immediately
-- [ ] **Click-to-toggle:** 
+- [ ] **Click-to-toggle:**
   - Click first student button
   - Status flips: green → red → yellow → green (instant, no lag)
   - Repeat 5 times - should feel smooth
 - [ ] **Bulk Mark:** Click "Mark All Present" → All turn green instantly
 - [ ] **Change One:** Click one student to mark absent → Green becomes red
   - Stats update: "X-1 present, 1 absent"
-- [ ] **Submit:** 
+- [ ] **Submit:**
   - Click "Submit Attendance"
   - Loading state appears on button
   - After ~2 seconds: Green success message "Attendance submitted successfully!"
@@ -66,6 +70,7 @@
 ---
 
 ### Test 3: Payment Flow & Ledger (10 min)
+
 - [ ] Go to `/finance`
 - [ ] **View Fees Table:**
   - Stats at top: Total Revenue, Collected, Pending, Overdue
@@ -83,7 +88,7 @@
   - Click Eye icon on same fee
   - Detail modal opens
   - "Payment History" section shows:
-    - 🌐 Online  
+    - 🌐 Online
     - Date/time recorded
     - Reference number shown
     - Amount in green: +₹[amount]
@@ -100,6 +105,7 @@
 ---
 
 ### Test 4: Real-Time Notifications (5 min)
+
 - [ ] **Open 2 Windows:**
   - Window A: Main browser (do actions here)
   - Window B: Also logged in (watch for notifications)
@@ -123,6 +129,7 @@
 ---
 
 ### Test 5: Data Consistency (5 min)
+
 - [ ] **Create Student → Should appear everywhere:**
   - Create student via Students page
   - Go to Attendance page
@@ -130,7 +137,7 @@
   - New student appears in marking list ✔️
 - [ ] **Record Attendance → Updates stats:**
   - Mark attendance
-  - Submit successfully  
+  - Submit successfully
   - (If reports exist) Check reports page - attendance appears ✔️
 - [ ] **Record Payment → Updates Fee:**
   - Record payment on pending fee
@@ -145,21 +152,25 @@
 ## 🔴 If Something Fails
 
 **Payment modal won't open:**
+
 - Check Console for errors (F12)
 - Check Network tab - any 404 or 500 responses?
 - Verify fee status is not already "PAID"
 
 **Attendance won't submit:**
+
 - Check if section is selected (required)
 - Check if any students are loaded
 - Check Network → POST should go to `/attendance` (not `/attendance/sessions`)
 
 **Notifications not appearing:**
+
 - Check if Socket.io connected: DevTools → Network → WS tab
 - Should see connection to `/socket.io`
 - If closed/error: Backend might not be running
 
 **Data not updating:**
+
 - Hard refresh page (Ctrl+Shift+R on Windows)
 - Check Network tab for failed API calls
 - Look for 401/403 errors (auth issues)
@@ -172,7 +183,7 @@ If all 5 tests pass:
 
 ```
 ✅ Student Management: WORKING
-✅ Attendance Marking: WORKING  
+✅ Attendance Marking: WORKING
 ✅ Payment Recording: WORKING
 ✅ Real-Time Notifications: WORKING
 ✅ Data Consistency: WORKING
@@ -189,13 +200,13 @@ If all 5 tests pass:
 (Document here as you test)
 
 ```
-1. 
+1.
 
 
-2. 
+2.
 
 
-3. 
+3.
 
 ```
 

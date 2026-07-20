@@ -42,7 +42,10 @@ describe('dashboard overview', () => {
     apiGet
       .mockResolvedValueOnce({
         data: {
-          data: [{ id: '1', isActive: true }, { id: '2', isActive: true }],
+          data: [
+            { id: '1', isActive: true },
+            { id: '2', isActive: true },
+          ],
         },
       })
       .mockResolvedValueOnce({
@@ -69,7 +72,9 @@ describe('dashboard overview', () => {
       expect(screen.getByText('3')).toBeInTheDocument();
       expect(screen.getByText('2 / 1')).toBeInTheDocument();
       expect(screen.getByText('₹6,200')).toBeInTheDocument();
-      expect(screen.getByText('1 fee demand(s) are overdue.')).toBeInTheDocument();
+      expect(
+        screen.getByText('1 fee demand(s) are overdue.'),
+      ).toBeInTheDocument();
     });
   });
 
@@ -86,7 +91,9 @@ describe('dashboard overview', () => {
       expect(screen.getByText('0')).toBeInTheDocument();
       expect(screen.getByText('₹0')).toBeInTheDocument();
       expect(
-        screen.getByText('No students found. Add your first student to get started.'),
+        screen.getByText(
+          'No students found. Add your first student to get started.',
+        ),
       ).toBeInTheDocument();
     });
   });

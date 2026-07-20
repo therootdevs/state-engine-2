@@ -1,4 +1,8 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '@/common/database/prisma.service';
 import Tesseract from 'tesseract.js';
 import { join } from 'path';
@@ -17,10 +21,7 @@ export class OcrService {
     private readonly fraudDetectionService: FraudDetectionService,
   ) {}
 
-  async extractDocument(
-    studentId: string,
-    documentType: string,
-  ) {
+  async extractDocument(studentId: string, documentType: string) {
     const student = await this.prisma.studentProfile.findUnique({
       where: {
         id: studentId,
@@ -60,18 +61,13 @@ export class OcrService {
       );
     }
 
-    const fullPath = join(
-      process.cwd(),
-      fileUrl.replace(/^\//, ''),
-    );
+    const fullPath = join(process.cwd(), fileUrl.replace(/^\//, ''));
 
     if (!existsSync(fullPath)) {
       throw new NotFoundException(`File not found: ${fullPath}`);
     }
 
-    const qrResult =
-  await this.qrCodeService.detectQr(fullPath);
-
+    const qrResult = await this.qrCodeService.detectQr(fullPath);
 
     console.log('====================');
     console.log('Student:', studentId);
@@ -82,7 +78,8 @@ export class OcrService {
 
     const angles = [0, 90, 180, 270];
 
-    let bestResult: Awaited<ReturnType<typeof Tesseract.recognize>> | null = null;
+    let bestResult: Awaited<ReturnType<typeof Tesseract.recognize>> | null =
+      null;
     let bestAngle = 0;
 
     for (const angle of angles) {
@@ -97,14 +94,9 @@ export class OcrService {
 
       const result = await Tesseract.recognize(processedImage, 'eng');
 
-      console.log(
-        `Angle: ${angle}° | Confidence: ${result.data.confidence}`,
-      );
+      console.log(`Angle: ${angle}° | Confidence: ${result.data.confidence}`);
 
-      if (
-        !bestResult ||
-        result.data.confidence > bestResult.data.confidence
-      ) {
+      if (!bestResult || result.data.confidence > bestResult.data.confidence) {
         bestResult = result;
         bestAngle = angle;
       }
@@ -124,19 +116,9 @@ export class OcrService {
         'aadhaar',
         'unique identification authority',
       ],
-      INCOME: [
-        'income certificate',
-        'annual income',
-      ],
-      CASTE: [
-        'caste certificate',
-        'scheduled caste',
-        'other backward class',
-      ],
-      DOMICILE: [
-        'domicile',
-        'residence certificate',
-      ],
+      INCOME: ['income certificate', 'annual income'],
+      CASTE: ['caste certificate', 'scheduled caste', 'other backward class'],
+      DOMICILE: ['domicile', 'residence certificate'],
     };
 
     let detectedDocumentType = 'UNKNOWN';
@@ -148,36 +130,31 @@ export class OcrService {
       }
     }
 
-    const documentMatched =
-      detectedDocumentType === documentType.toUpperCase();
+    const documentMatched = detectedDocumentType === documentType.toUpperCase();
 
-    const verification =
-      compareOcrWithStudent(parsed, student);
+    const verification = compareOcrWithStudent(parsed, student);
 
     const fraud = this.fraudDetectionService.analyze({
-  documentMatched,
+      documentMatched,
 
-  ocrConfidence: Math.round(bestResult.data.confidence),
+      ocrConfidence: Math.round(bestResult.data.confidence),
 
-  verificationConfidence: verification.confidence,
+      verificationConfidence: verification.confidence,
 
-  qrFound: qrResult.found,
+      qrFound: qrResult.found,
 
-  duplicateDocument: false, // implement later
+      duplicateDocument: false, // implement later
 
-  imageQuality: Math.round(bestResult.data.confidence), // Placeholder for now
-});
+      imageQuality: Math.round(bestResult.data.confidence), // Placeholder for now
+    });
 
-  let recommendation = 'MANUAL_REVIEW';
+    let recommendation = 'MANUAL_REVIEW';
 
-  if (!documentMatched || fraud.risk === 'HIGH') {
-  recommendation = 'REJECT';
-  } else if (
-  verification.confidence >= 90 &&
-  fraud.risk === 'LOW'
-) {
-  recommendation = 'AUTO_APPROVE';
-}
+    if (!documentMatched || fraud.risk === 'HIGH') {
+      recommendation = 'REJECT';
+    } else if (verification.confidence >= 90 && fraud.risk === 'LOW') {
+      recommendation = 'AUTO_APPROVE';
+    }
     const summary: string[] = [];
 
     if (verification.comparison.name) {
@@ -210,30 +187,30 @@ export class OcrService {
       );
     }
 
-   return {
-  success: true,
+    return {
+      success: true,
 
-  documentType,
+      documentType,
 
-  detectedDocumentType,
+      detectedDocumentType,
 
-  documentMatched,
+      documentMatched,
 
-  qr: qrResult,
+      qr: qrResult,
 
-  fraud,
+      fraud,
 
-  rotation: bestAngle,
+      rotation: bestAngle,
 
-  ocrConfidence: Math.round(bestResult.data.confidence),
+      ocrConfidence: Math.round(bestResult.data.confidence),
 
-  verification,
+      verification,
 
-  recommendation,
+      recommendation,
 
-  summary,
+      summary,
 
-  ocr: parsed,
-};
+      ocr: parsed,
+    };
   }
 }

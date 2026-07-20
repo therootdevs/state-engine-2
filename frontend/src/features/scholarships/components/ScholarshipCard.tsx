@@ -124,4 +124,3 @@ export function ScholarshipCard({
     </Card>
   );
 }
-

@@ -1,1 +1,3 @@
-export declare const GetCompanyId: (...dataOrPipes: unknown[]) => ParameterDecorator;
+export declare const GetCompanyId: (
+  ...dataOrPipes: unknown[]
+) => ParameterDecorator;

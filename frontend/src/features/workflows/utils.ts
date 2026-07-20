@@ -22,7 +22,10 @@ export function getInboxWorkflow(task: WorkflowApprovalTask) {
   return task.workflowInstance || null;
 }
 
-export function matchesWorkflowQuery(workflow: WorkflowInstance, query: string) {
+export function matchesWorkflowQuery(
+  workflow: WorkflowInstance,
+  query: string,
+) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   return [
@@ -31,7 +34,11 @@ export function matchesWorkflowQuery(workflow: WorkflowInstance, query: string) 
     workflow.state,
     workflow.entityType,
     workflow.entityId,
-  ].some((value) => String(value || '').toLowerCase().includes(q));
+  ].some((value) =>
+    String(value || '')
+      .toLowerCase()
+      .includes(q),
+  );
 }
 
 export function getErrorMessage(error: unknown, fallback: string) {
@@ -40,4 +47,3 @@ export function getErrorMessage(error: unknown, fallback: string) {
   }
   return fallback;
 }
-

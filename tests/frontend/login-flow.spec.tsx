@@ -50,7 +50,9 @@ describe('login flow', () => {
     await user.type(screen.getByLabelText(/password/i), 'wrong-password');
     await user.click(screen.getByRole('button', { name: /login/i }));
 
-    expect(await screen.findByText(/invalid email or password/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/invalid email or password/i),
+    ).toBeInTheDocument();
     expect(window.localStorage.getItem(TOKEN_STORAGE_KEY)).toBeNull();
     expect(push).not.toHaveBeenCalled();
   });
@@ -75,7 +77,9 @@ describe('login flow', () => {
     render(<DashboardPage />);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /dashboard/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /dashboard/i }),
+      ).toBeInTheDocument();
     });
 
     expect(push).not.toHaveBeenCalledWith('/login');

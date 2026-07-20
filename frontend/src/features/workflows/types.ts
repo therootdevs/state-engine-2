@@ -116,4 +116,3 @@ export const WORKFLOW_TYPES: WorkflowType[] = [
   'GRADE_CORRECTION',
   'TIMETABLE_CHANGE',
 ];
-

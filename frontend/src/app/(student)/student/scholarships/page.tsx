@@ -8,14 +8,21 @@ import { Button } from '@/components/Button';
 import { Card, CardBody, CardHeader } from '@/components/Card';
 import { ApplicationCard } from '@/features/scholarships/components/ApplicationCard';
 import { ApplyDialog } from '@/features/scholarships/components/ApplyDialog';
-import { EmptyState, ErrorState, ScholarshipSkeleton } from '@/features/scholarships/components/States';
+import {
+  EmptyState,
+  ErrorState,
+  ScholarshipSkeleton,
+} from '@/features/scholarships/components/States';
 import { ScholarshipCard } from '@/features/scholarships/components/ScholarshipCard';
 import { SummaryCards } from '@/features/scholarships/components/SummaryCards';
 import {
   useApplyForScholarship,
   useStudentScholarships,
 } from '@/features/scholarships/hooks';
-import { EligibleScholarshipResult, ScholarshipSummary } from '@/features/scholarships/types';
+import {
+  EligibleScholarshipResult,
+  ScholarshipSummary,
+} from '@/features/scholarships/types';
 
 export default function ScholarshipsPage() {
   const router = useRouter();
@@ -42,8 +49,10 @@ export default function ScholarshipsPage() {
     () => ({
       eligible: eligibleScholarships.filter((item) => item.eligible).length,
       applied: applications.length,
-      approved: applications.filter((item) => item.status === 'APPROVED').length,
-      rejected: applications.filter((item) => item.status === 'REJECTED').length,
+      approved: applications.filter((item) => item.status === 'APPROVED')
+        .length,
+      rejected: applications.filter((item) => item.status === 'REJECTED')
+        .length,
       pending: applications.filter((item) => item.status === 'PENDING').length,
       total: applications.length,
     }),
@@ -146,7 +155,9 @@ export default function ScholarshipsPage() {
                 <ScholarshipCard
                   key={result.scholarship.id}
                   result={result}
-                  alreadyApplied={appliedScholarshipIds.has(result.scholarship.id)}
+                  alreadyApplied={appliedScholarshipIds.has(
+                    result.scholarship.id,
+                  )}
                   onApply={setSelectedScholarship}
                 />
               ))}
@@ -161,7 +172,9 @@ export default function ScholarshipsPage() {
           subtitle="Track submitted scholarships and review remarks."
         />
         <CardBody>
-          {loading && applications.length === 0 ? <ScholarshipSkeleton /> : null}
+          {loading && applications.length === 0 ? (
+            <ScholarshipSkeleton />
+          ) : null}
 
           {!loading && !error && applications.length === 0 ? (
             <EmptyState
@@ -173,7 +186,10 @@ export default function ScholarshipsPage() {
           {applications.length > 0 ? (
             <div className="grid gap-4 xl:grid-cols-2">
               {applications.map((application) => (
-                <ApplicationCard key={application.id} application={application} />
+                <ApplicationCard
+                  key={application.id}
+                  application={application}
+                />
               ))}
             </div>
           ) : null}

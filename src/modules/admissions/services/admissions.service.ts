@@ -187,7 +187,9 @@ export class AdmissionsService {
     const normalizedEmail = dto.applicantEmail?.trim().toLowerCase();
     const normalizedPhone = dto.applicantPhone?.trim();
     if (dto.academicSessionId && (normalizedEmail || normalizedPhone)) {
-      const duplicate = await (this.prisma as any).admissionApplication.findFirst({
+      const duplicate = await (
+        this.prisma as any
+      ).admissionApplication.findFirst({
         where: {
           companyId,
           academicSessionId: dto.academicSessionId,
@@ -216,11 +218,7 @@ export class AdmissionsService {
       }
     }
 
-    const scholarship = this.checkScholarshipEligibility(
-      dto.entranceExamScore,
-      dto.studyYear,
-      dto.admissionRoute,
-    );
+    const scholarship = this.checkScholarshipEligibility(dto.entranceExamScore);
 
     const application = await (this.prisma as any).admissionApplication.create({
       data: {
@@ -537,7 +535,9 @@ export class AdmissionsService {
       );
     }
 
-    const paymentSummary = await (this.prisma as any).admissionPayment.aggregate({
+    const paymentSummary = await (
+      this.prisma as any
+    ).admissionPayment.aggregate({
       where: { applicationId, companyId, status: 'PAID' },
       _sum: { amount: true },
     });
@@ -869,14 +869,16 @@ export class AdmissionsService {
     companyId: string,
     dto: UpsertAdmissionFormTemplateDto,
   ) {
-    const existing = await (this.prisma as any).admissionFormTemplate.findFirst({
-      where: {
-        companyId,
-        branchId: dto.branchId ?? null,
-        departmentId: dto.departmentId ?? null,
-        admissionRoute: dto.admissionRoute ?? null,
+    const existing = await (this.prisma as any).admissionFormTemplate.findFirst(
+      {
+        where: {
+          companyId,
+          branchId: dto.branchId ?? null,
+          departmentId: dto.departmentId ?? null,
+          admissionRoute: dto.admissionRoute ?? null,
+        },
       },
-    });
+    );
 
     if (existing) {
       return (this.prisma as any).admissionFormTemplate.update({
@@ -946,7 +948,10 @@ export class AdmissionsService {
     });
   }
 
-  async createCounsellingRound(companyId: string, dto: CreateCounsellingRoundDto) {
+  async createCounsellingRound(
+    companyId: string,
+    dto: CreateCounsellingRoundDto,
+  ) {
     return (this.prisma as any).admissionCounsellingRound.create({
       data: {
         id: uuidv4(),
@@ -967,7 +972,9 @@ export class AdmissionsService {
         intendedBranchId: dto.branchId || undefined,
         intendedDepartmentId: dto.departmentId || undefined,
         admissionRoute: dto.admissionRoute || undefined,
-        status: { in: ['ENQUIRY', 'APPLICATION_SUBMITTED', 'UNDER_REVIEW', 'OFFERED'] },
+        status: {
+          in: ['ENQUIRY', 'APPLICATION_SUBMITTED', 'UNDER_REVIEW', 'OFFERED'],
+        },
       },
       orderBy: [{ entranceExamScore: 'desc' }, { createdAt: 'asc' }],
     });
@@ -985,7 +992,9 @@ export class AdmissionsService {
   }
 
   async runSeatAllotment(companyId: string, dto: RunSeatAllotmentDto) {
-    const round = await (this.prisma as any).admissionCounsellingRound.findFirst({
+    const round = await (
+      this.prisma as any
+    ).admissionCounsellingRound.findFirst({
       where: { id: dto.counsellingRoundId, companyId },
     });
     if (!round) throw new NotFoundException('Counselling round not found');
@@ -996,7 +1005,9 @@ export class AdmissionsService {
 
     const results: any[] = [];
     for (const matrix of matrices) {
-      const candidates = await (this.prisma as any).admissionApplication.findMany({
+      const candidates = await (
+        this.prisma as any
+      ).admissionApplication.findMany({
         where: {
           companyId,
           academicSessionId: round.academicSessionId,
@@ -1004,16 +1015,23 @@ export class AdmissionsService {
           intendedDepartmentId: matrix.departmentId,
           admissionRoute: matrix.admissionRoute,
           meritRank: { not: null },
-          status: { in: ['UNDER_REVIEW', 'OFFERED', 'APPLICATION_SUBMITTED', 'ENQUIRY'] },
+          status: {
+            in: ['UNDER_REVIEW', 'OFFERED', 'APPLICATION_SUBMITTED', 'ENQUIRY'],
+          },
         },
         orderBy: { meritRank: 'asc' },
       });
 
-      const seatsAvailable = Math.max(0, matrix.totalSeats - matrix.filledSeats);
+      const seatsAvailable = Math.max(
+        0,
+        matrix.totalSeats - matrix.filledSeats,
+      );
       for (let i = 0; i < candidates.length; i += 1) {
         const app = candidates[i];
         if (i < seatsAvailable) {
-          const allotment = await (this.prisma as any).admissionSeatAllotment.create({
+          const allotment = await (
+            this.prisma as any
+          ).admissionSeatAllotment.create({
             data: {
               id: uuidv4(),
               companyId,
@@ -1030,7 +1048,9 @@ export class AdmissionsService {
           });
           results.push(allotment);
         } else {
-          const waitlist = await (this.prisma as any).admissionSeatAllotment.create({
+          const waitlist = await (
+            this.prisma as any
+          ).admissionSeatAllotment.create({
             data: {
               id: uuidv4(),
               companyId,
@@ -1048,7 +1068,10 @@ export class AdmissionsService {
 
       await (this.prisma as any).admissionSeatMatrix.update({
         where: { id: matrix.id },
-        data: { filledSeats: matrix.filledSeats + Math.min(seatsAvailable, candidates.length) },
+        data: {
+          filledSeats:
+            matrix.filledSeats + Math.min(seatsAvailable, candidates.length),
+        },
       });
     }
 
@@ -1056,7 +1079,9 @@ export class AdmissionsService {
   }
 
   async releaseSeatAndPromoteWaitlist(companyId: string, dto: ReleaseSeatDto) {
-    const allotment = await (this.prisma as any).admissionSeatAllotment.findFirst({
+    const allotment = await (
+      this.prisma as any
+    ).admissionSeatAllotment.findFirst({
       where: { id: dto.seatAllotmentId, companyId },
     });
     if (!allotment) throw new NotFoundException('Seat allotment not found');
@@ -1066,7 +1091,9 @@ export class AdmissionsService {
       data: { status: 'RELEASED', releasedAt: new Date() },
     });
 
-    const nextWaitlisted = await (this.prisma as any).admissionSeatAllotment.findFirst({
+    const nextWaitlisted = await (
+      this.prisma as any
+    ).admissionSeatAllotment.findFirst({
       where: {
         companyId,
         counsellingRoundId: allotment.counsellingRoundId,
@@ -1094,10 +1121,13 @@ export class AdmissionsService {
     companyId: string,
     dto: GenerateOfferLetterDto,
   ) {
-    const application = await (this.prisma as any).admissionApplication.findFirst({
+    const application = await (
+      this.prisma as any
+    ).admissionApplication.findFirst({
       where: { id: applicationId, companyId },
     });
-    if (!application) throw new NotFoundException('Admission application not found');
+    if (!application)
+      throw new NotFoundException('Admission application not found');
 
     const fileName = `offer-letter-${applicationId}.pdf`;
     const relativeDir = join('admissions', applicationId);
@@ -1123,10 +1153,13 @@ export class AdmissionsService {
     companyId: string,
     dto: RecordAdmissionPaymentDto,
   ) {
-    const application = await (this.prisma as any).admissionApplication.findFirst({
+    const application = await (
+      this.prisma as any
+    ).admissionApplication.findFirst({
       where: { id: applicationId, companyId },
     });
-    if (!application) throw new NotFoundException('Admission application not found');
+    if (!application)
+      throw new NotFoundException('Admission application not found');
 
     const payment = await (this.prisma as any).admissionPayment.create({
       data: {
@@ -1153,10 +1186,13 @@ export class AdmissionsService {
     userId: string,
     dto: WithdrawApplicationDto,
   ) {
-    const application = await (this.prisma as any).admissionApplication.findFirst({
+    const application = await (
+      this.prisma as any
+    ).admissionApplication.findFirst({
       where: { id: applicationId, companyId },
     });
-    if (!application) throw new NotFoundException('Admission application not found');
+    if (!application)
+      throw new NotFoundException('Admission application not found');
 
     const updated = await (this.prisma as any).admissionApplication.update({
       where: { id: applicationId },
@@ -1164,7 +1200,9 @@ export class AdmissionsService {
         status: 'WITHDRAWN',
         withdrawnAt: new Date(),
         withdrawalReason: dto.reason,
-        admissionPaymentStatus: dto.triggerRefund ? 'REFUND_PENDING' : application.admissionPaymentStatus,
+        admissionPaymentStatus: dto.triggerRefund
+          ? 'REFUND_PENDING'
+          : application.admissionPaymentStatus,
       },
     });
 
@@ -1227,8 +1265,13 @@ export class AdmissionsService {
     companyId: string,
     academicSessionId?: string,
   ) {
-    const where = { companyId, academicSessionId: academicSessionId || undefined };
-    const total = await (this.prisma as any).admissionApplication.count({ where });
+    const where = {
+      companyId,
+      academicSessionId: academicSessionId || undefined,
+    };
+    const total = await (this.prisma as any).admissionApplication.count({
+      where,
+    });
     const enquiry = await (this.prisma as any).admissionApplication.count({
       where: { ...where, status: 'ENQUIRY' },
     });
@@ -1242,7 +1285,8 @@ export class AdmissionsService {
       where: { ...where, status: 'ADMITTED' },
     });
 
-    const conversionRate = enquiry > 0 ? Number(((admitted / enquiry) * 100).toFixed(2)) : 0;
+    const conversionRate =
+      enquiry > 0 ? Number(((admitted / enquiry) * 100).toFixed(2)) : 0;
     return {
       total,
       enquiry,
@@ -1275,14 +1319,12 @@ export class AdmissionsService {
     });
   }
 
-  private checkScholarshipEligibility(
-    entranceExamScore?: number,
-    _studyYear?: string,
-    _admissionRoute?: string,
-  ) {
+  private checkScholarshipEligibility(entranceExamScore?: number) {
     const score = Number(entranceExamScore || 0);
+
     if (score >= 90) return { eligible: true, percent: 25 };
     if (score >= 80) return { eligible: true, percent: 15 };
+
     return { eligible: false, percent: null as number | null };
   }
 }

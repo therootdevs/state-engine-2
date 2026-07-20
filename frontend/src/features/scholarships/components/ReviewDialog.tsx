@@ -44,7 +44,12 @@ export function ReviewDialog({
       size="lg"
       footer={
         <>
-          <Button type="button" variant="secondary" disabled={isLoading} onClick={onClose}>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={isLoading}
+            onClick={onClose}
+          >
             Cancel
           </Button>
           <Button
@@ -69,12 +74,34 @@ export function ReviewDialog({
         <div className="space-y-5">
           <div className="grid gap-4 text-sm sm:grid-cols-2">
             <Info label="Student" value={getStudentName(application)} />
-            <Info label="Registration Number" value={application.student?.registrationNo || '-'} />
-            <Info label="Scholarship" value={application.scholarship?.name || '-'} />
-            <Info label="Category" value={application.student?.category || application.scholarship?.eligibleCategory || '-'} />
-            <Info label="Income" value={formatCurrency(application.student?.annualFamilyIncome)} />
-            <Info label="Portal" value={application.scholarship?.portal?.name || '-'} />
-            <Info label="Application Date" value={formatDate(application.appliedAt)} />
+            <Info
+              label="Registration Number"
+              value={application.student?.registrationNo || '-'}
+            />
+            <Info
+              label="Scholarship"
+              value={application.scholarship?.name || '-'}
+            />
+            <Info
+              label="Category"
+              value={
+                application.student?.category ||
+                application.scholarship?.eligibleCategory ||
+                '-'
+              }
+            />
+            <Info
+              label="Income"
+              value={formatCurrency(application.student?.annualFamilyIncome)}
+            />
+            <Info
+              label="Portal"
+              value={application.scholarship?.portal?.name || '-'}
+            />
+            <Info
+              label="Application Date"
+              value={formatDate(application.appliedAt)}
+            />
             <div>
               <p className="text-neutral-500">Current Status</p>
               <div className="mt-1">
@@ -114,4 +141,3 @@ function Info({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-

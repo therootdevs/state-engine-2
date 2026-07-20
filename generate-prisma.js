@@ -6,7 +6,7 @@ try {
   const result = execSync('npx prisma generate --skip-engine-check', {
     cwd: process.cwd(),
     stdio: 'inherit',
-    env: { ...process.env, SKIP_ENGINE_CHECK: 'true' }
+    env: { ...process.env, SKIP_ENGINE_CHECK: 'true' },
   });
   console.log('✓ Prisma Client generated successfully');
   process.exit(0);

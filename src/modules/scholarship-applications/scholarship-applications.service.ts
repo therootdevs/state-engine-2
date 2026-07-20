@@ -9,9 +9,7 @@ import { ReviewScholarshipDto } from './dto/review-scholarship.dto';
 
 @Injectable()
 export class ScholarshipApplicationsService {
-  constructor(
-    private readonly prisma: PrismaService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async apply(dto: ApplyScholarshipDto) {
     const student = await this.prisma.studentProfile.findUnique({
@@ -30,13 +28,12 @@ export class ScholarshipApplicationsService {
       throw new NotFoundException('Scholarship not found');
     }
 
-    const existing =
-      await this.prisma.scholarshipApplication.findFirst({
-        where: {
-          studentId: dto.studentId,
-          scholarshipId: dto.scholarshipId,
-        },
-      });
+    const existing = await this.prisma.scholarshipApplication.findFirst({
+      where: {
+        studentId: dto.studentId,
+        scholarshipId: dto.scholarshipId,
+      },
+    });
 
     if (existing) {
       throw new BadRequestException(
@@ -70,67 +67,61 @@ export class ScholarshipApplicationsService {
     });
   }
 
-  async reviewApplication(
-  applicationId: string,
-  dto: ReviewScholarshipDto,
-) {
-  const application =
-    await this.prisma.scholarshipApplication.findUnique({
+  async reviewApplication(applicationId: string, dto: ReviewScholarshipDto) {
+    const application = await this.prisma.scholarshipApplication.findUnique({
       where: {
         id: applicationId,
       },
     });
 
-  if (!application) {
-    throw new NotFoundException(
-      'Application not found',
-    );
+    if (!application) {
+      throw new NotFoundException('Application not found');
+    }
+
+    return this.prisma.scholarshipApplication.update({
+      where: {
+        id: applicationId,
+      },
+      data: {
+        status: dto.status,
+        remarks: dto.remarks,
+        reviewedAt: new Date(),
+      },
+    });
   }
 
-  return this.prisma.scholarshipApplication.update({
-    where: {
-      id: applicationId,
-    },
-    data: {
-      status: dto.status,
-      remarks: dto.remarks,
-      reviewedAt: new Date(),
-    },
-  });
-}
-
-async findAllApplications() {
-  return this.prisma.scholarshipApplication.findMany({
-    include: {
-      student: {
-        select: {
-          id: true,
-          registrationNo: true,
-          user: {
-            select: {
-              firstName: true,
-              lastName: true,
-              email: true,
+  async findAllApplications() {
+    return this.prisma.scholarshipApplication.findMany({
+      include: {
+        student: {
+          select: {
+            id: true,
+            registrationNo: true,
+            user: {
+              select: {
+                firstName: true,
+                lastName: true,
+                email: true,
+              },
             },
+            fatherName: true,
+            category: true,
+            annualFamilyIncome: true,
+            hasAadhaarCard: true,
+            hasCasteCertificate: true,
+            hasDomicileCertificate: true,
+            hasIncomeCertificate: true,
           },
-          fatherName: true,
-          category: true,
-          annualFamilyIncome: true,
-          hasAadhaarCard: true,
-          hasCasteCertificate: true,
-          hasDomicileCertificate: true,
-          hasIncomeCertificate: true,
+        },
+        scholarship: {
+          include: {
+            portal: true,
+          },
         },
       },
-      scholarship: {
-        include: {
-          portal: true,
-        },
+      orderBy: {
+        appliedAt: 'desc',
       },
-    },
-    orderBy: {
-      appliedAt: 'desc',
-    },
-  });
-}
+    });
+  }
 }

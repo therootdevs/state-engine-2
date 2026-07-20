@@ -45,4 +45,3 @@ export class DataScopeService {
     return 'SELF';
   }
 }
-

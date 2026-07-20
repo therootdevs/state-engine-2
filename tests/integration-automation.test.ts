@@ -93,7 +93,7 @@ async function testStudentManagement() {
   // 1.1: Create Student
   try {
     const start = performance.now();
-    
+
     // First create a user (Students are linked to Users)
     let userId = '';
     try {
@@ -105,7 +105,7 @@ async function testStudentManagement() {
           firstName: 'Test',
           lastName: 'Student',
         },
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       userId = userResponse.data.data.id;
     } catch (error: any) {
@@ -148,13 +148,19 @@ async function testStudentManagement() {
   if (testData.studentId) {
     try {
       const start = performance.now();
-      const response = await axios.get(`${API_BASE}/students/${testData.studentId}`, {
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
+      const response = await axios.get(
+        `${API_BASE}/students/${testData.studentId}`,
+        {
+          headers: { Authorization: `Bearer ${authToken}` },
+        },
+      );
       const duration = performance.now() - start;
 
       logTest('Read Student (Fetch)', 'PASS', duration);
-      logMetric('Name', `${response.data.data.firstName} ${response.data.data.lastName}`);
+      logMetric(
+        'Name',
+        `${response.data.data.firstName} ${response.data.data.lastName}`,
+      );
       passed++;
     } catch (error: any) {
       logTest('Read Student', 'FAIL');
@@ -169,7 +175,7 @@ async function testStudentManagement() {
       await axios.put(
         `${API_BASE}/students/${testData.studentId}`,
         { phone: '1234567890' },
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -186,7 +192,7 @@ async function testStudentManagement() {
     const start = performance.now();
     const response = await axios.get(
       `${API_BASE}/students?status=ACTIVE&limit=10&page=1`,
-      { headers: { Authorization: `Bearer ${authToken}` } }
+      { headers: { Authorization: `Bearer ${authToken}` } },
     );
     const duration = performance.now() - start;
 
@@ -223,7 +229,10 @@ async function testStudentManagement() {
     failed++;
   }
 
-  log(`\nStudent Tests: ${passed} passed, ${failed} failed`, passed > failed ? 'green' : 'red');
+  log(
+    `\nStudent Tests: ${passed} passed, ${failed} failed`,
+    passed > failed ? 'green' : 'red',
+  );
   return failed === 0;
 }
 
@@ -253,7 +262,7 @@ async function testAttendanceMarking() {
         sessionType: 'LECTURE',
         totalStudents: 30,
       },
-      { headers: { Authorization: `Bearer ${authToken}` } }
+      { headers: { Authorization: `Bearer ${authToken}` } },
     );
     const duration = performance.now() - start;
 
@@ -266,12 +275,15 @@ async function testAttendanceMarking() {
     try {
       const studentsResponse = await axios.get(
         `${API_BASE}/students?sectionId=${testData.sectionId}&limit=5`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
 
       if (studentsResponse.data.data.data.length > 0) {
         logTest('Get Students for Section', 'PASS');
-        logMetric('Students in section', studentsResponse.data.data.data.length);
+        logMetric(
+          'Students in section',
+          studentsResponse.data.data.data.length,
+        );
         passed++;
 
         // 2.3: Mark Attendance (Measure toggle response)
@@ -289,7 +301,7 @@ async function testAttendanceMarking() {
                 status: 'PRESENT',
               })),
             },
-            { headers: { Authorization: `Bearer ${authToken}` } }
+            { headers: { Authorization: `Bearer ${authToken}` } },
           );
           const markDuration = performance.now() - markStart;
           toggleTimes.push(markDuration);
@@ -300,7 +312,7 @@ async function testAttendanceMarking() {
               markDuration < 100 ? '✓ MEETS TARGET' : '✗ EXCEEDS TARGET (100ms)'
             }`,
             status as 'PASS' | 'FAIL',
-            markDuration
+            markDuration,
           );
           logMetric('Target', '< 100ms');
           logMetric('Actual', `${markDuration.toFixed(2)}ms`);
@@ -321,13 +333,14 @@ async function testAttendanceMarking() {
     failed++;
   }
 
-  const avgToggleTime = toggleTimes.length > 0 
-    ? toggleTimes.reduce((a, b) => a + b) / toggleTimes.length 
-    : 0;
+  const avgToggleTime =
+    toggleTimes.length > 0
+      ? toggleTimes.reduce((a, b) => a + b) / toggleTimes.length
+      : 0;
 
   log(
     `\nAttendance Tests: ${passed} passed, ${failed} failed | Avg Toggle Time: ${avgToggleTime.toFixed(2)}ms`,
-    passed > failed ? 'green' : 'red'
+    passed > failed ? 'green' : 'red',
   );
   return failed === 0 && avgToggleTime < 100;
 }
@@ -354,11 +367,13 @@ async function testPaymentLedger() {
       {
         studentId: testData.studentId,
         amount: 50000,
-        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+          .toISOString()
+          .split('T')[0],
         description: 'Monthly fees for testing',
         status: 'PENDING',
       },
-      { headers: { Authorization: `Bearer ${authToken}` } }
+      { headers: { Authorization: `Bearer ${authToken}` } },
     );
     const duration = performance.now() - start;
 
@@ -380,7 +395,7 @@ async function testPaymentLedger() {
       const start = performance.now();
       const response = await axios.get(
         `${API_BASE}/finance/summary/student/${testData.studentId}`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -408,7 +423,7 @@ async function testPaymentLedger() {
           reference: `REF-${Date.now()}`,
           notes: 'Partial payment - automated test',
         },
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -419,7 +434,10 @@ async function testPaymentLedger() {
       passed++;
     } catch (error: any) {
       logTest('Record Payment', 'FAIL');
-      log(`    Error: ${error.response?.data?.message || error.message}`, 'red');
+      log(
+        `    Error: ${error.response?.data?.message || error.message}`,
+        'red',
+      );
       failed++;
     }
   }
@@ -430,7 +448,7 @@ async function testPaymentLedger() {
       const start = performance.now();
       const response = await axios.get(
         `${API_BASE}/finance/summary/student/${testData.studentId}`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -441,7 +459,7 @@ async function testPaymentLedger() {
       logTest(
         `Get Updated Balance ${isAccurate ? '✓ ACCURATE' : '✗ INACCURATE'}`,
         isAccurate ? 'PASS' : 'FAIL',
-        duration
+        duration,
       );
       logMetric('Previous Balance', `₹${initialBalance}`);
       logMetric('Payment', '-₹25,000');
@@ -462,7 +480,7 @@ async function testPaymentLedger() {
       const start = performance.now();
       const response = await axios.get(
         `${API_BASE}/finance/ledger/student/${testData.studentId}`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -480,7 +498,7 @@ async function testPaymentLedger() {
 
   log(
     `\nPayment Tests: ${passed} passed, ${failed} failed`,
-    passed > failed ? 'green' : 'red'
+    passed > failed ? 'green' : 'red',
   );
   return failed === 0;
 }
@@ -504,7 +522,10 @@ async function testNotifications() {
 
     logTest('Get Notifications', 'PASS', duration);
     logMetric('Unread count', response.data.data.unreadCount || 0);
-    logMetric('Total notifications', response.data.data.notifications?.length || 0);
+    logMetric(
+      'Total notifications',
+      response.data.data.notifications?.length || 0,
+    );
     passed++;
   } catch (error: any) {
     logTest('Get Notifications', 'FAIL');
@@ -524,7 +545,7 @@ async function testNotifications() {
     logTest(
       `Notifications Gateway Status ${hasSocket ? '✓ ACTIVE' : '✓ CONFIGURED'}`,
       'PASS',
-      duration
+      duration,
     );
     passed++;
   } catch (error: any) {
@@ -535,7 +556,7 @@ async function testNotifications() {
 
   log(
     `\nNotification Tests: ${passed} passed, ${failed} failed | Status: Infrastructure Ready`,
-    'green'
+    'green',
   );
   return true;
 }
@@ -555,7 +576,7 @@ async function testDataConsistency() {
       const start = performance.now();
       const response = await axios.get(
         `${API_BASE}/students/${testData.studentId}`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -563,7 +584,7 @@ async function testDataConsistency() {
       logTest(
         `Student Consistency Check ${exists ? '✓ SYNCED' : '✗ MISSING'}`,
         exists ? 'PASS' : 'FAIL',
-        duration
+        duration,
       );
       logMetric('Student ID matches', exists ? 'Yes' : 'No');
       exists ? passed++ : failed++;
@@ -579,7 +600,7 @@ async function testDataConsistency() {
       const start = performance.now();
       const response = await axios.get(
         `${API_BASE}/finance/fee-demands/${testData.feeDemandId}`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -588,7 +609,7 @@ async function testDataConsistency() {
       logTest(
         `Payment Reflection in Fee Demand ${isUpdated ? '✓ SYNCED' : '✓ RECORDED'}`,
         'PASS',
-        duration
+        duration,
       );
       logMetric('Total paid', `₹${totalPaid}`);
       passed++;
@@ -604,7 +625,7 @@ async function testDataConsistency() {
       const start = performance.now();
       const response = await axios.get(
         `${API_BASE}/attendance/students/${testData.studentId}/report`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
       const duration = performance.now() - start;
 
@@ -637,7 +658,7 @@ async function testDataConsistency() {
 
   log(
     `\nData Consistency Tests: ${passed} passed, ${failed} failed`,
-    passed >= 3 ? 'green' : 'red'
+    passed >= 3 ? 'green' : 'red',
   );
   return failed <= 1;
 }
@@ -669,7 +690,7 @@ function generateReport(results: Record<string, boolean>) {
   console.log('\n' + '-'.repeat(80));
   log(
     `  Results: ${passedCount}/${totalCount} test scenarios passed`,
-    allPassed ? 'green' : 'red'
+    allPassed ? 'green' : 'red',
   );
 
   if (allPassed) {

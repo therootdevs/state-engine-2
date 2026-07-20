@@ -101,7 +101,7 @@ export class PermissionGuard implements CanActivate {
       parts.shift();
     }
 
-    if(parts[0]?.match(/^v\d+$/)){
+    if (parts[0]?.match(/^v\d+$/)) {
       parts.shift();
     }
 

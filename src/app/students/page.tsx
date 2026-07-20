@@ -16,7 +16,9 @@ export default function StudentsPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-neutral-900">Students</h1>
-            <p className="text-neutral-600 mt-2">Manage student records and academic information</p>
+            <p className="text-neutral-600 mt-2">
+              Manage student records and academic information
+            </p>
           </div>
           <Button
             variant="primary"
@@ -33,7 +35,9 @@ export default function StudentsPage() {
           <CardHeader title="Students List" />
           <CardBody>
             <div className="text-center py-12">
-              <p className="text-neutral-600">No students found. Create your first student to get started.</p>
+              <p className="text-neutral-600">
+                No students found. Create your first student to get started.
+              </p>
             </div>
           </CardBody>
         </Card>
@@ -41,4 +45,3 @@ export default function StudentsPage() {
     </ProtectedRoute>
   );
 }
-

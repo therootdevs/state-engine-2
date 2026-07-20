@@ -5,6 +5,7 @@
 Your original ERP system had a **fundamental flaw** in FLOW 4 that would make it **non-compliant and unusable in any real deployment**:
 
 ### ❌ Original (BROKEN) Design:
+
 ```
 DELETE /students/:id
   ↓ Hard delete + CASCADE
@@ -16,6 +17,7 @@ DELETE /students/:id
 ```
 
 **Why this was wrong:**
+
 - Financial records are permanent, immutable business documents
 - Deleting them destroys the audit trail
 - Violates compliance regulations (GDPR, financial audits, legal requirements)
@@ -27,6 +29,7 @@ DELETE /students/:id
 ## What Changed
 
 ### ✅ Corrected (COMPLIANT) Design:
+
 ```
 DELETE /students/:id
   ↓ Smart delete with financial record validation
@@ -41,6 +44,7 @@ DELETE /students/:id
 ```
 
 **Why this is correct:**
+
 - Financial records are IMMUTABLE (never deleted)
 - Students with payments cannot be deleted (prevents orphaned records)
 - Soft delete preserves all history
@@ -55,6 +59,7 @@ DELETE /students/:id
 ### 1. Database Schema (`prisma/schema.prisma`)
 
 **Added to StudentProfile:**
+
 ```prisma
 isActive       Boolean   @default(true)   // Soft delete flag
 deletedAt      DateTime?                  // When was student deleted
@@ -62,12 +67,14 @@ deletionReason String?                    // Optional reason
 ```
 
 **Financial models changed to `onDelete: Restrict`:**
+
 - FeeDemand: `onDelete: Restrict` (was: Cascade ❌)
 - FeePayment: `onDelete: Restrict` (was: Cascade ❌)
 - StudentLedger: `onDelete: Restrict` (was: Cascade ❌)
 - Result: `onDelete: Restrict` (was: Cascade ❌)
 
 **Database migration created:**
+
 ```
 migrations/
   └─ 20260326175744_add_soft_delete_for_students/
@@ -79,11 +86,13 @@ Run migration: `npx prisma migrate dev`
 ### 2. Service Layer (`src/modules/students/services/students.service.ts`)
 
 **Updated Methods:**
+
 - `getStudent()` - Now filters out soft-deleted students
 - `getStudentsForCompany()` - Only returns active students
 - `getStudentsCountForCompany()` - Only counts active students
 
 **Modified `deleteStudent()` Method:**
+
 ```typescript
 // Before: Hard delete that cascades
 async deleteStudent() {
@@ -104,12 +113,14 @@ async deleteStudent() {
 ```
 
 **New Methods Added:**
+
 - `restoreStudent()` - Reactivate soft-deleted student
 - `getDeletedStudents()` - View soft-deleted students (admin only)
 
 ### 3. Controller Layer (`src/modules/students/controllers/students.controller.ts`)
 
 **New Endpoints:**
+
 ```typescript
 @Put(':id/restore')
 async restoreStudent(@Param('id') studentId, @GetCompanyId() companyId)
@@ -122,20 +133,21 @@ async getDeletedStudents(@GetCompanyId() companyId, @Query('skip') skip, @Query(
 
 **FLOW 4 tests completely rewritten:**
 
-| Test | Purpose | Expected Result |
-|------|---------|-----------------|
-| Test 1 | Deletion blocked if fee demands exist | 409 Conflict |
-| Test 2 | Deletion blocked if payments exist | 409 Conflict |
-| Test 3 | Deletion blocked if ledger entries exist | 409 Conflict |
-| Test 4 | Soft delete succeeds (clean student) | 200 OK, isActive=false |
-| Test 5 | Restore functionality | 200 OK, isActive=true |
-| Test 6 | Financial records remain intact | Verified preserved |
+| Test   | Purpose                                  | Expected Result        |
+| ------ | ---------------------------------------- | ---------------------- |
+| Test 1 | Deletion blocked if fee demands exist    | 409 Conflict           |
+| Test 2 | Deletion blocked if payments exist       | 409 Conflict           |
+| Test 3 | Deletion blocked if ledger entries exist | 409 Conflict           |
+| Test 4 | Soft delete succeeds (clean student)     | 200 OK, isActive=false |
+| Test 5 | Restore functionality                    | 200 OK, isActive=true  |
+| Test 6 | Financial records remain intact          | Verified preserved     |
 
 ---
 
 ## How to Use the Fixed System
 
 ### Scenario 1: Delete a Student (No Financial Activity)
+
 ```bash
 curl -X DELETE "http://localhost:3000/students/abc123?companyId=comp1" \
   -H "Authorization: Bearer token..."
@@ -151,6 +163,7 @@ Response (200 OK):
 ```
 
 ### Scenario 2: Attempt to Delete Student (Has Payments)
+
 ```bash
 curl -X DELETE "http://localhost:3000/students/xyz789?companyId=comp1" \
   -H "Authorization: Bearer token..."
@@ -164,6 +177,7 @@ Response (409 Conflict):
 ```
 
 ### Scenario 3: Restore a Student
+
 ```bash
 curl -X PUT "http://localhost:3000/students/abc123/restore?companyId=comp1" \
   -H "Authorization: Bearer token..."
@@ -179,6 +193,7 @@ Response (200 OK):
 ```
 
 ### Scenario 4: View Deleted Students (Admin Only)
+
 ```bash
 curl "http://localhost:3000/students/deleted?companyId=comp1&skip=0&take=10" \
   -H "Authorization: Bearer token..."
@@ -199,22 +214,23 @@ Response (200 OK):
 
 ## ERP Compliance Verification
 
-| Requirement | Status | How It's Enforced |
-|------------|--------|------------------|
-| ✅ Immutable Financial Records | PASS | `onDelete: Restrict` at DB level |
-| ✅ No Cascade Deletes on Payments | PASS | Foreign key constraint |
-| ✅ Complete Audit Trail | PASS | No data ever hard-deleted |
-| ✅ Deletion Blocked if Records Exist | PASS | COUNT check + 409 response |
-| ✅ Soft Delete Pattern | PASS | isActive + deletedAt fields |
-| ✅ Admin Restore Capability | PASS | PUT /restore endpoint |
-| ✅ Audit Log Visibility | PASS | GET /deleted endpoint |
-| ✅ Data Integrity | PASS | Type 1 SCD + immutability |
+| Requirement                          | Status | How It's Enforced                |
+| ------------------------------------ | ------ | -------------------------------- |
+| ✅ Immutable Financial Records       | PASS   | `onDelete: Restrict` at DB level |
+| ✅ No Cascade Deletes on Payments    | PASS   | Foreign key constraint           |
+| ✅ Complete Audit Trail              | PASS   | No data ever hard-deleted        |
+| ✅ Deletion Blocked if Records Exist | PASS   | COUNT check + 409 response       |
+| ✅ Soft Delete Pattern               | PASS   | isActive + deletedAt fields      |
+| ✅ Admin Restore Capability          | PASS   | PUT /restore endpoint            |
+| ✅ Audit Log Visibility              | PASS   | GET /deleted endpoint            |
+| ✅ Data Integrity                    | PASS   | Type 1 SCD + immutability        |
 
 ---
 
 ## Summary of Changes
 
 ### Files Modified:
+
 1. ✅ `prisma/schema.prisma` - Added soft-delete fields, changed cascades
 2. ✅ `src/modules/students/services/students.service.ts` - Updated delete logic
 3. ✅ `src/modules/students/controllers/students.controller.ts` - Added restore/deleted endpoints
@@ -222,9 +238,11 @@ Response (200 OK):
 5. ✅ Database migration created and applied
 
 ### Compilation Status:
+
 ✅ **No TypeScript errors** - Code compiles successfully
 
 ### What's Working Now:
+
 - ✅ Student deletion blocked if financial records exist (409 Conflict)
 - ✅ Soft delete succeeds only for "clean" students
 - ✅ Restore functionality available for admins
@@ -238,12 +256,14 @@ Response (200 OK):
 ## Before Deploying to Production
 
 1. **Run database migration:**
+
    ```bash
    cd n:\PROJECTS\erp
    npx prisma migrate deploy
    ```
 
 2. **Run FLOW 4 test suite:**
+
    ```bash
    npm test -- tests/flow4.test.ts
    ```
@@ -261,15 +281,17 @@ Response (200 OK):
 
 ## Key Takeaway
 
-**You were absolutely right to call this out.** 
+**You were absolutely right to call this out.**
 
 The original cascade delete system would have:
+
 - ❌ Destroyed financial audit trails
 - ❌ Created compliance violations
 - ❌ Failed any auditor review
 - ❌ Been impossible to maintain in production
 
 The corrected soft-delete pattern:
+
 - ✅ Preserves all financial history
 - ✅ Prevents accidental data loss
 - ✅ Maintains complete audit trail

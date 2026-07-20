@@ -1,376 +1,416 @@
 import { PrismaService } from '@/common/database/prisma.service';
-import { CreateEmployeeDto, UpdateEmployeeDto } from '@/modules/employees/dtos/employee.dto';
+import {
+  CreateEmployeeDto,
+  UpdateEmployeeDto,
+} from '@/modules/employees/dtos/employee.dto';
 export declare class EmployeesService {
-    private prisma;
-    constructor(prisma: PrismaService);
-    private normalizeDepartmentCode;
-    private getNextEmployeeNumber;
-    private formatEmployeeLoginId;
-    getEmployeeIdPreview(companyId: string, departmentId: string): Promise<{
-        employeeLoginId: string;
-        nextNumber: number;
-        companyCode: string;
-        departmentCode: string;
-    }>;
-    createEmployee(companyId: string, dto: CreateEmployeeDto): Promise<{
-        generatedPasswordPolicy: string;
-        user: {
-            id: string;
-            email: string;
-            firstName: string;
-            lastName: string;
-            phone: string | null;
-            isActive: boolean;
-            userRoles: ({
-                role: {
-                    id: string;
-                    createdAt: Date;
-                    companyId: string;
-                    name: string;
-                    updatedAt: Date;
-                    description: string | null;
-                    permissions: string[];
-                };
-            } & {
-                id: string;
-                createdAt: Date;
-                userId: string;
-                companyId: string;
-                updatedAt: Date;
-                roleId: string;
-            })[];
+  private prisma;
+  constructor(prisma: PrismaService);
+  private normalizeDepartmentCode;
+  private getNextEmployeeNumber;
+  private formatEmployeeLoginId;
+  getEmployeeIdPreview(
+    companyId: string,
+    departmentId: string,
+  ): Promise<{
+    employeeLoginId: string;
+    nextNumber: number;
+    companyCode: string;
+    departmentCode: string;
+  }>;
+  createEmployee(
+    companyId: string,
+    dto: CreateEmployeeDto,
+  ): Promise<{
+    generatedPasswordPolicy: string;
+    user: {
+      id: string;
+      email: string;
+      firstName: string;
+      lastName: string;
+      phone: string | null;
+      isActive: boolean;
+      userRoles: ({
+        role: {
+          id: string;
+          createdAt: Date;
+          companyId: string;
+          name: string;
+          updatedAt: Date;
+          description: string | null;
+          permissions: string[];
         };
-        department: {
-            branch: {
-                id: string;
-                createdAt: Date;
-                companyId: string;
-                name: string;
-                email: string | null;
-                phone: string | null;
-                updatedAt: Date;
-                address: string | null;
-                code: string;
-            };
-        } & {
-            id: string;
-            createdAt: Date;
-            companyId: string;
-            name: string;
-            isActive: boolean;
-            updatedAt: Date;
-            branchId: string;
-            deletedAt: Date | null;
-            deletionReason: string | null;
-            code: string;
-            head: string | null;
-        };
+      } & {
         id: string;
         createdAt: Date;
         userId: string;
         companyId: string;
-        isActive: boolean;
         updatedAt: Date;
-        departmentId: string;
-        employeeLoginId: string;
-        employeeNumber: number;
-        designation: string;
-        joiningDate: Date;
-        employmentType: import(".prisma/client").$Enums.EmploymentType;
-    }>;
-    getEmployeesForCompany(companyId: string, skip?: number, take?: number, search?: string, departmentId?: string, isActive?: string): Promise<({
-        user: {
-            id: string;
-            email: string;
-            firstName: string;
-            lastName: string;
-            phone: string | null;
-            isActive: boolean;
-            userRoles: ({
-                role: {
-                    id: string;
-                    createdAt: Date;
-                    companyId: string;
-                    name: string;
-                    updatedAt: Date;
-                    description: string | null;
-                    permissions: string[];
-                };
-            } & {
-                id: string;
-                createdAt: Date;
-                userId: string;
-                companyId: string;
-                updatedAt: Date;
-                roleId: string;
-            })[];
-        };
-        department: {
-            branch: {
-                id: string;
-                createdAt: Date;
-                companyId: string;
-                name: string;
-                email: string | null;
-                phone: string | null;
-                updatedAt: Date;
-                address: string | null;
-                code: string;
-            };
-        } & {
-            id: string;
-            createdAt: Date;
-            companyId: string;
-            name: string;
-            isActive: boolean;
-            updatedAt: Date;
-            branchId: string;
-            deletedAt: Date | null;
-            deletionReason: string | null;
-            code: string;
-            head: string | null;
-        };
+        roleId: string;
+      })[];
+    };
+    department: {
+      branch: {
+        id: string;
+        createdAt: Date;
+        companyId: string;
+        name: string;
+        email: string | null;
+        phone: string | null;
+        updatedAt: Date;
+        address: string | null;
+        code: string;
+      };
     } & {
+      id: string;
+      createdAt: Date;
+      companyId: string;
+      name: string;
+      isActive: boolean;
+      updatedAt: Date;
+      branchId: string;
+      deletedAt: Date | null;
+      deletionReason: string | null;
+      code: string;
+      head: string | null;
+    };
+    id: string;
+    createdAt: Date;
+    userId: string;
+    companyId: string;
+    isActive: boolean;
+    updatedAt: Date;
+    departmentId: string;
+    employeeLoginId: string;
+    employeeNumber: number;
+    designation: string;
+    joiningDate: Date;
+    employmentType: import('.prisma/client').$Enums.EmploymentType;
+  }>;
+  getEmployeesForCompany(
+    companyId: string,
+    skip?: number,
+    take?: number,
+    search?: string,
+    departmentId?: string,
+    isActive?: string,
+  ): Promise<
+    ({
+      user: {
         id: string;
-        createdAt: Date;
-        userId: string;
-        companyId: string;
+        email: string;
+        firstName: string;
+        lastName: string;
+        phone: string | null;
         isActive: boolean;
-        updatedAt: Date;
-        departmentId: string;
-        employeeLoginId: string;
-        employeeNumber: number;
-        designation: string;
-        joiningDate: Date;
-        employmentType: import(".prisma/client").$Enums.EmploymentType;
-    })[]>;
-    getEmployeesCountForCompany(companyId: string, search?: string, departmentId?: string, isActive?: string): Promise<number>;
-    getEmployeeById(employeeId: string, companyId: string): Promise<{
-        user: {
-            userRoles: ({
-                role: {
-                    id: string;
-                    createdAt: Date;
-                    companyId: string;
-                    name: string;
-                    updatedAt: Date;
-                    description: string | null;
-                    permissions: string[];
-                };
-            } & {
-                id: string;
-                createdAt: Date;
-                userId: string;
-                companyId: string;
-                updatedAt: Date;
-                roleId: string;
-            })[];
-        } & {
-            id: string;
-            createdAt: Date;
-            companyId: string;
-            email: string;
-            password: string;
-            firstName: string;
-            lastName: string;
-            phone: string | null;
-            avatar: string | null;
-            isActive: boolean;
-            lastLogin: Date | null;
-            updatedAt: Date;
-        };
-        department: {
-            branch: {
-                id: string;
-                createdAt: Date;
-                companyId: string;
-                name: string;
-                email: string | null;
-                phone: string | null;
-                updatedAt: Date;
-                address: string | null;
-                code: string;
-            };
-        } & {
+        userRoles: ({
+          role: {
             id: string;
             createdAt: Date;
             companyId: string;
             name: string;
-            isActive: boolean;
             updatedAt: Date;
-            branchId: string;
-            deletedAt: Date | null;
-            deletionReason: string | null;
-            code: string;
-            head: string | null;
+            description: string | null;
+            permissions: string[];
+          };
+        } & {
+          id: string;
+          createdAt: Date;
+          userId: string;
+          companyId: string;
+          updatedAt: Date;
+          roleId: string;
+        })[];
+      };
+      department: {
+        branch: {
+          id: string;
+          createdAt: Date;
+          companyId: string;
+          name: string;
+          email: string | null;
+          phone: string | null;
+          updatedAt: Date;
+          address: string | null;
+          code: string;
         };
-    } & {
+      } & {
         id: string;
         createdAt: Date;
-        userId: string;
         companyId: string;
+        name: string;
         isActive: boolean;
         updatedAt: Date;
-        departmentId: string;
-        employeeLoginId: string;
-        employeeNumber: number;
-        designation: string;
-        joiningDate: Date;
-        employmentType: import(".prisma/client").$Enums.EmploymentType;
-    }>;
-    updateEmployee(employeeId: string, companyId: string, dto: UpdateEmployeeDto): Promise<{
-        user: {
-            userRoles: ({
-                role: {
-                    id: string;
-                    createdAt: Date;
-                    companyId: string;
-                    name: string;
-                    updatedAt: Date;
-                    description: string | null;
-                    permissions: string[];
-                };
-            } & {
-                id: string;
-                createdAt: Date;
-                userId: string;
-                companyId: string;
-                updatedAt: Date;
-                roleId: string;
-            })[];
-        } & {
-            id: string;
-            createdAt: Date;
-            companyId: string;
-            email: string;
-            password: string;
-            firstName: string;
-            lastName: string;
-            phone: string | null;
-            avatar: string | null;
-            isActive: boolean;
-            lastLogin: Date | null;
-            updatedAt: Date;
-        };
-        department: {
-            branch: {
-                id: string;
-                createdAt: Date;
-                companyId: string;
-                name: string;
-                email: string | null;
-                phone: string | null;
-                updatedAt: Date;
-                address: string | null;
-                code: string;
-            };
-        } & {
+        branchId: string;
+        deletedAt: Date | null;
+        deletionReason: string | null;
+        code: string;
+        head: string | null;
+      };
+    } & {
+      id: string;
+      createdAt: Date;
+      userId: string;
+      companyId: string;
+      isActive: boolean;
+      updatedAt: Date;
+      departmentId: string;
+      employeeLoginId: string;
+      employeeNumber: number;
+      designation: string;
+      joiningDate: Date;
+      employmentType: import('.prisma/client').$Enums.EmploymentType;
+    })[]
+  >;
+  getEmployeesCountForCompany(
+    companyId: string,
+    search?: string,
+    departmentId?: string,
+    isActive?: string,
+  ): Promise<number>;
+  getEmployeeById(
+    employeeId: string,
+    companyId: string,
+  ): Promise<
+    {
+      user: {
+        userRoles: ({
+          role: {
             id: string;
             createdAt: Date;
             companyId: string;
             name: string;
-            isActive: boolean;
             updatedAt: Date;
-            branchId: string;
-            deletedAt: Date | null;
-            deletionReason: string | null;
-            code: string;
-            head: string | null;
-        };
-    } & {
+            description: string | null;
+            permissions: string[];
+          };
+        } & {
+          id: string;
+          createdAt: Date;
+          userId: string;
+          companyId: string;
+          updatedAt: Date;
+          roleId: string;
+        })[];
+      } & {
         id: string;
         createdAt: Date;
-        userId: string;
         companyId: string;
+        email: string;
+        password: string;
+        firstName: string;
+        lastName: string;
+        phone: string | null;
+        avatar: string | null;
+        isActive: boolean;
+        lastLogin: Date | null;
+        updatedAt: Date;
+      };
+      department: {
+        branch: {
+          id: string;
+          createdAt: Date;
+          companyId: string;
+          name: string;
+          email: string | null;
+          phone: string | null;
+          updatedAt: Date;
+          address: string | null;
+          code: string;
+        };
+      } & {
+        id: string;
+        createdAt: Date;
+        companyId: string;
+        name: string;
         isActive: boolean;
         updatedAt: Date;
-        departmentId: string;
-        employeeLoginId: string;
-        employeeNumber: number;
-        designation: string;
-        joiningDate: Date;
-        employmentType: import(".prisma/client").$Enums.EmploymentType;
-    }>;
-    updateEmployeeStatus(employeeId: string, companyId: string, isActive: boolean): Promise<{
-        user: {
-            userRoles: ({
-                role: {
-                    id: string;
-                    createdAt: Date;
-                    companyId: string;
-                    name: string;
-                    updatedAt: Date;
-                    description: string | null;
-                    permissions: string[];
-                };
-            } & {
-                id: string;
-                createdAt: Date;
-                userId: string;
-                companyId: string;
-                updatedAt: Date;
-                roleId: string;
-            })[];
-        } & {
-            id: string;
-            createdAt: Date;
-            companyId: string;
-            email: string;
-            password: string;
-            firstName: string;
-            lastName: string;
-            phone: string | null;
-            avatar: string | null;
-            isActive: boolean;
-            lastLogin: Date | null;
-            updatedAt: Date;
-        };
-        department: {
-            branch: {
-                id: string;
-                createdAt: Date;
-                companyId: string;
-                name: string;
-                email: string | null;
-                phone: string | null;
-                updatedAt: Date;
-                address: string | null;
-                code: string;
-            };
-        } & {
+        branchId: string;
+        deletedAt: Date | null;
+        deletionReason: string | null;
+        code: string;
+        head: string | null;
+      };
+    } & {
+      id: string;
+      createdAt: Date;
+      userId: string;
+      companyId: string;
+      isActive: boolean;
+      updatedAt: Date;
+      departmentId: string;
+      employeeLoginId: string;
+      employeeNumber: number;
+      designation: string;
+      joiningDate: Date;
+      employmentType: import('.prisma/client').$Enums.EmploymentType;
+    }
+  >;
+  updateEmployee(
+    employeeId: string,
+    companyId: string,
+    dto: UpdateEmployeeDto,
+  ): Promise<
+    {
+      user: {
+        userRoles: ({
+          role: {
             id: string;
             createdAt: Date;
             companyId: string;
             name: string;
-            isActive: boolean;
             updatedAt: Date;
-            branchId: string;
-            deletedAt: Date | null;
-            deletionReason: string | null;
-            code: string;
-            head: string | null;
-        };
-    } & {
+            description: string | null;
+            permissions: string[];
+          };
+        } & {
+          id: string;
+          createdAt: Date;
+          userId: string;
+          companyId: string;
+          updatedAt: Date;
+          roleId: string;
+        })[];
+      } & {
         id: string;
         createdAt: Date;
-        userId: string;
         companyId: string;
+        email: string;
+        password: string;
+        firstName: string;
+        lastName: string;
+        phone: string | null;
+        avatar: string | null;
+        isActive: boolean;
+        lastLogin: Date | null;
+        updatedAt: Date;
+      };
+      department: {
+        branch: {
+          id: string;
+          createdAt: Date;
+          companyId: string;
+          name: string;
+          email: string | null;
+          phone: string | null;
+          updatedAt: Date;
+          address: string | null;
+          code: string;
+        };
+      } & {
+        id: string;
+        createdAt: Date;
+        companyId: string;
+        name: string;
         isActive: boolean;
         updatedAt: Date;
-        departmentId: string;
-        employeeLoginId: string;
-        employeeNumber: number;
-        designation: string;
-        joiningDate: Date;
-        employmentType: import(".prisma/client").$Enums.EmploymentType;
-    }>;
-    getEmployeeStats(companyId: string): Promise<{
-        total: number;
-        active: number;
-        inactive: number;
-        byEmploymentType: {
-            type: import(".prisma/client").$Enums.EmploymentType;
-            count: number;
-        }[];
-    }>;
+        branchId: string;
+        deletedAt: Date | null;
+        deletionReason: string | null;
+        code: string;
+        head: string | null;
+      };
+    } & {
+      id: string;
+      createdAt: Date;
+      userId: string;
+      companyId: string;
+      isActive: boolean;
+      updatedAt: Date;
+      departmentId: string;
+      employeeLoginId: string;
+      employeeNumber: number;
+      designation: string;
+      joiningDate: Date;
+      employmentType: import('.prisma/client').$Enums.EmploymentType;
+    }
+  >;
+  updateEmployeeStatus(
+    employeeId: string,
+    companyId: string,
+    isActive: boolean,
+  ): Promise<
+    {
+      user: {
+        userRoles: ({
+          role: {
+            id: string;
+            createdAt: Date;
+            companyId: string;
+            name: string;
+            updatedAt: Date;
+            description: string | null;
+            permissions: string[];
+          };
+        } & {
+          id: string;
+          createdAt: Date;
+          userId: string;
+          companyId: string;
+          updatedAt: Date;
+          roleId: string;
+        })[];
+      } & {
+        id: string;
+        createdAt: Date;
+        companyId: string;
+        email: string;
+        password: string;
+        firstName: string;
+        lastName: string;
+        phone: string | null;
+        avatar: string | null;
+        isActive: boolean;
+        lastLogin: Date | null;
+        updatedAt: Date;
+      };
+      department: {
+        branch: {
+          id: string;
+          createdAt: Date;
+          companyId: string;
+          name: string;
+          email: string | null;
+          phone: string | null;
+          updatedAt: Date;
+          address: string | null;
+          code: string;
+        };
+      } & {
+        id: string;
+        createdAt: Date;
+        companyId: string;
+        name: string;
+        isActive: boolean;
+        updatedAt: Date;
+        branchId: string;
+        deletedAt: Date | null;
+        deletionReason: string | null;
+        code: string;
+        head: string | null;
+      };
+    } & {
+      id: string;
+      createdAt: Date;
+      userId: string;
+      companyId: string;
+      isActive: boolean;
+      updatedAt: Date;
+      departmentId: string;
+      employeeLoginId: string;
+      employeeNumber: number;
+      designation: string;
+      joiningDate: Date;
+      employmentType: import('.prisma/client').$Enums.EmploymentType;
+    }
+  >;
+  getEmployeeStats(companyId: string): Promise<{
+    total: number;
+    active: number;
+    inactive: number;
+    byEmploymentType: {
+      type: import('.prisma/client').$Enums.EmploymentType;
+      count: number;
+    }[];
+  }>;
 }

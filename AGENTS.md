@@ -24,51 +24,61 @@ Non-goal: architectural rewrites.
 Run from project root unless specified.
 
 1. Install backend dependencies
+
 ```bash
 npm ci
 ```
 
 2. Install frontend dependencies
+
 ```bash
 npm --prefix frontend ci
 ```
 
 3. Generate Prisma client
+
 ```bash
 npm run prisma:generate
 ```
 
 4. Run migrations (dev)
+
 ```bash
 npm run prisma:migrate
 ```
 
 5. Seed data (if needed)
+
 ```bash
 npm run prisma:seed
 ```
 
 6. Start backend (dev)
+
 ```bash
 npm run start:dev
 ```
 
 7. Start frontend (dev)
+
 ```bash
 npm run web:dev
 ```
 
 8. Build backend
+
 ```bash
 npm run build
 ```
 
 9. Run backend tests
+
 ```bash
 npm run test
 ```
 
 10. Run integration helpers
+
 ```bash
 npm run test:integration
 npm run test:validate
@@ -177,9 +187,11 @@ Rules:
 Minimum expectations for agent-generated changes:
 
 1. Build passes:
+
 ```bash
 npm run build
 ```
+
 2. Relevant tests updated or added:
    - unit tests for pure business logic
    - integration tests for API flow changes
@@ -229,4 +241,3 @@ A change is considered done only if:
 4. Build succeeds.
 5. Tests for changed behavior are added/updated (or gap explicitly documented).
 6. No unrelated rewrites are introduced.
-

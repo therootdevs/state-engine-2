@@ -41,7 +41,8 @@ export class OrganizationManagementService {
   }
 
   async createOrganization(dto: CreateOrganizationDto) {
-    const code = dto.organizationCode || (await this.generateOrganizationCode());
+    const code =
+      dto.organizationCode || (await this.generateOrganizationCode());
 
     const existingCode = await this.prisma.company.findFirst({
       where: { companyCode: code },
@@ -92,7 +93,10 @@ export class OrganizationManagementService {
           code: `${company.companyCode}-MAIN`,
           email: company.email,
           phone: company.phone || undefined,
-          address: dto.city || dto.country ? [dto.city, dto.country].filter(Boolean).join(', ') : undefined,
+          address:
+            dto.city || dto.country
+              ? [dto.city, dto.country].filter(Boolean).join(', ')
+              : undefined,
         },
       });
 
@@ -124,7 +128,10 @@ export class OrganizationManagementService {
         },
       });
 
-      const adminId = await this.identityGenerator.generateAdminId(company.id, tx);
+      const adminId = await this.identityGenerator.generateAdminId(
+        company.id,
+        tx,
+      );
 
       const user = await tx.user.create({
         data: {
@@ -195,7 +202,10 @@ export class OrganizationManagementService {
     return result;
   }
 
-  async updateOrganizationCode(companyId: string, dto: UpdateOrganizationCodeDto) {
+  async updateOrganizationCode(
+    companyId: string,
+    dto: UpdateOrganizationCodeDto,
+  ) {
     const code = dto.organizationCode.trim().toUpperCase();
     const existing = await this.prisma.company.findFirst({
       where: { companyCode: code, id: { not: companyId } },

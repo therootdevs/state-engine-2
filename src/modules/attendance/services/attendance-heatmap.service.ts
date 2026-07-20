@@ -342,7 +342,9 @@ export class AttendanceHeatmapService {
         ),
       ].join('\n');
       await fs.writeFile(join(dir, fileName), text, 'utf-8');
-      return { fileUrl: `/uploads/attendance-heatmap/${companyId}/${fileName}` };
+      return {
+        fileUrl: `/uploads/attendance-heatmap/${companyId}/${fileName}`,
+      };
     }
 
     const wb = XLSX.utils.book_new();
@@ -350,7 +352,10 @@ export class AttendanceHeatmapService {
     const studentSheet = XLSX.utils.json_to_sheet(data.studentAttendance);
     XLSX.utils.book_append_sheet(wb, daySheet, 'daily_heatmap');
     XLSX.utils.book_append_sheet(wb, studentSheet, 'student_attendance');
-    const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) as Buffer;
+    const buffer = XLSX.write(wb, {
+      type: 'buffer',
+      bookType: 'xlsx',
+    }) as Buffer;
     const fileName = `heatmap-${sectionId}-${month}-${Date.now()}.xlsx`;
     await fs.writeFile(join(dir, fileName), buffer);
     return { fileUrl: `/uploads/attendance-heatmap/${companyId}/${fileName}` };

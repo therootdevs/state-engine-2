@@ -173,7 +173,13 @@ export function useApi<T>(
     }, options.refetchIntervalMs);
 
     return () => clearInterval(timer);
-  }, [url, options.skip, options.refetchIntervalMs, fetchData, error?.statusCode]);
+  }, [
+    url,
+    options.skip,
+    options.refetchIntervalMs,
+    fetchData,
+    error?.statusCode,
+  ]);
 
   useEffect(() => {
     if (!url) return;

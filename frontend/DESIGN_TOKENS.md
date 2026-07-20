@@ -3,6 +3,7 @@
 ## Color Palette
 
 ### Semantic Colors
+
 - **Primary**: `bg-blue-600` → `#3b82f6` (Actions, links, focus states)
 - **Success**: `bg-green-600` → `#10b981` (Positive actions, approved status)
 - **Danger**: `bg-red-500` → `#ef4444` (Destructive actions, errors)
@@ -10,6 +11,7 @@
 - **Info**: `bg-blue-500` → `#3b82f6` (Informational)
 
 ### Neutral Palette
+
 ```
 bg-neutral-50:   #fafafa  (Page background)
 bg-neutral-100:  #f5f5f5  (Secondary background)
@@ -24,6 +26,7 @@ text-neutral-900: #171717 (Headings)
 ## Typography
 
 ### Headings
+
 ```tsx
 <h1 className="text-3xl font-bold text-neutral-900">Page Title</h1>
 <h2 className="text-2xl font-bold text-neutral-900">Section Title</h2>
@@ -31,6 +34,7 @@ text-neutral-900: #171717 (Headings)
 ```
 
 ### Body Text
+
 ```tsx
 <p className="text-base text-neutral-700">Regular paragraph</p>
 <p className="text-sm text-neutral-600">Secondary text</p>
@@ -38,6 +42,7 @@ text-neutral-900: #171717 (Headings)
 ```
 
 ### Labels
+
 ```tsx
 <label className="text-sm font-medium text-neutral-700">Input Label</label>
 ```
@@ -47,17 +52,20 @@ text-neutral-900: #171717 (Headings)
 ## Spacing
 
 ### Padding
+
 - **Card**: `p-6` (24px) for content sections
 - **Compact**: `p-3` (12px) for dense layouts
 - **Spacious**: `p-8` (32px) for main containers
 
 ### Gaps
+
 - **Related items**: `gap-2` (8px)
 - **Component sections**: `gap-4` (16px)
 - **Major sections**: `gap-6` (24px)
 - **Full page**: `gap-8` or `gap-12` (32px/48px)
 
 ### Margins
+
 - **Between sections**: `mb-6` (24px)
 - **Between groups**: `mb-4` (16px)
 - **Tight**: `mb-2` (8px)
@@ -67,6 +75,7 @@ text-neutral-900: #171717 (Headings)
 ## Shadows
 
 ### Usage Rules
+
 ```
 shadow-soft:     Cards at rest
 shadow-soft-md:  Hover states (cards, hover effects)
@@ -74,6 +83,7 @@ shadow-soft-lg:  Floating elements (modals, dropdowns)
 ```
 
 Examples:
+
 ```tsx
 <Card className="shadow-soft">Basic card</Card>
 <Card className="hover:shadow-soft-md transition-shadow">Hoverable card</Card>
@@ -94,6 +104,7 @@ Examples:
 ## Component Quick Commands
 
 ### Button Variants
+
 ```tsx
 <Button>Primary CTA</Button>
 <Button variant="secondary">Secondary</Button>
@@ -102,6 +113,7 @@ Examples:
 ```
 
 ### Button Sizes
+
 ```tsx
 <Button size="sm">Small (12px padding)</Button>
 <Button size="md">Medium (16px padding)</Button>
@@ -109,6 +121,7 @@ Examples:
 ```
 
 ### Badge Statuses
+
 ```tsx
 <Badge variant="success">Active</Badge>
 <Badge variant="danger">Failed</Badge>
@@ -117,6 +130,7 @@ Examples:
 ```
 
 ### Card Sections
+
 ```tsx
 <Card>
   <CardHeader title="Title" action={<Button />} />
@@ -130,6 +144,7 @@ Examples:
 ## Common Patterns
 
 ### Form Layout
+
 ```tsx
 <div className="space-y-6 max-w-md">
   <Input label="Field 1" />
@@ -142,6 +157,7 @@ Examples:
 ```
 
 ### Stats Grid (Responsive)
+
 ```tsx
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
   <Card>Stats</Card>
@@ -150,17 +166,25 @@ Examples:
 ```
 
 ### List with Actions
+
 ```tsx
 <Card>
-  {items.map(item => (
-    <div key={item.id} className="flex justify-between items-center p-4 border-b border-neutral-200">
+  {items.map((item) => (
+    <div
+      key={item.id}
+      className="flex justify-between items-center p-4 border-b border-neutral-200"
+    >
       <div>
         <p className="font-medium">{item.name}</p>
         <p className="text-sm text-neutral-600">{item.description}</p>
       </div>
       <div className="flex gap-2">
-        <Button variant="ghost" size="sm">Edit</Button>
-        <Button variant="danger" size="sm">Delete</Button>
+        <Button variant="ghost" size="sm">
+          Edit
+        </Button>
+        <Button variant="danger" size="sm">
+          Delete
+        </Button>
       </div>
     </div>
   ))}
@@ -168,14 +192,17 @@ Examples:
 ```
 
 ### Loading State
+
 ```tsx
-{loading ? (
-  <SkeletonCard />
-) : error ? (
-  <Alert type="error" title="Error" message={error.message} />
-) : (
-  <Card>{data}</Card>
-)}
+{
+  loading ? (
+    <SkeletonCard />
+  ) : error ? (
+    <Alert type="error" title="Error" message={error.message} />
+  ) : (
+    <Card>{data}</Card>
+  );
+}
 ```
 
 ---
@@ -192,6 +219,7 @@ Mobile first approach:
 ```
 
 Example:
+
 ```tsx
 <div className="px-4 py-3 sm:px-6 sm:py-4 lg:px-8 lg:py-6">
   Padding increases on larger screens
@@ -203,6 +231,7 @@ Example:
 ## Dos & Don'ts
 
 ### ✅ DO
+
 - Use Tailwind utility classes (never inline styles)
 - Mobile-first responsive design
 - Semantic HTML (labels with inputs, buttons for actions)
@@ -211,6 +240,7 @@ Example:
 - Null checks for optional data
 
 ### ❌ DON'T
+
 - Hardcode color hex values
 - Use `any` in TypeScript
 - Create local color variables
@@ -223,13 +253,14 @@ Example:
 ## Icons (Lucide React)
 
 All icons from `lucide-react`:
+
 ```tsx
 import { Mail, Lock, Users, Delete, Download, Search } from 'lucide-react';
 
 <Button>
   <Mail className="w-4 h-4 mr-2" />
   Send
-</Button>
+</Button>;
 ```
 
 **Icon sizes**: `w-4 h-4` (16px), `w-5 h-5` (20px), `w-6 h-6` (24px)
@@ -239,6 +270,7 @@ import { Mail, Lock, Users, Delete, Download, Search } from 'lucide-react';
 ## Common Mistakes & Fixes
 
 ### ❌ Wrong
+
 ```tsx
 <Card className="bg-white p-8 shadow-lg rounded-xl">
   Content with hardcoded styles
@@ -246,15 +278,15 @@ import { Mail, Lock, Users, Delete, Download, Search } from 'lucide-react';
 ```
 
 ### ✅ Right
+
 ```tsx
-<Card padding="lg">
-  Content using design system
-</Card>
+<Card padding="lg">Content using design system</Card>
 ```
 
 ---
 
 ### ❌ Wrong
+
 ```tsx
 <div>
   {student.name}
@@ -263,6 +295,7 @@ import { Mail, Lock, Users, Delete, Download, Search } from 'lucide-react';
 ```
 
 ### ✅ Right
+
 ```tsx
 <div>
   {student?.name || 'Unknown'}
@@ -273,6 +306,7 @@ import { Mail, Lock, Users, Delete, Download, Search } from 'lucide-react';
 ---
 
 ### ❌ Wrong
+
 ```tsx
 <Button onClick={handleClick} className="p-2 bg-blue-600 text-white">
   Custom styling instead of variants
@@ -280,6 +314,7 @@ import { Mail, Lock, Users, Delete, Download, Search } from 'lucide-react';
 ```
 
 ### ✅ Right
+
 ```tsx
 <Button variant="primary" size="md" onClick={handleClick}>
   Using system variants
@@ -329,6 +364,7 @@ import { Button, Card, CardHeader, CardBody, Badge, Modal } from '@/components';
 ## Testing Components
 
 Each component is TypeScript-safe and includes:
+
 - ✅ Type-safe props
 - ✅ Default values for optional props
 - ✅ Responsive design (mobile-first)

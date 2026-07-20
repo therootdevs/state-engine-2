@@ -21,4 +21,3 @@ import { AdminService } from '@/modules/admin/services/admin.service';
   exports: [AdminService],
 })
 export class AdminModule {}
-

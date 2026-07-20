@@ -41,7 +41,9 @@ export const useAuthStore = create<AuthState>((set) => ({
     const fallbackUser = AuthService.getUser();
 
     try {
-      const response = await apiClient.get<{ data?: any; user?: any }>('/auth/me');
+      const response = await apiClient.get<{ data?: any; user?: any }>(
+        '/auth/me',
+      );
       const payload = response.data?.data || response.data;
 
       if (payload) {

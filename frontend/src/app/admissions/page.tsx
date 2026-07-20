@@ -87,7 +87,10 @@ export default function AdmissionsPage() {
   }, [applicationsPayload]);
 
   const boardColumns = useMemo(() => {
-    const groups: Record<'INQUIRY' | 'REVIEW' | 'DECISION' | 'CLOSED', AdmissionApplicationItem[]> = {
+    const groups: Record<
+      'INQUIRY' | 'REVIEW' | 'DECISION' | 'CLOSED',
+      AdmissionApplicationItem[]
+    > = {
       INQUIRY: [],
       REVIEW: [],
       DECISION: [],
@@ -243,28 +246,30 @@ export default function AdmissionsPage() {
             />
             <CardBody>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-                {([
-                  {
-                    key: 'INQUIRY',
-                    label: 'Inquiry',
-                    tone: 'bg-blue-50 border-blue-200',
-                  },
-                  {
-                    key: 'REVIEW',
-                    label: 'Review',
-                    tone: 'bg-amber-50 border-amber-200',
-                  },
-                  {
-                    key: 'DECISION',
-                    label: 'Decision',
-                    tone: 'bg-violet-50 border-violet-200',
-                  },
-                  {
-                    key: 'CLOSED',
-                    label: 'Closed',
-                    tone: 'bg-emerald-50 border-emerald-200',
-                  },
-                ] as const).map((column) => {
+                {(
+                  [
+                    {
+                      key: 'INQUIRY',
+                      label: 'Inquiry',
+                      tone: 'bg-blue-50 border-blue-200',
+                    },
+                    {
+                      key: 'REVIEW',
+                      label: 'Review',
+                      tone: 'bg-amber-50 border-amber-200',
+                    },
+                    {
+                      key: 'DECISION',
+                      label: 'Decision',
+                      tone: 'bg-violet-50 border-violet-200',
+                    },
+                    {
+                      key: 'CLOSED',
+                      label: 'Closed',
+                      tone: 'bg-emerald-50 border-emerald-200',
+                    },
+                  ] as const
+                ).map((column) => {
                   const items = boardColumns[column.key] || [];
                   return (
                     <div

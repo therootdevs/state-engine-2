@@ -33,10 +33,26 @@ export default function LoginPage() {
   }, [isAuthenticated, router]);
 
   const features = [
-    { icon: Users, title: 'Student Management', description: 'Records, enrollment, profiles' },
-    { icon: BarChart3, title: 'Finance Tracking', description: 'Fees, payments, reporting' },
-    { icon: Calendar, title: 'Attendance', description: 'Mark and govern attendance' },
-    { icon: FileText, title: 'Reporting', description: 'Operational and academic reports' },
+    {
+      icon: Users,
+      title: 'Student Management',
+      description: 'Records, enrollment, profiles',
+    },
+    {
+      icon: BarChart3,
+      title: 'Finance Tracking',
+      description: 'Fees, payments, reporting',
+    },
+    {
+      icon: Calendar,
+      title: 'Attendance',
+      description: 'Mark and govern attendance',
+    },
+    {
+      icon: FileText,
+      title: 'Reporting',
+      description: 'Operational and academic reports',
+    },
   ];
 
   const handlePasswordLogin = async (e: React.FormEvent) => {
@@ -45,10 +61,13 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     try {
-      const response = await apiClient.post<ApiResponse<LoginResponse>>('/auth/login', {
-        identifier,
-        password,
-      });
+      const response = await apiClient.post<ApiResponse<LoginResponse>>(
+        '/auth/login',
+        {
+          identifier,
+          password,
+        },
+      );
 
       const payload: any = response.data?.data || response.data || {};
       if (payload?.twoFactorRequired && payload?.otpChallengeId) {
@@ -94,7 +113,10 @@ export default function LoginPage() {
 
       await useAuthStore.getState().initialize();
       const user = AuthService.getUser();
-      if (!user) throw new Error('Session verification succeeded, but user profile load failed.');
+      if (!user)
+        throw new Error(
+          'Session verification succeeded, but user profile load failed.',
+        );
       router.push(getRoleHomePath(normalizeRole(user.role)));
     } catch (err: any) {
       setError(err?.message || 'OTP verification failed.');
@@ -113,13 +135,18 @@ export default function LoginPage() {
             </div>
             <div>
               <h1 className="text-white font-bold text-3xl">Education ERP</h1>
-              <p className="text-blue-100 text-sm">Modern Institution Management</p>
+              <p className="text-blue-100 text-sm">
+                Modern Institution Management
+              </p>
             </div>
           </div>
           <div className="mt-12">
-            <h2 className="text-white text-4xl font-bold leading-tight mb-4">Streamline Your Institution</h2>
+            <h2 className="text-white text-4xl font-bold leading-tight mb-4">
+              Streamline Your Institution
+            </h2>
             <p className="text-blue-100 text-lg leading-relaxed">
-              A unified platform to run student, finance, attendance, and academic operations.
+              A unified platform to run student, finance, attendance, and
+              academic operations.
             </p>
           </div>
         </div>
@@ -134,14 +161,18 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <h3 className="text-white font-semibold">{feature.title}</h3>
-                  <p className="text-blue-100 text-sm mt-1">{feature.description}</p>
+                  <p className="text-blue-100 text-sm mt-1">
+                    {feature.description}
+                  </p>
                 </div>
               </div>
             );
           })}
         </div>
 
-        <div className="text-blue-100 text-sm">© 2026 Education ERP. All rights reserved.</div>
+        <div className="text-blue-100 text-sm">
+          © 2026 Education ERP. All rights reserved.
+        </div>
       </div>
 
       <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-12">
@@ -151,13 +182,25 @@ export default function LoginPage() {
               {otpMode ? 'Two-Factor Verification' : 'Welcome Back'}
             </h1>
             <p className="text-neutral-600">
-              {otpMode ? 'Enter OTP to complete admin login' : 'Sign in to access your dashboard'}
+              {otpMode
+                ? 'Enter OTP to complete admin login'
+                : 'Sign in to access your dashboard'}
             </p>
           </div>
 
           <div className="bg-neutral-50 rounded-2xl border border-neutral-200 p-8">
-            <form onSubmit={otpMode ? handleOtpVerify : handlePasswordLogin} className="space-y-6">
-              {error ? <Alert type="error" title="Authentication Failed" message={error} onClose={() => setError('')} /> : null}
+            <form
+              onSubmit={otpMode ? handleOtpVerify : handlePasswordLogin}
+              className="space-y-6"
+            >
+              {error ? (
+                <Alert
+                  type="error"
+                  title="Authentication Failed"
+                  message={error}
+                  onClose={() => setError('')}
+                />
+              ) : null}
 
               {!otpMode ? (
                 <>
@@ -197,8 +240,21 @@ export default function LoginPage() {
                 />
               )}
 
-              <Button type="submit" variant="primary" size="lg" isLoading={loading} className="w-full" disabled={loading}>
-                {otpMode ? (loading ? 'Verifying...' : 'Verify OTP') : loading ? 'Signing In...' : 'Sign In'}
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                isLoading={loading}
+                className="w-full"
+                disabled={loading}
+              >
+                {otpMode
+                  ? loading
+                    ? 'Verifying...'
+                    : 'Verify OTP'
+                  : loading
+                    ? 'Signing In...'
+                    : 'Sign In'}
               </Button>
 
               {otpMode ? (
@@ -226,4 +282,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

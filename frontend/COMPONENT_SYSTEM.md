@@ -7,6 +7,7 @@ A modern, clean, reusable component library built with **Next.js 14 + React 18 +
 ## 📐 Design Principles
 
 ### Visual Hierarchy
+
 - **Soft Shadows**: Subtle depth without harsh contrast
 - **Rounded Corners**: 0.5rem (8px) for components, 1rem (16px) for cards
 - **Consistent Spacing**: 4px base unit (Tailwind default)
@@ -15,29 +16,31 @@ A modern, clean, reusable component library built with **Next.js 14 + React 18 +
 ### Color System
 
 #### Semantic Colors
-| Usage | Color | Tailwind | Hex |
-|-------|-------|----------|-----|
+
+| Usage   | Color | Tailwind  | Hex       |
+| ------- | ----- | --------- | --------- |
 | Success | Green | `success` | `#10b981` |
-| Danger | Red | `danger` | `#ef4444` |
+| Danger  | Red   | `danger`  | `#ef4444` |
 | Warning | Amber | `warning` | `#f59e0b` |
-| Info | Blue | `info` | `#3b82f6` |
+| Info    | Blue  | `info`    | `#3b82f6` |
 
 #### Neutral Palette
-| Level | Value | Usage |
-|-------|-------|-------|
-| 50 | `#fafafa` | Backgrounds, hover states |
-| 100 | `#f5f5f5` | Secondary backgrounds |
-| 200 | `#e5e5e5` | Borders, dividers |
-| 600 | `#525252` | Primary text |
-| 700 | `#404040` | Body text |
-| 900 | `#171717` | Headings |
+
+| Level | Value     | Usage                     |
+| ----- | --------- | ------------------------- |
+| 50    | `#fafafa` | Backgrounds, hover states |
+| 100   | `#f5f5f5` | Secondary backgrounds     |
+| 200   | `#e5e5e5` | Borders, dividers         |
+| 600   | `#525252` | Primary text              |
+| 700   | `#404040` | Body text                 |
+| 900   | `#171717` | Headings                  |
 
 ### Typography
 
 ```tailwindcss
 /* Heading Styles */
 h1: text-3xl font-bold text-neutral-900
-h2: text-2xl font-bold text-neutral-900  
+h2: text-2xl font-bold text-neutral-900
 h3: text-lg font-semibold text-neutral-900
 
 /* Body Text */
@@ -83,11 +86,12 @@ Primary interactive element with 4 variants and 3 sizes.
 **File**: `src/components/Button.tsx`
 
 #### Props
+
 ```typescript
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'danger' | 'ghost'; // default: primary
-  size?: 'sm' | 'md' | 'lg';                              // default: md
-  isLoading?: boolean;                                    // Shows spinner
+  size?: 'sm' | 'md' | 'lg'; // default: md
+  isLoading?: boolean; // Shows spinner
   disabled?: boolean;
   children: React.ReactNode;
   className?: string;
@@ -96,14 +100,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 #### Variants
 
-| Variant | Usage | Colors |
-|---------|-------|--------|
-| `primary` | Main CTAs | Blue-600 → Blue-700 hover |
-| `secondary` | Secondary actions | Neutral-200 → Neutral-300 hover |
-| `danger` | Destructive actions | Red-500 → Red-600 hover |
-| `ghost` | Tertiary/toolbar buttons | Transparent → Neutral-100 hover |
+| Variant     | Usage                    | Colors                          |
+| ----------- | ------------------------ | ------------------------------- |
+| `primary`   | Main CTAs                | Blue-600 → Blue-700 hover       |
+| `secondary` | Secondary actions        | Neutral-200 → Neutral-300 hover |
+| `danger`    | Destructive actions      | Red-500 → Red-600 hover         |
+| `ghost`     | Tertiary/toolbar buttons | Transparent → Neutral-100 hover |
 
 #### Examples
+
 ```tsx
 // Primary CTA
 <Button onClick={handleSubmit}>Save Student</Button>
@@ -129,25 +134,28 @@ Container for content with consistent styling and optional header/footer.
 #### Components
 
 ##### `<Card>`
+
 ```typescript
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  padding?: 'sm' | 'md' | 'lg';    // default: md
-  hoverable?: boolean;              // Hover shadow effect
+  padding?: 'sm' | 'md' | 'lg'; // default: md
+  hoverable?: boolean; // Hover shadow effect
   onClick?: () => void;
   className?: string;
 }
 ```
 
 ##### `<CardHeader>`
+
 ```typescript
 interface CardHeaderProps {
   title: string;
   subtitle?: string;
-  action?: React.ReactNode;  // Right-aligned content (buttons, etc.)
+  action?: React.ReactNode; // Right-aligned content (buttons, etc.)
 }
 ```
 
 ##### `<CardBody>`
+
 ```typescript
 interface CardBodyProps {
   children: React.ReactNode;
@@ -155,14 +163,16 @@ interface CardBodyProps {
 ```
 
 ##### `<CardFooter>`
+
 ```typescript
 interface CardFooterProps {
   children: React.ReactNode;
-  align?: 'left' | 'right' | 'center' | 'between';  // default: right
+  align?: 'left' | 'right' | 'center' | 'between'; // default: right
 }
 ```
 
 #### Examples
+
 ```tsx
 // Basic card
 <Card>
@@ -184,7 +194,7 @@ interface CardFooterProps {
 
 // Card with header and footer
 <Card>
-  <CardHeader 
+  <CardHeader
     title="Fee Details"
     action={<Button variant="ghost" size="sm">Edit</Button>}
   />
@@ -206,20 +216,22 @@ Text input with label, error state, and icon support.
 **File**: `src/components/Input.tsx`
 
 #### Props
+
 ```typescript
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  label?: string;           // Optional label above input
-  error?: string;           // Error message triggers red border
-  helperText?: string;      // Gray helper text
-  icon?: React.ReactNode;   // Left-aligned icon (lucide-react)
+  label?: string; // Optional label above input
+  error?: string; // Error message triggers red border
+  helperText?: string; // Gray helper text
+  icon?: React.ReactNode; // Left-aligned icon (lucide-react)
 }
 ```
 
 #### Examples
+
 ```tsx
 // Basic
-<Input 
-  label="Email" 
+<Input
+  label="Email"
   type="email"
   placeholder="john@example.com"
   required
@@ -276,6 +288,7 @@ Dropdown select with label and error state.
 **File**: `src/components/Input.tsx` (Input.tsx exports both Input and Select)
 
 #### Props
+
 ```typescript
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
@@ -285,6 +298,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 ```
 
 #### Examples
+
 ```tsx
 // Basic select
 <Select
@@ -322,13 +336,14 @@ Clean, sortable table with custom rendering.
 **File**: `src/components/Table.tsx`
 
 #### Props
+
 ```typescript
 interface Column<T> {
   key: keyof T;
   label: string;
-  width?: string;           // e.g., '120px'
+  width?: string; // e.g., '120px'
   sortable?: boolean;
-  render?: (value: any, row: T) => React.ReactNode;  // Custom cell rendering
+  render?: (value: any, row: T) => React.ReactNode; // Custom cell rendering
 }
 
 interface TableProps<T> {
@@ -343,6 +358,7 @@ interface TableProps<T> {
 ```
 
 #### Examples
+
 ```tsx
 // Basic student table
 const columns = [
@@ -363,7 +379,7 @@ const columns = [
   sortBy={sortBy}
   sortOrder={sortOrder}
   onSort={handleSort}
-/>
+/>;
 
 // Fee demands table with custom rendering
 const [fees, setFees] = useState<FeeDemand[]>([]);
@@ -394,7 +410,7 @@ const [fees, setFees] = useState<FeeDemand[]>([]);
   ]}
   data={fees}
   emptyMessage="No fees found"
-/>
+/>;
 ```
 
 ---
@@ -406,13 +422,14 @@ Dialog with backdrop, header, body, and optional footer.
 **File**: `src/components/Modal.tsx`
 
 #### Props
+
 ```typescript
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   children: React.ReactNode;
-  footer?: React.ReactNode;  // Action buttons
+  footer?: React.ReactNode; // Action buttons
   size?: 'sm' | 'md' | 'lg'; // default: md
 }
 
@@ -423,11 +440,12 @@ interface ConfirmDialogProps {
   message: string;
   onConfirm: () => void;
   isLoading?: boolean;
-  isDangerous?: boolean;    // Red confirm button
+  isDangerous?: boolean; // Red confirm button
 }
 ```
 
 #### Examples
+
 ```tsx
 // State management
 const [isOpen, setIsOpen] = useState(false);
@@ -471,6 +489,7 @@ Status indicator with semantic variants.
 **File**: `src/components/Badge.tsx`
 
 #### Props
+
 ```typescript
 interface BadgeProps {
   variant?: 'default' | 'success' | 'danger' | 'warning' | 'info';
@@ -481,15 +500,16 @@ interface BadgeProps {
 
 #### Variants
 
-| Variant | Colors | Usage |
-|---------|--------|-------|
-| `default` | Neutral 100/700 | Generic tags |
-| `success` | Green 100/700 | Paid, Active, Approved |
-| `danger` | Red 100/700 | Failed, Inactive, Rejected |
-| `warning` | Amber 100/700 | Pending, Attention needed |
-| `info` | Blue 100/700 | Informational, Notice |
+| Variant   | Colors          | Usage                      |
+| --------- | --------------- | -------------------------- |
+| `default` | Neutral 100/700 | Generic tags               |
+| `success` | Green 100/700   | Paid, Active, Approved     |
+| `danger`  | Red 100/700     | Failed, Inactive, Rejected |
+| `warning` | Amber 100/700   | Pending, Attention needed  |
+| `info`    | Blue 100/700    | Informational, Notice      |
 
 #### Examples
+
 ```tsx
 // Status badges
 <Badge variant="success">Active</Badge>
@@ -530,44 +550,45 @@ Loading placeholders with pulse animation.
 #### Components
 
 ##### `<Skeleton>` - Generic placeholder
+
 ```typescript
 interface SkeletonProps {
-  width?: string;      // default: '100%'
-  height?: string;     // default: '20px'
-  count?: number;      // default: 1
-  circle?: boolean;    // Rounded circle
+  width?: string; // default: '100%'
+  height?: string; // default: '20px'
+  count?: number; // default: 1
+  circle?: boolean; // Rounded circle
   className?: string;
 }
 ```
 
 ##### `<SkeletonCard>` - Preset card loader
+
 ##### `<SkeletonTable>` - Preset table loader
 
 #### Examples
+
 ```tsx
 // Generic skeleton
-{loading ? (
-  <Skeleton width="200px" height="24px" />
-) : (
-  <h1>{title}</h1>
-)}
+{
+  loading ? <Skeleton width="200px" height="24px" /> : <h1>{title}</h1>;
+}
 
 // Multiple lines
-{loading ? (
-  <Skeleton width="100%" height="16px" count={3} />
-) : (
-  <p>{longText}</p>
-)}
+{
+  loading ? (
+    <Skeleton width="100%" height="16px" count={3} />
+  ) : (
+    <p>{longText}</p>
+  );
+}
 
 // Skeleton card preset
-{loading ? (
-  <SkeletonCard />
-) : (
-  <Card>Content</Card>
-)}
+{
+  loading ? <SkeletonCard /> : <Card>Content</Card>;
+}
 
 // Avatar skeleton
-<Skeleton width="40px" height="40px" circle />
+<Skeleton width="40px" height="40px" circle />;
 
 // In component with API
 function StudentList() {
@@ -602,17 +623,19 @@ Success, error, warning, and info messages with auto-dismiss.
 **File**: `src/components/Alert.tsx`
 
 #### Props
+
 ```typescript
 interface AlertProps {
   type: 'success' | 'error' | 'warning' | 'info';
   title: string;
   message: string;
   onClose?: () => void;
-  autoDismiss?: number;  // Milliseconds to auto-close
+  autoDismiss?: number; // Milliseconds to auto-close
 }
 ```
 
 #### Examples
+
 ```tsx
 // Error alert
 {error && (
@@ -656,6 +679,7 @@ md:px-8 py-6 /* Desktop: 32px padding */
 ```
 
 Example responsive form:
+
 ```tsx
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
   <Input label="First Name" />
@@ -669,6 +693,7 @@ Example responsive form:
 ## 🎨 Usage Patterns
 
 ### Loading States
+
 ```tsx
 const { data, loading, error } = useApi<Student[]>('/students');
 
@@ -682,6 +707,7 @@ return (
 ```
 
 ### Form Handling
+
 ```tsx
 const [formData, setFormData] = useState({ name: '', email: '' });
 const [errors, setErrors] = useState<Record<string, string>>({});
@@ -708,6 +734,7 @@ return (
 ```
 
 ### Modal with Form
+
 ```tsx
 const [isOpen, setIsOpen] = useState(false);
 const [isSubmitting, setIsSubmitting] = useState(false);
@@ -851,10 +878,14 @@ export function StudentCard({ student }: { student: Student }) {
           subtitle={student.email}
         />
         <CardBody>
-          <p className="text-sm text-neutral-600 mb-4">{student.registerNumber}</p>
+          <p className="text-sm text-neutral-600 mb-4">
+            {student.registerNumber}
+          </p>
         </CardBody>
         <div className="flex gap-2 mt-4">
-          <Button variant="secondary" size="sm">Edit</Button>
+          <Button variant="secondary" size="sm">
+            Edit
+          </Button>
           <Button
             variant="danger"
             size="sm"

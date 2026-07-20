@@ -21,7 +21,9 @@ async function main() {
   let createdModules = 0;
 
   for (const company of companies) {
-    const existingSubscription = await (prisma as any).tenantSubscription.findUnique({
+    const existingSubscription = await (
+      prisma as any
+    ).tenantSubscription.findUnique({
       where: { companyId: company.id },
       select: { id: true },
     });
@@ -135,4 +137,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-

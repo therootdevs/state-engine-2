@@ -2,13 +2,13 @@
 /**
  * FLOW 3: Financial Flow - Complete Test Suite
  * Testing: Fee Demand → Payment → Ledger Balance Calculation
- * 
+ *
  * Verifies:
  * ✓ Fee demand creation and ledger entry
  * ✓ Payment recording with idempotency
  * ✓ Balance calculation accuracy (running totals)
  * ✓ Ledger cleanup and recalculation
- * 
+ *
  * Run: npm run ts-node -- tests/flow3.test.ts
  * Or: node tests/flow3.test.js (after compilation)
  */
@@ -32,7 +32,7 @@ class Flow3Tester {
     this.api = axios.create({
       baseURL: config.baseURL,
       headers: {
-        'Authorization': `Bearer ${config.adminToken}`,
+        Authorization: `Bearer ${config.adminToken}`,
         'Content-Type': 'application/json',
       },
       validateStatus: () => true, // Don't throw on any status
@@ -74,16 +74,27 @@ class Flow3Tester {
     try {
       this.log('Clearing corrupted ledger entries...');
       const clearRes = await this.api.delete(
-        `/finance/ledger/student/${this.config.studentId}/clear`
+        `/finance/ledger/student/${this.config.studentId}/clear`,
       );
 
       if (clearRes.status === 200) {
         const deleted = clearRes.data.data?.deletedCount || 0;
         this.log(`Cleared ${deleted} corrupted entries`, 'success');
-        this.testResults.push({ test: 'Clear corrupted data', status: 'PASS', details: `${deleted} entries removed` });
+        this.testResults.push({
+          test: 'Clear corrupted data',
+          status: 'PASS',
+          details: `${deleted} entries removed`,
+        });
       } else {
-        this.log(`No entries to clear or already clean (HTTP ${clearRes.status})`, 'info');
-        this.testResults.push({ test: 'Clear corrupted data', status: 'PASS', details: 'Database clean' });
+        this.log(
+          `No entries to clear or already clean (HTTP ${clearRes.status})`,
+          'info',
+        );
+        this.testResults.push({
+          test: 'Clear corrupted data',
+          status: 'PASS',
+          details: 'Database clean',
+        });
       }
     } catch (error) {
       this.log(`Warning: ${(error as Error).message}`, 'warn');
@@ -108,7 +119,9 @@ class Flow3Tester {
       });
 
       if (demandRes.status !== 201) {
-        throw new Error(`Fee demand creation failed: ${demandRes.status} - ${JSON.stringify(demandRes.data)}`);
+        throw new Error(
+          `Fee demand creation failed: ${demandRes.status} - ${JSON.stringify(demandRes.data)}`,
+        );
       }
 
       const demandId = demandRes.data.data?.id;
@@ -176,7 +189,10 @@ class Flow3Tester {
           details: 'Duplicate transactions correctly rejected',
         });
       } else {
-        this.log(`Idempotency check unexpected result: ${dupRes.status}`, 'warn');
+        this.log(
+          `Idempotency check unexpected result: ${dupRes.status}`,
+          'warn',
+        );
       }
     } catch (error) {
       this.log(`Phase 2 failed: ${(error as Error).message}`, 'error');
@@ -191,7 +207,9 @@ class Flow3Tester {
     try {
       // Get current ledger
       this.log('Retrieving current ledger...');
-      const ledgerRes = await this.api.get(`/finance/ledger/student/${this.config.studentId}`);
+      const ledgerRes = await this.api.get(
+        `/finance/ledger/student/${this.config.studentId}`,
+      );
 
       if (ledgerRes.status !== 200) {
         throw new Error(`Ledger retrieval failed: ${ledgerRes.status}`);
@@ -213,7 +231,13 @@ class Flow3Tester {
 
       console.log(`
 Recent Ledger Entries:
-${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionType}] Debit: ${e.debit}, Credit: ${e.credit}, Balance: ${e.balance}`).join('\n')}
+${entries
+  .slice(0, 5)
+  .map(
+    (e: any, i: number) =>
+      `  ${i + 1}. [${e.transactionType}] Debit: ${e.debit}, Credit: ${e.credit}, Balance: ${e.balance}`,
+  )
+  .join('\n')}
       `);
 
       console.log(`Current Balance: ${currentBalance}`);
@@ -228,8 +252,14 @@ ${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionTy
         });
       } else {
         this.log(`✗ Balance calculation INCORRECT`, 'error');
-        this.log(`  Expected: ${expectedBalance}, Got: ${currentBalance}`, 'error');
-        this.log(`  Difference: ${Math.abs(currentBalance - expectedBalance)}`, 'error');
+        this.log(
+          `  Expected: ${expectedBalance}, Got: ${currentBalance}`,
+          'error',
+        );
+        this.log(
+          `  Difference: ${Math.abs(currentBalance - expectedBalance)}`,
+          'error',
+        );
         this.testResults.push({
           test: 'Balance calculation accuracy',
           status: 'FAIL',
@@ -239,8 +269,12 @@ ${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionTy
 
       // Verify transaction types and amounts
       this.log('\nVerifying transaction entries...');
-      const demandEntry = entries.find((e: any) => e.transactionType === 'DEMAND');
-      const paymentEntries = entries.filter((e: any) => e.transactionType === 'PAYMENT');
+      const demandEntry = entries.find(
+        (e: any) => e.transactionType === 'DEMAND',
+      );
+      const paymentEntries = entries.filter(
+        (e: any) => e.transactionType === 'PAYMENT',
+      );
 
       if (demandEntry && demandEntry.debit === 10000) {
         this.log('✓ Demand entry correct (debit 10,000)', 'success');
@@ -254,9 +288,15 @@ ${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionTy
       }
 
       if (paymentEntries.length >= 2) {
-        const totalPayments = paymentEntries.reduce((sum: number, e: any) => sum + e.credit, 0);
+        const totalPayments = paymentEntries.reduce(
+          (sum: number, e: any) => sum + e.credit,
+          0,
+        );
         if (totalPayments === 8000) {
-          this.log(`✓ Payment entries correct (${paymentEntries.length} payments, total 8,000)`, 'success');
+          this.log(
+            `✓ Payment entries correct (${paymentEntries.length} payments, total 8,000)`,
+            'success',
+          );
           this.testResults.push({
             test: 'Fee payment entries',
             status: 'PASS',
@@ -264,7 +304,6 @@ ${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionTy
           });
         }
       }
-
     } catch (error) {
       this.log(`Phase 3 failed: ${(error as Error).message}`, 'error');
       throw error;
@@ -279,7 +318,7 @@ ${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionTy
     let passCount = 0;
     let failCount = 0;
 
-    this.testResults.forEach(result => {
+    this.testResults.forEach((result) => {
       const icon = result.status === 'PASS' ? '✅' : '❌';
       console.log(`${icon} ${result.test}: ${result.status}`);
       if (result.details) {
@@ -305,7 +344,8 @@ ${entries.slice(0, 5).map((e: any, i: number) => `  ${i + 1}. [${e.transactionTy
 // Configuration
 const config: Flow3TestConfig = {
   baseURL: 'http://localhost:3000',
-  adminToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDYwMGViZS05YWE1LTQxZTctOWUzNS0wYTk4NzI0ODdlYWQiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwicm9sZSI6IkFETUluIiwiY29tcGFueUlkIjoiZWNhNDA2NDYtMDFiMS00ODRhLTlmMWItYWNiZWRhN2U0NjBhIiwiaWF0IjoxNzQ1MzQzMDAwfQ.test',
+  adminToken:
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDYwMGViZS05YWE1LTQxZTctOWUzNS0wYTk4NzI0ODdlYWQiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwicm9sZSI6IkFETUluIiwiY29tcGFueUlkIjoiZWNhNDA2NDYtMDFiMS00ODRhLTlmMWItYWNiZWRhN2U0NjBhIiwiaWF0IjoxNzQ1MzQzMDAwfQ.test',
   companyId: 'eca40646-01b1-484a-9f1b-acbeda7e460a',
   studentId: '5054d303-6297-475d-a8fa-e7e35a7561ed',
 };

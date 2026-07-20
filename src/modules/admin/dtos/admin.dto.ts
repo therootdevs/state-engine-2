@@ -76,4 +76,3 @@ export class RunTenantOnboardingDto {
   @IsString() semesterName: string;
   @IsOptional() @IsString() feePolicyName?: string;
 }
-

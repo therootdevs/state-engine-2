@@ -74,6 +74,11 @@ export class AttendanceHeatmapController {
     @Query('format') format: 'xlsx' | 'pdf' = 'xlsx',
     @GetCompanyId() companyId: string,
   ) {
-    return this.heatmapService.exportHeatmap(sectionId, month, companyId, format);
+    return this.heatmapService.exportHeatmap(
+      sectionId,
+      month,
+      companyId,
+      format,
+    );
   }
 }

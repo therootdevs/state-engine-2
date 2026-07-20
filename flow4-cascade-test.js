@@ -1,7 +1,7 @@
 /**
  * FLOW 4: Cross-Module Integrity Testing
  * Script to test cascade deletes and data consistency across all modules
- * 
+ *
  * Execution:
  * node flow4-cascade-test.js
  */
@@ -10,8 +10,10 @@ const http = require('http');
 
 // Test Configuration
 const BASE_URL = 'http://localhost:3000';
-const ADMIN_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDYwMGViZS05YWE1LTQxZTctOWUzNS0wYTk4NzI0ODdlYWQiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwicm9sZSI6IkFETUluIiwiY29tcGFueUlkIjoiZWNhNDA2NDYtMDFiMS00ODRhLTlmMWItYWNiZWRhN2U0NjBhIiwiaWF0IjoxNzQ1MzQzMDAwfQ.dummytoken';
-const STUDENT_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDYwMGViZS05YWE1LTQxZTctOWUzNS0wYTk4NzI0ODdlYWQiLCJlbWFpbCI6InN0dWRlbnRAZXhhbXBsZS5jb20iLCJjb21wYW55SWQiOiI1MDU0ZDMwMy02Mjk3LTQ3NWQtYThmYS1lN2UzNWE3NTYxZWQiLCJpYXQiOjE3NDUyNDk4NzH9.test';
+const ADMIN_TOKEN =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDYwMGViZS05YWE1LTQxZTctOWUzNS0wYTk4NzI0ODdlYWQiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwicm9sZSI6IkFETUluIiwiY29tcGFueUlkIjoiZWNhNDA2NDYtMDFiMS00ODRhLTlmMWItYWNiZWRhN2U0NjBhIiwiaWF0IjoxNzQ1MzQzMDAwfQ.dummytoken';
+const STUDENT_TOKEN =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDYwMGViZS05YWE1LTQxZTctOWUzNS0wYTk4NzI0ODdlYWQiLCJlbWFpbCI6InN0dWRlbnRAZXhhbXBsZS5jb20iLCJjb21wYW55SWQiOiI1MDU0ZDMwMy02Mjk3LTQ3NWQtYThmYS1lN2UzNWE3NTYxZWQiLCJpYXQiOjE3NDUyNDk4NzH9.test';
 const COMPANY_ID = 'eca40646-01b1-484a-9f1b-acbeda7e460a';
 
 // Test Data Storage
@@ -30,7 +32,7 @@ function makeRequest(method, path, data = null, token = ADMIN_TOKEN) {
     const options = {
       method,
       headers: {
-        'Authorization': `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
     };
@@ -75,9 +77,14 @@ async function runFlow4() {
 
     // Step 2: Verify existing data chain
     console.log('\n2️⃣  Retrieving student data to verify chain...');
-    const studentRes = await makeRequest('GET', `/students/${testData.studentId}`);
+    const studentRes = await makeRequest(
+      'GET',
+      `/students/${testData.studentId}`,
+    );
     if (studentRes.status === 200) {
-      console.log(`   ✅ Student found: ${studentRes.data.data.user?.firstName} ${studentRes.data.data.user?.lastName}`);
+      console.log(
+        `   ✅ Student found: ${studentRes.data.data.user?.firstName} ${studentRes.data.data.user?.lastName}`,
+      );
       testData.userId = studentRes.data.data.userId;
     } else {
       throw new Error(`Failed to get student: ${studentRes.status}`);
@@ -85,7 +92,10 @@ async function runFlow4() {
 
     // Step 3: Check enrollments
     console.log('\n3️⃣  Checking student enrollments...');
-    const enrollRes = await makeRequest('GET', `/students/${testData.studentId}/enrollments`);
+    const enrollRes = await makeRequest(
+      'GET',
+      `/students/${testData.studentId}/enrollments`,
+    );
     if (enrollRes.status === 200) {
       const enrollments = enrollRes.data.data || [];
       if (enrollments.length > 0) {
@@ -99,7 +109,10 @@ async function runFlow4() {
 
     // Step 4: Check fee demands
     console.log('\n4️⃣  Checking fee demands...');
-    const demandsRes = await makeRequest('GET', `/finance/fee-demands/student/${testData.studentId}`);
+    const demandsRes = await makeRequest(
+      'GET',
+      `/finance/fee-demands/student/${testData.studentId}`,
+    );
     if (demandsRes.status === 200) {
       const demands = demandsRes.data.data || [];
       if (demands.length > 0) {
@@ -113,7 +126,10 @@ async function runFlow4() {
 
     // Step 5: Check fee payments
     console.log('\n5️⃣  Checking fee payments...');
-    const paymentsRes = await makeRequest('GET', `/finance/fee-payments/student/${testData.studentId}`);
+    const paymentsRes = await makeRequest(
+      'GET',
+      `/finance/fee-payments/student/${testData.studentId}`,
+    );
     if (paymentsRes.status === 200) {
       const payments = paymentsRes.data.data || [];
       if (payments.length > 0) {
@@ -129,8 +145,11 @@ async function runFlow4() {
     console.log('\n\n🗑️  PHASE 2: Deleting Student');
     console.log('─'.repeat(50));
     console.log(`\n⚠️  Deleting student: ${testData.studentId}`);
-    
-    const deleteRes = await makeRequest('DELETE', `/students/${testData.studentId}`);
+
+    const deleteRes = await makeRequest(
+      'DELETE',
+      `/students/${testData.studentId}`,
+    );
     if (deleteRes.status === 200) {
       console.log('✅ Student deleted successfully');
     } else {
@@ -145,18 +164,30 @@ async function runFlow4() {
 
     // Step 1: Verify student is deleted
     console.log('\n✓ Checking if StudentProfile was deleted...');
-    const stillExistsRes = await makeRequest('GET', `/students/${testData.studentId}`);
+    const stillExistsRes = await makeRequest(
+      'GET',
+      `/students/${testData.studentId}`,
+    );
     if (stillExistsRes.status === 404) {
       console.log('  ✅ StudentProfile deleted (confirmed + 404)');
     } else {
-      console.log(`  ❌ StudentProfile still exists! Status: ${stillExistsRes.status}`);
+      console.log(
+        `  ❌ StudentProfile still exists! Status: ${stillExistsRes.status}`,
+      );
     }
 
     // Step 2: Verify enrollments are deleted
     if (testData.enrollmentId) {
       console.log('\n✓ Checking if StudentEnrollments were deleted...');
-      const enrollStillRes = await makeRequest('GET', `/students/${testData.studentId}/enrollments`);
-      if (enrollStillRes.status === 404 || (enrollStillRes.status === 200 && (enrollStillRes.data.data || []).length === 0)) {
+      const enrollStillRes = await makeRequest(
+        'GET',
+        `/students/${testData.studentId}/enrollments`,
+      );
+      if (
+        enrollStillRes.status === 404 ||
+        (enrollStillRes.status === 200 &&
+          (enrollStillRes.data.data || []).length === 0)
+      ) {
         console.log('  ✅ StudentEnrollments deleted (cascade confirmed)');
       } else {
         console.log(`  ❌ StudentEnrollments still exist!`);
@@ -166,8 +197,15 @@ async function runFlow4() {
     // Step 3: Verify fee demands are deleted
     if (testData.demandId) {
       console.log('\n✓ Checking if FeeDemands were deleted...');
-      const demandStillRes = await makeRequest('GET', `/finance/fee-demands/student/${testData.studentId}`);
-      if (demandStillRes.status === 404 || (demandStillRes.status === 200 && (demandStillRes.data.data || []).length === 0)) {
+      const demandStillRes = await makeRequest(
+        'GET',
+        `/finance/fee-demands/student/${testData.studentId}`,
+      );
+      if (
+        demandStillRes.status === 404 ||
+        (demandStillRes.status === 200 &&
+          (demandStillRes.data.data || []).length === 0)
+      ) {
         console.log('  ✅ FeeDemands deleted (cascade confirmed)');
       } else {
         console.log(`  ❌ FeeDemands still exist!`);
@@ -177,8 +215,15 @@ async function runFlow4() {
     // Step 4: Verify fee payments are deleted
     if (testData.paymentId) {
       console.log('\n✓ Checking if FeePayments were deleted...');
-      const paymentStillRes = await makeRequest('GET', `/finance/fee-payments/student/${testData.studentId}`);
-      if (paymentStillRes.status === 404 || (paymentStillRes.status === 200 && (paymentStillRes.data.data || []).length === 0)) {
+      const paymentStillRes = await makeRequest(
+        'GET',
+        `/finance/fee-payments/student/${testData.studentId}`,
+      );
+      if (
+        paymentStillRes.status === 404 ||
+        (paymentStillRes.status === 200 &&
+          (paymentStillRes.data.data || []).length === 0)
+      ) {
         console.log('  ✅ FeePayments deleted (cascade confirmed)');
       } else {
         console.log(`  ❌ FeePayments still exist!`);
@@ -193,7 +238,6 @@ async function runFlow4() {
     console.log('  • All related data cleaned up via cascade deletes');
     console.log('  • No orphaned records detected');
     console.log('\n🎉 FLOW 4 PASSED - Cross-Module Integrity Verified!\n');
-
   } catch (error) {
     console.error('\n❌ FLOW 4 Test Failed:');
     console.error(error.message);

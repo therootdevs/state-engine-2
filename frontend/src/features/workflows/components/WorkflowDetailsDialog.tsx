@@ -29,7 +29,10 @@ export function WorkflowDetailsDialog({
           <div className="grid gap-4 text-sm sm:grid-cols-2">
             <Info label="Workflow ID" value={workflow.id} />
             <Info label="Type" value={workflow.type} />
-            <Info label="Entity" value={`${workflow.entityType}: ${workflow.entityId}`} />
+            <Info
+              label="Entity"
+              value={`${workflow.entityType}: ${workflow.entityId}`}
+            />
             <Info label="Created" value={formatDateTime(workflow.createdAt)} />
             <div>
               <p className="text-neutral-500">Status</p>
@@ -40,10 +43,15 @@ export function WorkflowDetailsDialog({
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-neutral-900">Audit Trail</p>
+            <p className="text-sm font-semibold text-neutral-900">
+              Audit Trail
+            </p>
             <div className="mt-3 space-y-3">
               {audit.map((item) => (
-                <div key={item.id} className="rounded-lg border border-neutral-200 p-3 text-sm">
+                <div
+                  key={item.id}
+                  className="rounded-lg border border-neutral-200 p-3 text-sm"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold text-neutral-950">
                       {item.fromState || 'START'} to {item.toState}
@@ -58,7 +66,9 @@ export function WorkflowDetailsDialog({
                 </div>
               ))}
               {audit.length === 0 ? (
-                <p className="text-sm text-neutral-500">No audit entries found.</p>
+                <p className="text-sm text-neutral-500">
+                  No audit entries found.
+                </p>
               ) : null}
             </div>
           </div>
@@ -78,4 +88,3 @@ function Info({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-

@@ -73,18 +73,21 @@ src/
 ### Installation
 
 1. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 2. **Configure environment**:
    Create `.env.local` file with:
+
    ```env
    NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api
    NODE_ENV=development
    ```
 
 3. **Start development server**:
+
    ```bash
    npm run dev
    ```
@@ -134,6 +137,7 @@ All backend responses follow this format:
 ## Component Library
 
 ### Button
+
 ```tsx
 <Button variant="primary" size="md" isLoading={false}>
   Click me
@@ -141,6 +145,7 @@ All backend responses follow this format:
 ```
 
 ### Card
+
 ```tsx
 <Card>
   <CardHeader title="Title" />
@@ -150,16 +155,13 @@ All backend responses follow this format:
 ```
 
 ### Input
+
 ```tsx
-<Input
-  label="Email"
-  type="email"
-  error={error}
-  placeholder="Enter email"
-/>
+<Input label="Email" type="email" error={error} placeholder="Enter email" />
 ```
 
 ### Table
+
 ```tsx
 <Table
   columns={[{ key: 'name', label: 'Name' }]}
@@ -169,6 +171,7 @@ All backend responses follow this format:
 ```
 
 ### Modal
+
 ```tsx
 <Modal isOpen={isOpen} onClose={handleClose} title="Title">
   Content
@@ -178,15 +181,16 @@ All backend responses follow this format:
 ## Custom Hooks
 
 ### useApi
+
 Fetch data from API with loading and error states:
 
 ```typescript
-const { data, loading, error, refetch } = useApi<Student[]>(
-  '/students?limit=10'
-);
+const { data, loading, error, refetch } =
+  useApi<Student[]>('/students?limit=10');
 ```
 
 ### useMutation
+
 Execute API mutations:
 
 ```typescript
@@ -199,6 +203,7 @@ await mutate({ firstName: 'John', ... });
 ```
 
 ### useAuth
+
 Access authentication state:
 
 ```typescript

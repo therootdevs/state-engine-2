@@ -4,15 +4,10 @@ import { ExtractDocumentDto } from './dtos/extract-document.dto';
 
 @Controller('ocr')
 export class OcrController {
-  constructor(
-    private readonly ocrService: OcrService,
-  ) {}
+  constructor(private readonly ocrService: OcrService) {}
 
   @Post('extract')
   async extract(@Body() body: ExtractDocumentDto) {
-    return this.ocrService.extractDocument(
-      body.studentId,
-      body.documentType,
-    );
+    return this.ocrService.extractDocument(body.studentId, body.documentType);
   }
 }

@@ -3,9 +3,10 @@
 ## Overview
 
 This document provides a comprehensive overview of all backend APIs that have been implemented to support the ERP frontend features. All APIs are **production-ready** including:
+
 - ✅ JWT Authentication + Role-Based Access Control (RBAC)
 - ✅ Multi-tenant company isolation
-- ✅ Transaction audit logging 
+- ✅ Transaction audit logging
 - ✅ Error handling for edge cases
 - ✅ Data consistency for financial/attendance records
 
@@ -24,6 +25,7 @@ Aggregates student data from multiple modules (attendance, finance, academics) i
 **Description**: Get complete student profile with aggregated data
 
 **Request**:
+
 ```bash
 GET /students/profile/student-123
 Authorization: Bearer {jwt_token}
@@ -32,6 +34,7 @@ Authorization: Bearer {jwt_token}
 **Auth**: JwtAuthGuard + RolesGuard (Roles: ADMIN, HOD, FACULTY, STUDENT, PARENT)
 
 **Response** (200 OK):
+
 ```json
 {
   "id": "student-123",
@@ -99,6 +102,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Get only attendance statistics
 
 **Response** (200 OK):
+
 ```json
 {
   "totalDays": 90,
@@ -116,6 +120,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Get only fee status
 
 **Response** (200 OK):
+
 ```json
 {
   "totalFees": 50000,
@@ -140,6 +145,7 @@ Advanced student list management with filtering, searching, and dashboard analyt
 **Description**: Get filtered and paginated student list
 
 **Query Parameters**:
+
 - `search` (string, optional): Search by name, email, or registration number
 - `department` (string, optional): Filter by department ID
 - `section` (string, optional): Filter by section ID
@@ -149,12 +155,14 @@ Advanced student list management with filtering, searching, and dashboard analyt
 - `take` (number, default: 10): Records per page
 
 **Request**:
+
 ```bash
 GET /students/enhanced/list?search=John&department=cs-001&skip=0&take=10
 Authorization: Bearer {jwt_token}
 ```
 
 **Response** (200 OK):
+
 ```json
 {
   "data": [
@@ -182,6 +190,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Get dashboard statistics
 
 **Response** (200 OK):
+
 ```json
 {
   "totalStudents": 450,
@@ -218,9 +227,11 @@ Authorization: Bearer {jwt_token}
 **Description**: Get dropdown options for filters
 
 **Query Parameters**:
+
 - `department` (string, optional): Get sections for specific department
 
 **Response** (200 OK):
+
 ```json
 {
   "departments": [
@@ -247,6 +258,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Get quick statistics for side panel
 
 **Response** (200 OK):
+
 ```json
 {
   "student": {
@@ -287,10 +299,12 @@ Handles bulk attendance marking with automatic session creation and historical t
 **Description**: Get students for marking with existing status
 
 **Query Parameters**:
+
 - `sectionId` (string, required): Section ID
 - `date` (string, required): Date in YYYY-MM-DD format
 
 **Request**:
+
 ```bash
 GET /attendance/marking?sectionId=sec-001&date=2024-01-15
 Authorization: Bearer {jwt_token}
@@ -299,6 +313,7 @@ Authorization: Bearer {jwt_token}
 **Auth**: JwtAuthGuard + RolesGuard (Roles: ADMIN, HOD, FACULTY)
 
 **Response** (200 OK):
+
 ```json
 {
   "section": {
@@ -333,6 +348,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Bulk mark attendance for multiple students
 
 **Request Body**:
+
 ```json
 {
   "sectionId": "sec-001",
@@ -358,6 +374,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Response** (201 Created):
+
 ```json
 {
   "sessionId": "session-001",
@@ -374,11 +391,13 @@ Authorization: Bearer {jwt_token}
 **Description**: Get historical attendance sessions
 
 **Query Parameters**:
+
 - `sectionId` (string, required): Section ID
 - `startDate` (string, optional): Start date in YYYY-MM-DD format
 - `endDate` (string, optional): End date in YYYY-MM-DD format
 
 **Response** (200 OK):
+
 ```json
 {
   "sessions": [
@@ -413,10 +432,12 @@ Generates monthly attendance calendar with student-wise records and color-coded 
 **Description**: Get monthly attendance heatmap
 
 **Query Parameters**:
+
 - `sectionId` (string, required): Section ID
 - `month` (string, required): Month in YYYY-MM format
 
 **Request**:
+
 ```bash
 GET /attendance/heatmap?sectionId=sec-001&month=2024-01
 Authorization: Bearer {jwt_token}
@@ -425,6 +446,7 @@ Authorization: Bearer {jwt_token}
 **Auth**: JwtAuthGuard + RolesGuard (Roles: ADMIN, HOD, FACULTY, STUDENT)
 
 **Response** (200 OK):
+
 ```json
 {
   "section": {
@@ -464,6 +486,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Status Colors**:
+
 - `green` (good): ≥75% attendance
 - `orange` (warning): 60-75% attendance
 - `red` (critical): <60% attendance
@@ -475,9 +498,11 @@ Authorization: Bearer {jwt_token}
 **Description**: Get cross-section attendance summary for a month
 
 **Query Parameters**:
+
 - `month` (string, required): Month in YYYY-MM format
 
 **Response** (200 OK):
+
 ```json
 {
   "month": "2024-01",
@@ -511,11 +536,13 @@ Tracks and manages students with overdue fees, categorizes by criticality, gener
 **Description**: Get list of defaulters with statistics
 
 **Query Parameters**:
+
 - `category` (string, optional): Filter by category (CRITICAL, WARNING, DUE)
 - `skip` (number, default: 0): Pagination offset
 - `take` (number, default: 20): Records per page
 
 **Request**:
+
 ```bash
 GET /finance/defaulters?category=CRITICAL&skip=0&take=20
 Authorization: Bearer {jwt_token}
@@ -524,6 +551,7 @@ Authorization: Bearer {jwt_token}
 **Auth**: JwtAuthGuard + RolesGuard (Roles: ADMIN, HOD, FINANCE)
 
 **Response** (200 OK):
+
 ```json
 {
   "defaulters": [
@@ -558,6 +586,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Categories**:
+
 - `CRITICAL`: >30 days overdue
 - `WARNING`: 1-30 days overdue
 - `DUE`: 0 days (due today or recently)
@@ -567,6 +596,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Get detailed defaulter analysis report
 
 **Response** (200 OK):
+
 ```json
 {
   "reportPeriod": "2024-01-15",
@@ -610,6 +640,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Send payment reminder to defaulter
 
 **Request Body**:
+
 ```json
 {
   "studentId": "student-123",
@@ -619,6 +650,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Response** (200 OK):
+
 ```json
 {
   "success": true,
@@ -641,11 +673,13 @@ Maintains transaction ledger with complete audit trail including who recorded wh
 **Description**: Get student ledger or company-wide summary
 
 **Query Parameters**:
+
 - `studentId` (string, optional): Filter by student (leave empty for company summary)
 - `startDate` (string, optional): Start date in YYYY-MM-DD format
 - `endDate` (string, optional): End date in YYYY-MM-DD format
 
 **Request** (Student Ledger):
+
 ```bash
 GET /finance/ledger?studentId=student-123&startDate=2024-01-01&endDate=2024-01-31
 Authorization: Bearer {jwt_token}
@@ -654,6 +688,7 @@ Authorization: Bearer {jwt_token}
 **Auth**: JwtAuthGuard + RolesGuard (Roles: ADMIN, FINANCE, HOD)
 
 **Response** (200 OK):
+
 ```json
 {
   "studentId": "student-123",
@@ -693,12 +728,14 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Request** (Company Summary):
+
 ```bash
 GET /finance/ledger
 Authorization: Bearer {jwt_token}
 ```
 
 **Response** (200 OK):
+
 ```json
 {
   "companyWideSummary": {
@@ -717,6 +754,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Record a payment
 
 **Request Body**:
+
 ```json
 {
   "studentId": "student-123",
@@ -729,6 +767,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Response** (201 Created):
+
 ```json
 {
   "paymentId": "pay-001",
@@ -746,6 +785,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Record a fee charge
 
 **Request Body**:
+
 ```json
 {
   "studentId": "student-123",
@@ -757,6 +797,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Response** (201 Created):
+
 ```json
 {
   "demandId": "demand-001",
@@ -774,12 +815,14 @@ Authorization: Bearer {jwt_token}
 **Description**: Get complete audit trail for a transaction
 
 **Request**:
+
 ```bash
 GET /finance/ledger/ledger-001/audit-trail
 Authorization: Bearer {jwt_token}
 ```
 
 **Response** (200 OK):
+
 ```json
 {
   "transactionId": "ledger-001",
@@ -818,6 +861,7 @@ Authorization: Bearer {jwt_token}
 **Description**: Get company-wide finance summary
 
 **Response** (200 OK):
+
 ```json
 {
   "companyName": "St. Mary's Academy",
@@ -846,13 +890,17 @@ Authorization: Bearer {jwt_token}
 ## Authentication & Authorization
 
 ### JWT Authentication
+
 All endpoints are protected with `JwtAuthGuard`. Include Authorization header:
+
 ```
 Authorization: Bearer {jwt_token}
 ```
 
 ### Role-Based Access Control (RBAC)
+
 Each endpoint specifies allowed roles:
+
 - **ADMIN**: Full access to all endpoints
 - **HOD (Head of Department)**: Can view and manage their department's data
 - **FACULTY**: Can mark attendance, view student data for their section
@@ -861,7 +909,9 @@ Each endpoint specifies allowed roles:
 - **FINANCE**: Can access finance-related endpoints
 
 ### Multi-Tenancy
+
 All data is company-isolated via `companyId`:
+
 ```typescript
 @GetCompanyId() companyId: string
 ```
@@ -873,6 +923,7 @@ All data is company-isolated via `companyId`:
 All endpoints return standardized error responses:
 
 ### 400 Bad Request
+
 ```json
 {
   "statusCode": 400,
@@ -882,6 +933,7 @@ All endpoints return standardized error responses:
 ```
 
 ### 401 Unauthorized
+
 ```json
 {
   "statusCode": 401,
@@ -891,6 +943,7 @@ All endpoints return standardized error responses:
 ```
 
 ### 403 Forbidden
+
 ```json
 {
   "statusCode": 403,
@@ -900,6 +953,7 @@ All endpoints return standardized error responses:
 ```
 
 ### 404 Not Found
+
 ```json
 {
   "statusCode": 404,
@@ -909,6 +963,7 @@ All endpoints return standardized error responses:
 ```
 
 ### 500 Internal Server Error
+
 ```json
 {
   "statusCode": 500,
@@ -924,12 +979,14 @@ All endpoints return standardized error responses:
 ### Quick API Test Checklist
 
 1. **Student Profile Cross-Module**
+
    ```bash
    curl -X GET http://localhost:3000/students/profile/student-123 \
      -H "Authorization: Bearer {token}"
    ```
 
 2. **Attendance Marking**
+
    ```bash
    curl -X POST http://localhost:3000/attendance/mark \
      -H "Authorization: Bearer {token}" \
@@ -938,14 +995,16 @@ All endpoints return standardized error responses:
    ```
 
 3. **Attendance Heatmap**
+
    ```bash
    curl -X GET "http://localhost:3000/attendance/heatmap?sectionId=sec-001&month=2024-01" \
      -H "Authorization: Bearer {token}"
    ```
 
 4. **Finance Defaulters**
+
    ```bash
-curl -X GET "http://localhost:3000/finance/defaulters?category=CRITICAL" \
+   curl -X GET "http://localhost:3000/finance/defaulters?category=CRITICAL" \
      -H "Authorization: Bearer {token}"
    ```
 
@@ -962,6 +1021,7 @@ curl -X GET "http://localhost:3000/finance/defaulters?category=CRITICAL" \
 ## Database Considerations
 
 ### Indexes Required
+
 For optimal performance, ensure these indexes exist:
 
 ```sql
@@ -974,7 +1034,9 @@ CREATE INDEX idx_audit_log_company_id ON audit_log(company_id);
 ```
 
 ### NO CASCADE DELETES
+
 To preserve audit integrity, the following entities use soft deletes or no cascades:
+
 - `Result` - Exam results (immutable for audit)
 - `FeeDemand` - Fee charges (immutable for audit)
 - `FeePayment` - Payments (immutable for audit)
@@ -986,6 +1048,7 @@ To preserve audit integrity, the following entities use soft deletes or no casca
 ## Implementation Status
 
 ### ✅ Completed Features
+
 - ✅ Student Profile Aggregation (Cross-Module)
 - ✅ Attendance Marking (1-Screen Bulk)
 - ✅ Attendance Heatmap (Monthly Calendar)
@@ -995,6 +1058,7 @@ To preserve audit integrity, the following entities use soft deletes or no casca
 - ✅ Module Registration (All services active)
 
 ### 📋 Pending Tasks
+
 - [ ] Integration testing (cross-module data flow)
 - [ ] Performance optimization (query tuning, caching)
 - [ ] Error handling enhancement
@@ -1029,4 +1093,3 @@ To preserve audit integrity, the following entities use soft deletes or no casca
 - **Controllers Created**: 6
 - **Total API Endpoints**: 15+
 - **Lines of Backend Code**: ~1,800
-

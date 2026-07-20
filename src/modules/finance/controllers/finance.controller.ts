@@ -696,73 +696,123 @@ export class FinanceController {
 
   @Post('scholarships/disburse')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async disburseScholarship(@GetCompanyId() companyId: string, @Body() dto: CreateScholarshipDisbursementDto) {
+  async disburseScholarship(
+    @GetCompanyId() companyId: string,
+    @Body() dto: CreateScholarshipDisbursementDto,
+  ) {
     return this.financeService.disburseScholarship(companyId, dto);
   }
 
   @Post('waivers')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async createWaiver(@GetCompanyId() companyId: string, @Body() dto: CreateWaiverRequestDto) {
+  async createWaiver(
+    @GetCompanyId() companyId: string,
+    @Body() dto: CreateWaiverRequestDto,
+  ) {
     return this.financeService.createWaiverRequest(companyId, dto);
   }
 
   @Post('waivers/:id/review')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async reviewWaiver(@Param('id') waiverId: string, @GetCompanyId() companyId: string, @GetUserId() userId: string, @Body() dto: ReviewWaiverRequestDto) {
-    return this.financeService.reviewWaiverRequest(waiverId, companyId, userId, dto);
+  async reviewWaiver(
+    @Param('id') waiverId: string,
+    @GetCompanyId() companyId: string,
+    @GetUserId() userId: string,
+    @Body() dto: ReviewWaiverRequestDto,
+  ) {
+    return this.financeService.reviewWaiverRequest(
+      waiverId,
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   @Post('allocations/installment')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async allocateToInstallment(@GetCompanyId() companyId: string, @Body() dto: AllocatePaymentToInstallmentDto) {
+  async allocateToInstallment(
+    @GetCompanyId() companyId: string,
+    @Body() dto: AllocatePaymentToInstallmentDto,
+  ) {
     return this.financeService.allocatePaymentToInstallment(companyId, dto);
   }
 
   @Post('payments/:id/cheque-bounce')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async handleChequeBounce(@Param('id') paymentId: string, @GetCompanyId() companyId: string, @Body() dto: ChequeBounceDto) {
+  async handleChequeBounce(
+    @Param('id') paymentId: string,
+    @GetCompanyId() companyId: string,
+    @Body() dto: ChequeBounceDto,
+  ) {
     return this.financeService.handleChequeBounce(paymentId, companyId, dto);
   }
 
   @Post('gateway/callback')
-  async gatewayCallback(@GetCompanyId() companyId: string, @Body() dto: GatewayCallbackDto) {
+  async gatewayCallback(
+    @GetCompanyId() companyId: string,
+    @Body() dto: GatewayCallbackDto,
+  ) {
     return this.financeService.handleGatewayCallback(companyId, dto);
   }
 
   @Post('refunds')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async createRefund(@GetCompanyId() companyId: string, @Body() dto: CreateRefundDto) {
+  async createRefund(
+    @GetCompanyId() companyId: string,
+    @Body() dto: CreateRefundDto,
+  ) {
     return this.financeService.createRefund(companyId, dto);
   }
 
   @Get('demand-letter/student/:studentId')
   @Roles('ADMIN', 'HOD', 'FINANCE', 'STUDENT', 'PARENT')
-  async generateDemandLetter(@Param('studentId') studentId: string, @GetCompanyId() companyId: string) {
+  async generateDemandLetter(
+    @Param('studentId') studentId: string,
+    @GetCompanyId() companyId: string,
+  ) {
     return this.financeService.generateDemandLetter(studentId, companyId);
   }
 
   @Post('fee-demands/bulk')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async bulkCreateDemands(@GetCompanyId() companyId: string, @Body() dto: BulkCreateFeeDemandDto) {
+  async bulkCreateDemands(
+    @GetCompanyId() companyId: string,
+    @Body() dto: BulkCreateFeeDemandDto,
+  ) {
     return this.financeService.bulkCreateFeeDemand(companyId, dto);
   }
 
   @Post('financial-year/close')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async closeFinancialYear(@GetCompanyId() companyId: string, @Body() body: { financialYear: string }) {
-    return this.financeService.closeFinancialYear(companyId, body.financialYear);
+  async closeFinancialYear(
+    @GetCompanyId() companyId: string,
+    @Body() body: { financialYear: string },
+  ) {
+    return this.financeService.closeFinancialYear(
+      companyId,
+      body.financialYear,
+    );
   }
 
   @Put('receipt-sequence')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async configureReceiptSequence(@GetCompanyId() companyId: string, @Body() dto: ConfigureReceiptSequenceDto) {
+  async configureReceiptSequence(
+    @GetCompanyId() companyId: string,
+    @Body() dto: ConfigureReceiptSequenceDto,
+  ) {
     return this.financeService.configureReceiptSequence(companyId, dto);
   }
 
   @Get('day-book')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async dayBook(@GetCompanyId() companyId: string, @Query('date') date?: string) {
-    return this.financeService.getDayBook(companyId, date ? new Date(date) : new Date());
+  async dayBook(
+    @GetCompanyId() companyId: string,
+    @Query('date') date?: string,
+  ) {
+    return this.financeService.getDayBook(
+      companyId,
+      date ? new Date(date) : new Date(),
+    );
   }
 
   @Get('day-book/export')
@@ -781,7 +831,10 @@ export class FinanceController {
 
   @Post('bank-reconciliation/import')
   @Roles('ADMIN', 'HOD', 'FINANCE')
-  async importBankStatement(@GetCompanyId() companyId: string, @Body() dto: ImportBankStatementDto) {
+  async importBankStatement(
+    @GetCompanyId() companyId: string,
+    @Body() dto: ImportBankStatementDto,
+  ) {
     return this.financeService.importBankStatement(companyId, dto);
   }
 

@@ -1,4 +1,12 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { AdmissionsService } from '@/modules/admissions/services/admissions.service';
 import { GetCompanyId } from '@/common/decorators/company-id.decorator';
 import { CreateAdmissionApplicationDto } from '@/modules/admissions/dtos/admissions.dto';
@@ -13,7 +21,10 @@ export class AdmissionsPublicController {
     @GetCompanyId() companyId: string,
     @Body() dto: CreateAdmissionApplicationDto,
   ) {
-    return this.admissionsService.createPublicAdmissionApplication(companyId, dto);
+    return this.admissionsService.createPublicAdmissionApplication(
+      companyId,
+      dto,
+    );
   }
 
   @Get('form-template')

@@ -65,7 +65,10 @@ export default function AdminAdmissionsPage() {
   );
 
   const board = useMemo(() => {
-    const groups: Record<'INQUIRY' | 'REVIEW' | 'DECISION' | 'CLOSED', AdmissionApplication[]> = {
+    const groups: Record<
+      'INQUIRY' | 'REVIEW' | 'DECISION' | 'CLOSED',
+      AdmissionApplication[]
+    > = {
       INQUIRY: [],
       REVIEW: [],
       DECISION: [],
@@ -171,28 +174,30 @@ export default function AdminAdmissionsPage() {
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {([
-            {
-              key: 'INQUIRY',
-              label: 'Inquiry',
-              tone: 'bg-blue-50 border-blue-200',
-            },
-            {
-              key: 'REVIEW',
-              label: 'Review',
-              tone: 'bg-amber-50 border-amber-200',
-            },
-            {
-              key: 'DECISION',
-              label: 'Decision',
-              tone: 'bg-violet-50 border-violet-200',
-            },
-            {
-              key: 'CLOSED',
-              label: 'Closed',
-              tone: 'bg-emerald-50 border-emerald-200',
-            },
-          ] as const).map((column) => {
+          {(
+            [
+              {
+                key: 'INQUIRY',
+                label: 'Inquiry',
+                tone: 'bg-blue-50 border-blue-200',
+              },
+              {
+                key: 'REVIEW',
+                label: 'Review',
+                tone: 'bg-amber-50 border-amber-200',
+              },
+              {
+                key: 'DECISION',
+                label: 'Decision',
+                tone: 'bg-violet-50 border-violet-200',
+              },
+              {
+                key: 'CLOSED',
+                label: 'Closed',
+                tone: 'bg-emerald-50 border-emerald-200',
+              },
+            ] as const
+          ).map((column) => {
             const items = loading ? [] : board[column.key] || [];
             return (
               <div
@@ -245,4 +250,3 @@ export default function AdminAdmissionsPage() {
     </div>
   );
 }
-

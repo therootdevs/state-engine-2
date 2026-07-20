@@ -38,7 +38,7 @@ export function getOcrVerificationLabel(application: ScholarshipApplication) {
   const verified = checks.filter(Boolean).length;
 
   if (verified === checks.length) return 'All key documents verified';
-  if (verified > 0) return `${verified} of ${checks.length} key documents verified`;
+  if (verified > 0)
+    return `${verified} of ${checks.length} key documents verified`;
   return 'No key documents verified';
 }
-

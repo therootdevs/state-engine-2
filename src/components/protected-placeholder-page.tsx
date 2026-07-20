@@ -52,12 +52,16 @@ export function ProtectedPlaceholderPage({
           <div className="dashboard-panel-header">
             <div>
               <h2>Next Up</h2>
-              <p>This workspace is connected so dashboard quick actions already flow here.</p>
+              <p>
+                This workspace is connected so dashboard quick actions already
+                flow here.
+              </p>
             </div>
           </div>
 
           <p className="dashboard-placeholder">
-            This page is intentionally minimal for now. The full workflow is the next build step.
+            This page is intentionally minimal for now. The full workflow is the
+            next build step.
           </p>
         </section>
       </section>

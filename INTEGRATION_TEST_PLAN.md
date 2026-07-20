@@ -1,4 +1,5 @@
 # ERP System Integration Test Plan
+
 **Date:** April 4, 2026  
 **Status:** Ready for Testing  
 **Priority:** CRITICAL - Validates product-market fit
@@ -6,7 +7,9 @@
 ---
 
 ## 🎯 Test Objective
+
 Verify end-to-end system workflows across all modules:
+
 - ✅ Student Management (CRUD, filtering, pagination)
 - ✅ Attendance Marking (fast 1-screen marking, real-time updates)
 - ✅ Payment Recording (fee tracking, payment ledger, balance calculation)
@@ -20,6 +23,7 @@ Verify end-to-end system workflows across all modules:
 ## 📋 Pre-Test Setup
 
 ### Environment Verification
+
 ```bash
 # Frontend
 cd n:\PROJECTS\erp\frontend
@@ -31,12 +35,14 @@ npm run start:dev  # Should run on http://localhost:3001
 ```
 
 ### Required Test Data
+
 - At least 2-3 students created in system
 - At least 1 section/class configured
 - At least 2-3 fee demands created for test students
 - Authentication token valid in browser DevTools
 
 ### Browser Setup
+
 - Open DevTools (F12) → Network tab (monitor API calls)
 - Console tab (watch for errors)
 - Storage → LocalStorage (verify JWT token present)
@@ -47,9 +53,11 @@ npm run start:dev  # Should run on http://localhost:3001
 ## 🧪 Test Scenarios
 
 ### TEST 1: Student Management Workflow
+
 **Purpose:** Verify Students page CRUD and filtering work correctly
 
 **Steps:**
+
 1. Navigate to `/students`
 2. **Search Test:**
    - Search for existing student by name (text input)
@@ -82,6 +90,7 @@ npm run start:dev  # Should run on http://localhost:3001
    - Pagination updates if needed
 
 **Expected Results:**
+
 - ✅ All CRUD operations complete without errors
 - ✅ UI responds instantly (no loading delays)
 - ✅ No console errors
@@ -93,9 +102,11 @@ npm run start:dev  # Should run on http://localhost:3001
 ---
 
 ### TEST 2: Attendance Marking Workflow
+
 **Purpose:** Verify 1-screen fast marking is smooth and responsive
 
 **Steps:**
+
 1. Navigate to `/attendance`
 2. **Initial State:**
    - Should show date picker (defaulted to today)
@@ -130,10 +141,12 @@ npm run start:dev  # Should run on http://localhost:3001
    - Ready to mark next section
 
 **Network Inspection:**
+
 - POST `/attendance` shows request body with: date, sectionId, records: [{studentId, status}...]
 - Response: 201 Created
 
 **Expected Results:**
+
 - ✅ Marking is instant (no loading)
 - ✅ All 3 status options cycle smoothly
 - ✅ Bulk operations work
@@ -146,9 +159,11 @@ npm run start:dev  # Should run on http://localhost:3001
 ---
 
 ### TEST 3: Payment Recording Workflow
+
 **Purpose:** Verify fee tracking, payment recording, and ledger accuracy
 
 **Steps:**
+
 1. Navigate to `/finance`
 2. **Dashboard Check:**
    - Top stats show: Total Revenue, Collected, Pending, Overdue
@@ -201,12 +216,14 @@ npm run start:dev  # Should run on http://localhost:3001
    - Status remains "PENDING" not "PAID"
 
 **Network Inspection:**
+
 - GET `/finance/fee-demands?...` → returns array of fees
 - GET `/finance/payments?feeId={id}` → returns payment history
 - POST `/finance/payments` → {feeId, amount, paymentMethod, reference, notes}
 - Response: 201 Created
 
 **Expected Results:**
+
 - ✅ Fee list loads correctly
 - ✅ Payment recording succeeds with validation
 - ✅ Payment history displays with correct amounts/dates
@@ -221,9 +238,11 @@ npm run start:dev  # Should run on http://localhost:3001
 ---
 
 ### TEST 4: Real-Time Notification Delivery
+
 **Purpose:** Verify Socket.io notifications fire on actions
 
 **Steps:**
+
 1. Open **2 browser windows/tabs:**
    - Window A: Main browser window (all actions here)
    - Window B: Separate window/tab (watches for notifications)
@@ -260,12 +279,14 @@ npm run start:dev  # Should run on http://localhost:3001
    - Auto-dismiss after timeout
 
 **WebSocket Inspection:**
+
 - DevTools → Network → WS filter
 - Look for connection to `/notifications` namespace
 - Should remain connected (no "closed" status)
 - Messages sent should show event payloads
 
 **Expected Results:**
+
 - ✅ Toast notification appears within 2 seconds of action
 - ✅ Content matches action (payment/attendance/etc)
 - ✅ Notifications on both windows if multiple connected
@@ -279,9 +300,11 @@ npm run start:dev  # Should run on http://localhost:3001
 ---
 
 ### TEST 5: Data Consistency Across Modules
+
 **Purpose:** Verify changes in one module reflect in others
 
 **Steps:**
+
 1. **Student Created in Academics:**
    - Create student via Students page
    - Verify appears in Students list immediately
@@ -317,6 +340,7 @@ npm run start:dev  # Should run on http://localhost:3001
    - ✅ No orphaned records
 
 **Expected Results:**
+
 - ✅ Create operations visible immediately in related modules
 - ✅ Status updates propagate
 - ✅ Stats recalculate correctly
@@ -330,9 +354,11 @@ npm run start:dev  # Should run on http://localhost:3001
 ## 🐛 Known Issues & Workarounds
 
 ### Issue 1: WebSocket Connection Fails
+
 **Symptom:** Notifications not appearing, WebSocket shows "closed" in DevTools  
 **Cause:** Socket.io server not running or port mismatch  
 **Fix:**
+
 ```bash
 # Ensure backend running
 cd n:\PROJECTS\erp
@@ -341,16 +367,19 @@ npm run start:dev
 ```
 
 ### Issue 2: Attendance Marking Slow
+
 **Symptom:** Clicking student button takes 1-2 seconds to toggle  
 **Cause:** API latency or state update bottleneck  
 **Fix:** Check Network tab for slow API calls, may need optimization
 
 ### Issue 3: Payment Not Recording
+
 **Symptom:** Click "Record Payment", no error but fee not updated  
 **Cause:** Backend validation failing silently  
 **Fix:** Check Network tab → POST `/finance/payments` → Response code (should be 201)
 
 ### Issue 4: Notifications Not Dismissing
+
 **Symptom:** Toast stays on screen, doesn't auto-dismiss  
 **Cause:** Timeout not clearing  
 **Fix:** Click X to manually dismiss, check console for errors
@@ -359,19 +388,20 @@ npm run start:dev
 
 ## 📊 Test Results Summary
 
-| Test # | Name | Status | Issues | Notes |
-|--------|------|--------|--------|-------|
-| 1 | Student Management | ✅ / ❌ | | |
-| 2 | Attendance Marking | ✅ / ❌ | | |
-| 3 | Payment Recording | ✅ / ❌ | | |
-| 4 | Real-Time Notifications | ✅ / ❌ | | |
-| 5 | Data Consistency | ✅ / ❌ | | |
+| Test # | Name                    | Status  | Issues | Notes |
+| ------ | ----------------------- | ------- | ------ | ----- |
+| 1      | Student Management      | ✅ / ❌ |        |       |
+| 2      | Attendance Marking      | ✅ / ❌ |        |       |
+| 3      | Payment Recording       | ✅ / ❌ |        |       |
+| 4      | Real-Time Notifications | ✅ / ❌ |        |       |
+| 5      | Data Consistency        | ✅ / ❌ |        |       |
 
 ---
 
 ## 🎬 Success Criteria
 
 **System passes integration testing if:**
+
 1. ✅ All 5 test scenarios complete without errors
 2. ✅ Attendance marking feels instant and smooth
 3. ✅ Notifications appear reliably within 2 seconds
@@ -408,6 +438,7 @@ Questions/Clarifications:
 ---
 
 **Testing Instructions:**
+
 1. Start backend: `npm run start:dev`
 2. Start frontend: `npm start`
 3. Login to application

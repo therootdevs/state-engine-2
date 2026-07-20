@@ -4,7 +4,8 @@ import * as crypto from 'crypto';
 @Injectable()
 export class FieldEncryptionService {
   private getKey(): Buffer {
-    const secret = process.env.FIELD_ENCRYPTION_KEY || 'change-me-32-byte-key-material-123';
+    const secret =
+      process.env.FIELD_ENCRYPTION_KEY || 'change-me-32-byte-key-material-123';
     return crypto.createHash('sha256').update(secret).digest();
   }
 
@@ -12,7 +13,10 @@ export class FieldEncryptionService {
     if (!value) return null;
     const iv = crypto.randomBytes(16);
     const cipher = crypto.createCipheriv('aes-256-cbc', this.getKey(), iv);
-    const encrypted = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
+    const encrypted = Buffer.concat([
+      cipher.update(value, 'utf8'),
+      cipher.final(),
+    ]);
     return `${iv.toString('hex')}:${encrypted.toString('hex')}`;
   }
 
@@ -22,7 +26,10 @@ export class FieldEncryptionService {
     const iv = Buffer.from(ivHex, 'hex');
     const encrypted = Buffer.from(payloadHex, 'hex');
     const decipher = crypto.createDecipheriv('aes-256-cbc', this.getKey(), iv);
-    const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]);
+    const decrypted = Buffer.concat([
+      decipher.update(encrypted),
+      decipher.final(),
+    ]);
     return decrypted.toString('utf8');
   }
 
@@ -32,4 +39,3 @@ export class FieldEncryptionService {
     return `${'*'.repeat(Math.max(0, value.length - 4))}${value.slice(-4)}`;
   }
 }
-

@@ -10,34 +10,27 @@ export class ScholarshipApplicationsController {
   ) {}
 
   @Post('apply')
-  apply(
-    @Body() dto: ApplyScholarshipDto,
-  ) {
+  apply(@Body() dto: ApplyScholarshipDto) {
     return this.scholarshipApplicationsService.apply(dto);
   }
 
   @Get('student/:studentId')
-  getStudentApplications(
-    @Param('studentId') studentId: string,
-  ) {
+  getStudentApplications(@Param('studentId') studentId: string) {
     return this.scholarshipApplicationsService.getStudentApplications(
       studentId,
     );
   }
 
   @Get()
-findAllApplications() {
-  return this.scholarshipApplicationsService.findAllApplications();
-}
+  findAllApplications() {
+    return this.scholarshipApplicationsService.findAllApplications();
+  }
 
-@Patch(':id/review')
-reviewApplication(
-  @Param('id') id: string,
-  @Body() dto: ReviewScholarshipDto,
-) {
-  return this.scholarshipApplicationsService.reviewApplication(
-    id,
-    dto,
-  );
-}
+  @Patch(':id/review')
+  reviewApplication(
+    @Param('id') id: string,
+    @Body() dto: ReviewScholarshipDto,
+  ) {
+    return this.scholarshipApplicationsService.reviewApplication(id, dto);
+  }
 }

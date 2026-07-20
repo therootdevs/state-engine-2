@@ -98,7 +98,9 @@ export class NotificationsService {
     createNotificationDto: CreateNotificationDto,
   ) {
     const eventKey = `notification.${String(createNotificationDto.type).toUpperCase()}`;
-    const trigger = await (this.prisma as any).notificationTriggerConfig.findUnique({
+    const trigger = await (
+      this.prisma as any
+    ).notificationTriggerConfig.findUnique({
       where: { companyId_eventKey: { companyId, eventKey } },
     });
     if (trigger && !trigger.isEnabled) {
@@ -401,10 +403,12 @@ export class NotificationsService {
       return users.map((u) => u.id);
     }
     if (dto.audienceType === 'SECTION') {
-      const enrollments = await (this.prisma as any).studentEnrollment.findMany({
-        where: { companyId, sectionId: dto.sectionId },
-        include: { studentProfile: { select: { userId: true } } },
-      });
+      const enrollments = await (this.prisma as any).studentEnrollment.findMany(
+        {
+          where: { companyId, sectionId: dto.sectionId },
+          include: { studentProfile: { select: { userId: true } } },
+        },
+      );
       return enrollments
         .map((x: any) => x.studentProfile?.userId)
         .filter(Boolean);
@@ -440,7 +444,9 @@ export class NotificationsService {
 
   @Cron(CronExpression.EVERY_MINUTE)
   async processDispatchQueue() {
-    const dueJobs = await (this.prisma as any).communicationDispatchJob.findMany({
+    const dueJobs = await (
+      this.prisma as any
+    ).communicationDispatchJob.findMany({
       where: { status: 'PENDING', scheduledAt: { lte: new Date() } },
       take: 50,
       orderBy: { scheduledAt: 'asc' },
@@ -460,7 +466,9 @@ export class NotificationsService {
         );
         if (
           dnd &&
-          ['SMS', 'WHATSAPP', 'PUSH'].includes(String(job.channel).toUpperCase())
+          ['SMS', 'WHATSAPP', 'PUSH'].includes(
+            String(job.channel).toUpperCase(),
+          )
         ) {
           await (this.prisma as any).communicationDispatchJob.update({
             where: { id: job.id },
@@ -482,7 +490,10 @@ export class NotificationsService {
               template.subject || subject,
               payload,
             );
-            message = this.communicationService.interpolate(template.body, payload);
+            message = this.communicationService.interpolate(
+              template.body,
+              payload,
+            );
           }
         }
 
@@ -497,7 +508,11 @@ export class NotificationsService {
           );
         } else if (channel === 'SMS') {
           if (!user.phone) throw new BadRequestException('No phone for target');
-          await this.communicationService.sendSms(job.companyId, user.phone, message);
+          await this.communicationService.sendSms(
+            job.companyId,
+            user.phone,
+            message,
+          );
         } else if (channel === 'PUSH') {
           await this.communicationService.sendPush(
             job.companyId,
@@ -561,7 +576,8 @@ export class NotificationsService {
         studentProfile: { select: { departmentId: true } },
       },
     });
-    const deptId = user?.employeeProfile?.departmentId || user?.studentProfile?.departmentId;
+    const deptId =
+      user?.employeeProfile?.departmentId || user?.studentProfile?.departmentId;
     return (this.prisma as any).announcement.findMany({
       where: {
         companyId,
@@ -580,15 +596,29 @@ export class NotificationsService {
     });
   }
 
-  async acknowledgeAnnouncement(companyId: string, announcementId: string, userId: string) {
+  async acknowledgeAnnouncement(
+    companyId: string,
+    announcementId: string,
+    userId: string,
+  ) {
     return (this.prisma as any).announcementReadAck.upsert({
       where: { announcementId_userId: { announcementId, userId } },
       update: { readAt: new Date() },
-      create: { id: uuidv4(), companyId, announcementId, userId, readAt: new Date() },
+      create: {
+        id: uuidv4(),
+        companyId,
+        announcementId,
+        userId,
+        readAt: new Date(),
+      },
     });
   }
 
-  async sendDirectMessage(companyId: string, senderUserId: string, dto: CreateDirectMessageDto) {
+  async sendDirectMessage(
+    companyId: string,
+    senderUserId: string,
+    dto: CreateDirectMessageDto,
+  ) {
     const sender = await this.prisma.user.findUnique({
       where: { id: senderUserId },
       include: { studentProfile: true, employeeProfile: true },
@@ -619,7 +649,13 @@ export class NotificationsService {
         },
       },
       update: { isActive: true },
-      create: { id: uuidv4(), companyId, studentUserId, facultyUserId, isActive: true },
+      create: {
+        id: uuidv4(),
+        companyId,
+        studentUserId,
+        facultyUserId,
+        isActive: true,
+      },
     });
 
     const message = await (this.prisma as any).directMessage.create({
@@ -637,7 +673,11 @@ export class NotificationsService {
     return message;
   }
 
-  async listDirectMessages(companyId: string, userId: string, withUserId: string) {
+  async listDirectMessages(
+    companyId: string,
+    userId: string,
+    withUserId: string,
+  ) {
     const thread = await (this.prisma as any).directMessageThread.findFirst({
       where: {
         companyId,
@@ -676,9 +716,11 @@ export class NotificationsService {
   }
 
   async executeCampaign(companyId: string, campaignId: string) {
-    const campaign = await (this.prisma as any).communicationCampaign.findFirst({
-      where: { id: campaignId, companyId },
-    });
+    const campaign = await (this.prisma as any).communicationCampaign.findFirst(
+      {
+        where: { id: campaignId, companyId },
+      },
+    );
     if (!campaign) throw new NotFoundException('Campaign not found');
     const dto: BroadcastNotificationDto = {
       audienceType: campaign.audienceType,
@@ -697,8 +739,9 @@ export class NotificationsService {
         targetUserId: userId,
         templateKey: campaign.templateKey || undefined,
         payload: campaign.payload || {},
-        scheduledAt: (
-          campaign.scheduledAt ? new Date(campaign.scheduledAt) : new Date()
+        scheduledAt: (campaign.scheduledAt
+          ? new Date(campaign.scheduledAt)
+          : new Date()
         ).toISOString(),
       });
     }

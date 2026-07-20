@@ -10,13 +10,19 @@ const nextConfig = {
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      {
+        key: 'Permissions-Policy',
+        value: 'camera=(), microphone=(), geolocation=()',
+      },
     ];
 
     return [
       {
         source: '/api/:path*',
-        headers: [{ key: 'Cache-Control', value: 'no-store' }, ...securityHeaders],
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
+          ...securityHeaders,
+        ],
       },
       {
         source: '/:path*',
@@ -24,6 +30,6 @@ const nextConfig = {
       },
     ];
   },
-}
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

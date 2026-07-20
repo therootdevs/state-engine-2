@@ -43,9 +43,7 @@ export class EligibilityService {
       score += 15;
       reasons.push('Domicile matched');
     } else {
-      missingRequirements.push(
-        'Domicile requirement not satisfied',
-      );
+      missingRequirements.push('Domicile requirement not satisfied');
     }
 
     // Percentage
@@ -96,9 +94,7 @@ export class EligibilityService {
       score += 5;
       reasons.push('Program matched');
     } else {
-      missingRequirements.push(
-        'Program not eligible',
-      );
+      missingRequirements.push('Program not eligible');
     }
 
     // Documents
@@ -106,42 +102,25 @@ export class EligibilityService {
       scholarship.requiresIncomeCertificate &&
       !student.hasIncomeCertificate
     ) {
-      missingRequirements.push(
-        'Income Certificate not uploaded',
-      );
+      missingRequirements.push('Income Certificate not uploaded');
     } else {
       score += 5;
     }
 
-    if (
-      scholarship.requiresCasteCertificate &&
-      !student.hasCasteCertificate
-    ) {
-      missingRequirements.push(
-        'Caste Certificate not uploaded',
-      );
+    if (scholarship.requiresCasteCertificate && !student.hasCasteCertificate) {
+      missingRequirements.push('Caste Certificate not uploaded');
     } else {
       score += 5;
     }
 
-    if (
-      scholarship.requiresDomicile &&
-      !student.hasDomicileCertificate
-    ) {
-      missingRequirements.push(
-        'Domicile Certificate not uploaded',
-      );
+    if (scholarship.requiresDomicile && !student.hasDomicileCertificate) {
+      missingRequirements.push('Domicile Certificate not uploaded');
     } else {
       score += 5;
     }
 
-    if (
-      scholarship.requiresAadhaar &&
-      !student.hasAadhaarCard
-    ) {
-      missingRequirements.push(
-        'Aadhaar Card not uploaded',
-      );
+    if (scholarship.requiresAadhaar && !student.hasAadhaarCard) {
+      missingRequirements.push('Aadhaar Card not uploaded');
     } else {
       score += 5;
     }

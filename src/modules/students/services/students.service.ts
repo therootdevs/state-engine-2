@@ -46,7 +46,7 @@ export class StudentsService {
     private malwareScan: MalwareScanService,
     private fieldEncryption: FieldEncryptionService,
     private identityGenerator: IdentityGeneratorService,
-   private notificationsService: NotificationsService,
+    private notificationsService: NotificationsService,
   ) {}
 
   async createStudent(companyId: string, createStudentDto: CreateStudentDto) {
@@ -69,18 +69,26 @@ export class StudentsService {
     }
 
     const [branch, department, program, section, semester] = await Promise.all([
-      this.prisma.branch.findUnique({ where: { id: createStudentDto.branchId } }),
+      this.prisma.branch.findUnique({
+        where: { id: createStudentDto.branchId },
+      }),
       this.prisma.department.findUnique({
         where: { id: createStudentDto.departmentId },
       }),
       createStudentDto.programId
-        ? this.prisma.program.findUnique({ where: { id: createStudentDto.programId } })
+        ? this.prisma.program.findUnique({
+            where: { id: createStudentDto.programId },
+          })
         : Promise.resolve(null),
       createStudentDto.sectionId
-        ? this.prisma.section.findUnique({ where: { id: createStudentDto.sectionId } })
+        ? this.prisma.section.findUnique({
+            where: { id: createStudentDto.sectionId },
+          })
         : Promise.resolve(null),
       createStudentDto.semesterId
-        ? this.prisma.semester.findUnique({ where: { id: createStudentDto.semesterId } })
+        ? this.prisma.semester.findUnique({
+            where: { id: createStudentDto.semesterId },
+          })
         : Promise.resolve(null),
     ]);
 
@@ -91,7 +99,9 @@ export class StudentsService {
       throw new NotFoundException('Department not found');
     }
     if (department.branchId !== createStudentDto.branchId) {
-      throw new ConflictException('Selected department does not belong to selected branch');
+      throw new ConflictException(
+        'Selected department does not belong to selected branch',
+      );
     }
     if (program) {
       if (program.companyId !== companyId || !program.isActive) {
@@ -101,29 +111,53 @@ export class StudentsService {
         program.branchId !== createStudentDto.branchId ||
         program.departmentId !== createStudentDto.departmentId
       ) {
-        throw new BadRequestException('Program does not belong to selected branch and department');
+        throw new BadRequestException(
+          'Program does not belong to selected branch and department',
+        );
       }
     }
     if (section) {
       if (section.companyId !== companyId || !section.isActive) {
         throw new NotFoundException('Section not found');
       }
-      if (section.branchId !== createStudentDto.branchId || section.departmentId !== createStudentDto.departmentId) {
-        throw new BadRequestException('Section does not belong to selected branch and department');
+      if (
+        section.branchId !== createStudentDto.branchId ||
+        section.departmentId !== createStudentDto.departmentId
+      ) {
+        throw new BadRequestException(
+          'Section does not belong to selected branch and department',
+        );
       }
-      if (createStudentDto.programId && section.programId && section.programId !== createStudentDto.programId) {
-        throw new BadRequestException('Section does not belong to selected program');
+      if (
+        createStudentDto.programId &&
+        section.programId &&
+        section.programId !== createStudentDto.programId
+      ) {
+        throw new BadRequestException(
+          'Section does not belong to selected program',
+        );
       }
     }
     if (semester) {
       if (semester.companyId !== companyId || !semester.isActive) {
         throw new NotFoundException('Semester not found');
       }
-      if (createStudentDto.programId && semester.programId && semester.programId !== createStudentDto.programId) {
-        throw new BadRequestException('Semester does not belong to selected program');
+      if (
+        createStudentDto.programId &&
+        semester.programId &&
+        semester.programId !== createStudentDto.programId
+      ) {
+        throw new BadRequestException(
+          'Semester does not belong to selected program',
+        );
       }
-      if (section?.semesterId && section.semesterId !== createStudentDto.semesterId) {
-        throw new BadRequestException('Selected section is mapped to a different semester');
+      if (
+        section?.semesterId &&
+        section.semesterId !== createStudentDto.semesterId
+      ) {
+        throw new BadRequestException(
+          'Selected section is mapped to a different semester',
+        );
       }
     }
 
@@ -139,17 +173,18 @@ export class StudentsService {
 
     // Create student profile with transaction-safe identity generation
     const createdStudent = await this.prisma.$transaction(async (tx) => {
-      const generatedIdentity = await this.identityGenerator.generateStudentIdentity(
-        {
-          companyId,
-          departmentId: createStudentDto.departmentId,
-          sectionCode: section?.sectionCode || sectionToken || undefined,
-          admissionDate: new Date(createStudentDto.admissionDate),
-          registrationNo: createStudentDto.registrationNo,
-          rollNumber: createStudentDto.rollNumber,
-        },
-        tx,
-      );
+      const generatedIdentity =
+        await this.identityGenerator.generateStudentIdentity(
+          {
+            companyId,
+            departmentId: createStudentDto.departmentId,
+            sectionCode: section?.sectionCode || sectionToken || undefined,
+            admissionDate: new Date(createStudentDto.admissionDate),
+            registrationNo: createStudentDto.registrationNo,
+            rollNumber: createStudentDto.rollNumber,
+          },
+          tx,
+        );
 
       if (section) {
         const activeSectionEnrollments = await tx.studentEnrollment.count({
@@ -233,7 +268,8 @@ export class StudentsService {
             id: uuidv4(),
             studentId: created.id,
             sectionId: section.id,
-            semesterId: createStudentDto.semesterId || section.semesterId || null,
+            semesterId:
+              createStudentDto.semesterId || section.semesterId || null,
             companyId,
             isActive: true,
           },
@@ -512,7 +548,9 @@ export class StudentsService {
     });
 
     const foundIds = new Set(students.map((s) => s.id));
-    const missingStudentIds = uniqueStudentIds.filter((id) => !foundIds.has(id));
+    const missingStudentIds = uniqueStudentIds.filter(
+      (id) => !foundIds.has(id),
+    );
 
     const promoted: Array<{
       id: string;
@@ -638,7 +676,10 @@ export class StudentsService {
       action: 'TRANSFER_STUDENT',
       entity: 'StudentProfile',
       entityId: studentId,
-      oldValues: { branchId: student.branchId, departmentId: student.departmentId },
+      oldValues: {
+        branchId: student.branchId,
+        departmentId: student.departmentId,
+      },
       newValues: {
         branchId: dto.toBranchId,
         departmentId: dto.toDepartmentId ?? null,
@@ -697,7 +738,9 @@ export class StudentsService {
       action: 'DEFER_STUDENT',
       entity: 'StudentProfile',
       entityId: studentId,
-      oldValues: { lifecycleStatus: (student as any).lifecycleStatus || 'ACTIVE' },
+      oldValues: {
+        lifecycleStatus: (student as any).lifecycleStatus || 'ACTIVE',
+      },
       newValues: { lifecycleStatus: 'DEFERRED', reason: dto.reason },
     });
 
@@ -737,7 +780,9 @@ export class StudentsService {
     userId: string,
     dto: ReviewRequestDto,
   ) {
-    const request = await (this.prisma as any).studentReadmissionRequest.findFirst({
+    const request = await (
+      this.prisma as any
+    ).studentReadmissionRequest.findFirst({
       where: { id: requestId, companyId },
     });
     if (!request) throw new NotFoundException('Readmission request not found');
@@ -745,17 +790,20 @@ export class StudentsService {
       throw new ConflictException('Request already reviewed');
     }
 
-    const nextStatus = dto.decision === 'APPROVED' ? 'ACTIVE' : request.previousStatus;
+    const nextStatus =
+      dto.decision === 'APPROVED' ? 'ACTIVE' : request.previousStatus;
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedRequest = await (tx as any).studentReadmissionRequest.update({
-        where: { id: requestId },
-        data: {
-          status: dto.decision,
-          reviewedByUserId: userId,
-          reviewedAt: new Date(),
-          reviewRemark: dto.reviewRemark,
+      const updatedRequest = await (tx as any).studentReadmissionRequest.update(
+        {
+          where: { id: requestId },
+          data: {
+            status: dto.decision,
+            reviewedByUserId: userId,
+            reviewedAt: new Date(),
+            reviewRemark: dto.reviewRemark,
+          },
         },
-      });
+      );
       const updatedStudent = await tx.studentProfile.update(<any>{
         where: { id: request.studentId },
         data: { lifecycleStatus: nextStatus },
@@ -773,7 +821,9 @@ export class StudentsService {
   ) {
     const student = await this.getStudent(studentId, companyId);
     if ((student as any).studyYear !== 'FINAL') {
-      throw new BadRequestException('Only FINAL year students can be converted to alumni');
+      throw new BadRequestException(
+        'Only FINAL year students can be converted to alumni',
+      );
     }
 
     const result = await this.prisma.$transaction(async (tx) => {
@@ -814,8 +864,13 @@ export class StudentsService {
       action: 'CONVERT_STUDENT_TO_ALUMNI',
       entity: 'StudentProfile',
       entityId: studentId,
-      oldValues: { lifecycleStatus: (student as any).lifecycleStatus || 'ACTIVE' },
-      newValues: { lifecycleStatus: 'ALUMNI', graduationDate: dto.graduationDate },
+      oldValues: {
+        lifecycleStatus: (student as any).lifecycleStatus || 'ACTIVE',
+      },
+      newValues: {
+        lifecycleStatus: 'ALUMNI',
+        graduationDate: dto.graduationDate,
+      },
     });
 
     return result;
@@ -886,7 +941,9 @@ export class StudentsService {
     dto: LinkSiblingDto,
   ) {
     if (studentId === dto.siblingStudentId) {
-      throw new BadRequestException('A student cannot be linked to self as sibling');
+      throw new BadRequestException(
+        'A student cannot be linked to self as sibling',
+      );
     }
     await this.getStudent(studentId, companyId);
     await this.getStudent(dto.siblingStudentId, companyId);
@@ -982,16 +1039,21 @@ export class StudentsService {
     userId: string,
     dto: ReviewRequestDto,
   ) {
-    const request = await (this.prisma as any).studentAddressChangeRequest.findFirst({
+    const request = await (
+      this.prisma as any
+    ).studentAddressChangeRequest.findFirst({
       where: { id: requestId, companyId },
     });
-    if (!request) throw new NotFoundException('Address change request not found');
+    if (!request)
+      throw new NotFoundException('Address change request not found');
     if (request.status !== 'PENDING') {
       throw new ConflictException('Request already reviewed');
     }
 
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedRequest = await (tx as any).studentAddressChangeRequest.update({
+      const updatedRequest = await (
+        tx as any
+      ).studentAddressChangeRequest.update({
         where: { id: requestId },
         data: {
           status: dto.decision,
@@ -1056,16 +1118,21 @@ export class StudentsService {
     userId: string,
     dto: ReviewRequestDto,
   ) {
-    const request = await (this.prisma as any).studentProfileUpdateRequest.findFirst({
+    const request = await (
+      this.prisma as any
+    ).studentProfileUpdateRequest.findFirst({
       where: { id: requestId, companyId },
     });
-    if (!request) throw new NotFoundException('Profile update request not found');
+    if (!request)
+      throw new NotFoundException('Profile update request not found');
     if (request.status !== 'PENDING') {
       throw new ConflictException('Request already reviewed');
     }
 
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedRequest = await (tx as any).studentProfileUpdateRequest.update({
+      const updatedRequest = await (
+        tx as any
+      ).studentProfileUpdateRequest.update({
         where: { id: requestId },
         data: {
           status: dto.decision,
@@ -1610,127 +1677,114 @@ export class StudentsService {
     };
   }
 
- async uploadStudentDocument(
-  studentId: string,
-  companyId: string,
-  documentType: string,
-  file: any,
-  userId?: string,
-) {
+  async uploadStudentDocument(
+    studentId: string,
+    companyId: string,
+    documentType: string,
+    file: any,
+    userId?: string,
+  ) {
+    const stored = await this.storeStudentFile(
+      studentId,
+      companyId,
+      documentType,
+      file,
+      userId,
+    );
 
-  const stored = await this.storeStudentFile(
-    studentId,
-    companyId,
-    documentType,
-    file,
-    userId,
-  );
+    const updateData: any = {};
 
-  const updateData: any = {};
+    switch (documentType.toUpperCase()) {
+      case 'CASTE':
+        updateData.casteCertificateUrl = `/uploads/${stored.storageKey}`;
+        break;
 
-  switch (documentType.toUpperCase()) {
+      case 'DOMICILE':
+        updateData.domicileCertificateUrl = `/uploads/${stored.storageKey}`;
+        break;
 
-    case 'CASTE':
-      updateData.casteCertificateUrl =
-        `/uploads/${stored.storageKey}`;
-      break;
+      case 'INCOME':
+        updateData.incomeCertificateUrl = `/uploads/${stored.storageKey}`;
+        break;
 
-    case 'DOMICILE':
-      updateData.domicileCertificateUrl =
-        `/uploads/${stored.storageKey}`;
-      break;
+      case 'AADHAAR':
+        updateData.aadhaarCardUrl = `/uploads/${stored.storageKey}`;
+        break;
+    }
 
-    case 'INCOME':
-      updateData.incomeCertificateUrl =
-        `/uploads/${stored.storageKey}`;
-      break;
+    if (Object.keys(updateData).length > 0) {
+      await this.prisma.studentProfile.update({
+        where: {
+          id: studentId,
+        },
+        data: updateData,
+      });
+    }
 
-    case 'AADHAAR':
-      updateData.aadhaarCardUrl =
-        `/uploads/${stored.storageKey}`;
-      break;
+    return {
+      documentId: stored.id,
+      documentType: stored.documentType,
+      fileName: stored.fileName,
+      fileUrl: `/uploads/${stored.storageKey}`,
+      mimeType: stored.mimeType,
+      fileSizeBytes: stored.fileSizeBytes,
+    };
   }
 
-  if (Object.keys(updateData).length > 0) {
-    await this.prisma.studentProfile.update({
-      where: {
-        id: studentId,
-      },
-      data: updateData,
-    });
-  }
+  async verifyDocument(studentId: string, documentType: string) {
+    console.log(documentType);
+    console.log(typeof documentType);
 
-  return {
-    documentId: stored.id,
-    documentType: stored.documentType,
-    fileName: stored.fileName,
-    fileUrl: `/uploads/${stored.storageKey}`,
-    mimeType: stored.mimeType,
-    fileSizeBytes: stored.fileSizeBytes,
-  };
-}
+    const updateData: any = {};
 
-  async verifyDocument(
-  studentId: string,
-  documentType: string,
-) {
+    switch (documentType.toUpperCase()) {
+      case 'CASTE':
+        updateData.hasCasteCertificate = true;
+        break;
 
-  console.log(documentType);
-  console.log(typeof documentType);
+      case 'DOMICILE':
+        updateData.hasDomicileCertificate = true;
+        break;
 
-  const updateData: any = {};
+      case 'INCOME':
+        updateData.hasIncomeCertificate = true;
+        break;
 
-  switch (documentType.toUpperCase()) {
+      case 'AADHAAR':
+        updateData.hasAadhaarCard = true;
+        break;
 
-    case 'CASTE':
-      updateData.hasCasteCertificate = true;
-      break;
+      default:
+        throw new Error('Invalid document type');
+    }
 
-    case 'DOMICILE':
-      updateData.hasDomicileCertificate = true;
-      break;
-
-    case 'INCOME':
-      updateData.hasIncomeCertificate = true;
-      break;
-
-    case 'AADHAAR':
-      updateData.hasAadhaarCard = true;
-      break;
-
-    default:
-      throw new Error('Invalid document type');
-  }
-
-  const updatedStudent =
-    await this.prisma.studentProfile.update({
+    const updatedStudent = await this.prisma.studentProfile.update({
       where: {
         id: studentId,
       },
       data: updateData,
     });
 
-  await this.notificationsService.createNotification(
-    updatedStudent.companyId,
-    {
-      userId: updatedStudent.userId,
+    await this.notificationsService.createNotification(
+      updatedStudent.companyId,
+      {
+        userId: updatedStudent.userId,
 
-      type: NotificationType.DOCUMENT_VERIFIED,
+        type: NotificationType.DOCUMENT_VERIFIED,
 
-      title: 'Document Verified',
+        title: 'Document Verified',
 
-      message:
-        `${documentType} certificate has been verified successfully.`,
+        message: `${documentType} certificate has been verified successfully.`,
 
-      metadata: JSON.stringify({
-            studentId: updatedStudent.id,
-            documentType,
-    }),
-    },
-  );
+        metadata: JSON.stringify({
+          studentId: updatedStudent.id,
+          documentType,
+        }),
+      },
+    );
 
-  return updatedStudent;
-}
+    return updatedStudent;
+  }
 
   private sanitizeFileName(fileName: string) {
     return fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -1788,99 +1842,84 @@ export class StudentsService {
   }
 
   async getPendingDocuments() {
-
-  const students = await this.prisma.studentProfile.findMany({
-    where: {
-      OR: [
-
-        {
-          casteCertificateUrl: {
-            not: null,
+    const students = (await this.prisma.studentProfile.findMany({
+      where: {
+        OR: [
+          {
+            casteCertificateUrl: {
+              not: null,
+            },
+            hasCasteCertificate: false,
           },
-          hasCasteCertificate: false,
-        },
 
-        {
-          domicileCertificateUrl: {
-            not: null,
+          {
+            domicileCertificateUrl: {
+              not: null,
+            },
+            hasDomicileCertificate: false,
           },
-          hasDomicileCertificate: false,
-        },
 
-        {
-          incomeCertificateUrl: {
-            not: null,
+          {
+            incomeCertificateUrl: {
+              not: null,
+            },
+            hasIncomeCertificate: false,
           },
-          hasIncomeCertificate: false,
-        },
 
-        {
-          aadhaarCardUrl: {
-            not: null,
+          {
+            aadhaarCardUrl: {
+              not: null,
+            },
+            hasAadhaarCard: false,
           },
-          hasAadhaarCard: false,
-        },
-      ],
-    },
-    include: {
-      user: true,
-    },
-  } as any) as any[];
+        ],
+      },
+      include: {
+        user: true,
+      },
+    } as any)) as any[];
 
-  return students.map((student) => {
+    return students.map((student) => {
+      const pendingDocuments: {
+        type: string;
+        url: string;
+      }[] = [];
 
-    const pendingDocuments: {
-  type: string;
-  url: string;
-}[] = [];
+      if (student.casteCertificateUrl && !student.hasCasteCertificate) {
+        pendingDocuments.push({
+          type: 'CASTE',
+          url: student.casteCertificateUrl,
+        });
+      }
 
-    if (
-      student.casteCertificateUrl &&
-      !student.hasCasteCertificate
-    ) {
-      pendingDocuments.push({
-        type: 'CASTE',
-        url: student.casteCertificateUrl,
-      });
-    }
+      if (student.domicileCertificateUrl && !student.hasDomicileCertificate) {
+        pendingDocuments.push({
+          type: 'DOMICILE',
+          url: student.domicileCertificateUrl,
+        });
+      }
 
-    if (
-      student.domicileCertificateUrl &&
-      !student.hasDomicileCertificate
-    ) {
-      pendingDocuments.push({
-        type: 'DOMICILE',
-        url: student.domicileCertificateUrl,
-      });
-    }
+      if (student.incomeCertificateUrl && !student.hasIncomeCertificate) {
+        pendingDocuments.push({
+          type: 'INCOME',
+          url: student.incomeCertificateUrl,
+        });
+      }
 
-    if (
-      student.incomeCertificateUrl &&
-      !student.hasIncomeCertificate
-    ) {
-      pendingDocuments.push({
-        type: 'INCOME',
-        url: student.incomeCertificateUrl,
-      });
-    }
+      if (student.aadhaarCardUrl && !student.hasAadhaarCard) {
+        pendingDocuments.push({
+          type: 'AADHAAR',
+          url: student.aadhaarCardUrl,
+        });
+      }
 
-    if (
-      student.aadhaarCardUrl &&
-      !student.hasAadhaarCard
-    ) {
-      pendingDocuments.push({
-        type: 'AADHAAR',
-        url: student.aadhaarCardUrl,
-      });
-    }
-
-    return {
-      studentId: student.id,
-      registrationNo: student.registrationNo,
-      studentName:
-  `${student.user?.firstName || ''} ${student.user?.lastName || ''}`.trim(),
-      pendingDocuments,
-    };
-  });
-}
+      return {
+        studentId: student.id,
+        registrationNo: student.registrationNo,
+        studentName:
+          `${student.user?.firstName || ''} ${student.user?.lastName || ''}`.trim(),
+        pendingDocuments,
+      };
+    });
+  }
 }

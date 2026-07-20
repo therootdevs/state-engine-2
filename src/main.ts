@@ -27,9 +27,7 @@ function validateRequiredEnv() {
   const nodeEnv = process.env.NODE_ENV;
   const allowedNodeEnvs = ['development', 'test', 'production'];
   if (!nodeEnv || !allowedNodeEnvs.includes(nodeEnv)) {
-    throw new Error(
-      `NODE_ENV must be one of: ${allowedNodeEnvs.join(', ')}`,
-    );
+    throw new Error(`NODE_ENV must be one of: ${allowedNodeEnvs.join(', ')}`);
   }
 
   const jwtSecret = process.env.JWT_SECRET ?? '';

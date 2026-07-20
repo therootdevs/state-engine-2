@@ -33,7 +33,8 @@ export default function AdminUsersPage() {
     error,
     refetch,
   } = useApi<UserRow[]>('/users?take=50&skip=0', {
-    staleTimeMs: 10000, refetchIntervalMs: 15000,
+    staleTimeMs: 10000,
+    refetchIntervalMs: 15000,
   });
 
   const [mutatingUserId, setMutatingUserId] = useState<string | null>(null);
@@ -186,4 +187,3 @@ export default function AdminUsersPage() {
     </div>
   );
 }
-

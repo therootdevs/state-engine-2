@@ -37,7 +37,12 @@ export function ApplyDialog({
       size="md"
       footer={
         <>
-          <Button type="button" variant="secondary" disabled={isLoading} onClick={onClose}>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={isLoading}
+            onClick={onClose}
+          >
             Cancel
           </Button>
           <Button type="button" isLoading={isLoading} onClick={onApply}>
@@ -69,7 +74,9 @@ export function ApplyDialog({
           <div>
             <p className="text-neutral-500">Requirements</p>
             <p className="mt-1 font-semibold text-neutral-950">
-              {requirements.length ? requirements.join(', ') : 'No document requirements listed.'}
+              {requirements.length
+                ? requirements.join(', ')
+                : 'No document requirements listed.'}
             </p>
           </div>
         </div>
@@ -77,4 +84,3 @@ export function ApplyDialog({
     </Modal>
   );
 }
-

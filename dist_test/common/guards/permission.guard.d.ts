@@ -2,9 +2,9 @@ import { CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { PrismaService } from '@/common/database/prisma.service';
 export declare class PermissionGuard implements CanActivate {
-    private reflector;
-    private prisma;
-    constructor(reflector: Reflector, prisma: PrismaService);
-    canActivate(context: ExecutionContext): Promise<boolean>;
-    private derivePermissionFromRequest;
+  private reflector;
+  private prisma;
+  constructor(reflector: Reflector, prisma: PrismaService);
+  canActivate(context: ExecutionContext): Promise<boolean>;
+  private derivePermissionFromRequest;
 }

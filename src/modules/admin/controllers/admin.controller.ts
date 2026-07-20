@@ -43,7 +43,10 @@ export class AdminController {
   @Put('institute-settings')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  upsertInstituteSettings(@GetCompanyId() companyId: string, @Body() dto: UpsertInstituteSettingsDto) {
+  upsertInstituteSettings(
+    @GetCompanyId() companyId: string,
+    @Body() dto: UpsertInstituteSettingsDto,
+  ) {
     return this.adminService.upsertInstituteSettings(companyId, dto);
   }
 
@@ -57,7 +60,10 @@ export class AdminController {
   @Put('system-config')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  upsertSystemConfig(@GetCompanyId() companyId: string, @Body() dto: UpsertSystemConfigDto) {
+  upsertSystemConfig(
+    @GetCompanyId() companyId: string,
+    @Body() dto: UpsertSystemConfigDto,
+  ) {
     return this.adminService.upsertSystemConfig(companyId, dto);
   }
 
@@ -71,8 +77,14 @@ export class AdminController {
   @Put('notification-triggers')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  upsertNotificationTriggers(@GetCompanyId() companyId: string, @Body() dto: UpsertNotificationTriggersDto) {
-    return this.adminService.upsertNotificationTriggers(companyId, dto.triggers);
+  upsertNotificationTriggers(
+    @GetCompanyId() companyId: string,
+    @Body() dto: UpsertNotificationTriggersDto,
+  ) {
+    return this.adminService.upsertNotificationTriggers(
+      companyId,
+      dto.triggers,
+    );
   }
 
   @Post('2fa/request-otp')
@@ -81,8 +93,16 @@ export class AdminController {
   }
 
   @Post('2fa/verify-otp')
-  async verifyAdminOtp(@Body() dto: VerifyAdminOtpDto, @Res({ passthrough: true }) response: Response) {
-    const result = await this.adminService.verifyAdminOtp(dto.challengeId, dto.otpCode, dto.ipAddress, dto.userAgent);
+  async verifyAdminOtp(
+    @Body() dto: VerifyAdminOtpDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const result = await this.adminService.verifyAdminOtp(
+      dto.challengeId,
+      dto.otpCode,
+      dto.ipAddress,
+      dto.userAgent,
+    );
     response.cookie('accessToken', result.accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -96,8 +116,16 @@ export class AdminController {
   @Put('2fa/enabled')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  setTwoFactorEnabled(@GetCompanyId() companyId: string, @GetUserId() userId: string, @Body() dto: SetTwoFactorStatusDto) {
-    return this.adminService.setTwoFactorEnabled(companyId, userId, dto.enabled);
+  setTwoFactorEnabled(
+    @GetCompanyId() companyId: string,
+    @GetUserId() userId: string,
+    @Body() dto: SetTwoFactorStatusDto,
+  ) {
+    return this.adminService.setTwoFactorEnabled(
+      companyId,
+      userId,
+      dto.enabled,
+    );
   }
 
   @Get('sessions')
@@ -110,21 +138,31 @@ export class AdminController {
   @Post('sessions/:id/force-logout')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  forceLogout(@GetCompanyId() companyId: string, @GetUserId() userId: string, @Param('id') sessionId: string) {
+  forceLogout(
+    @GetCompanyId() companyId: string,
+    @GetUserId() userId: string,
+    @Param('id') sessionId: string,
+  ) {
     return this.adminService.forceLogoutSession(companyId, sessionId, userId);
   }
 
   @Get('approval-delegations')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN', 'HOD')
-  getDelegations(@GetCompanyId() companyId: string, @Query('userId') userId?: string) {
+  getDelegations(
+    @GetCompanyId() companyId: string,
+    @Query('userId') userId?: string,
+  ) {
     return this.adminService.getActiveDelegations(companyId, userId);
   }
 
   @Post('approval-delegations')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN', 'HOD')
-  createDelegation(@GetCompanyId() companyId: string, @Body() dto: CreateApprovalDelegationDto) {
+  createDelegation(
+    @GetCompanyId() companyId: string,
+    @Body() dto: CreateApprovalDelegationDto,
+  ) {
     return this.adminService.createApprovalDelegation(companyId, dto);
   }
 
@@ -138,14 +176,20 @@ export class AdminController {
   @Post('ip-allowlist')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  addIpAllowlist(@GetCompanyId() companyId: string, @Body() dto: AddIpAllowlistDto) {
+  addIpAllowlist(
+    @GetCompanyId() companyId: string,
+    @Body() dto: AddIpAllowlistDto,
+  ) {
     return this.adminService.addIpAllowlist(companyId, dto.cidrOrIp, dto.notes);
   }
 
   @Delete('ip-allowlist/:id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  removeIpAllowlist(@GetCompanyId() companyId: string, @Param('id') id: string) {
+  removeIpAllowlist(
+    @GetCompanyId() companyId: string,
+    @Param('id') id: string,
+  ) {
     return this.adminService.removeIpAllowlist(companyId, id);
   }
 
@@ -220,5 +264,4 @@ export class AdminController {
   naacAishe(@GetCompanyId() companyId: string) {
     return this.adminService.exportNaacAisheTemplates(companyId);
   }
-
 }

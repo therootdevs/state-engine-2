@@ -18,7 +18,10 @@ interface CreateWorkflowFormProps {
   onJsonError: (message: string) => void;
 }
 
-const typeOptions = WORKFLOW_TYPES.map((type) => ({ value: type, label: type }));
+const typeOptions = WORKFLOW_TYPES.map((type) => ({
+  value: type,
+  label: type,
+}));
 
 export function CreateWorkflowForm({
   isLoading,
@@ -220,4 +223,3 @@ export function WorkflowDefinitionForm({
     </Card>
   );
 }
-

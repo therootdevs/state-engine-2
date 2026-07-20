@@ -45,7 +45,9 @@ export function FileUploadField({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-neutral-700">{label}</label>
+      <label className="block text-sm font-medium text-neutral-700">
+        {label}
+      </label>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <input
           ref={inputRef}
@@ -67,7 +69,9 @@ export function FileUploadField({
       {selectedFileName ? (
         <p className="text-xs text-neutral-500">Selected: {selectedFileName}</p>
       ) : null}
-      {helperText ? <p className="text-xs text-neutral-500">{helperText}</p> : null}
+      {helperText ? (
+        <p className="text-xs text-neutral-500">{helperText}</p>
+      ) : null}
     </div>
   );
 }

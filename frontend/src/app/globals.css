@@ -22,9 +22,15 @@ html {
 body {
   @apply text-neutral-900;
   font-family: 'Google Sans', 'Product Sans', 'Segoe UI', Roboto, sans-serif;
-  font-feature-settings: 'rlig' 1, 'calt' 1;
+  font-feature-settings:
+    'rlig' 1,
+    'calt' 1;
   background:
-    radial-gradient(circle at 15% 10%, rgba(21, 41, 110, 0.08), transparent 45%),
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(21, 41, 110, 0.08),
+      transparent 45%
+    ),
     radial-gradient(circle at 85% 20%, rgba(255, 122, 0, 0.1), transparent 40%),
     linear-gradient(180deg, #f8faff 0%, #f2f5ff 100%);
 }

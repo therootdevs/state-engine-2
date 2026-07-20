@@ -22,6 +22,7 @@ frontend/src/app/academics/
 The main academics dashboard provides a comprehensive view of the entire academic structure with hierarchical organization.
 
 **Features:**
+
 - **Quick Stats Cards**: Display count of departments, sections, and subjects with clickable navigation
 - **Search Functionality**: Filter departments and subjects by name or code
 - **Hierarchical Display**: Departments grouped with their subjects and sections
@@ -30,11 +31,13 @@ The main academics dashboard provides a comprehensive view of the entire academi
 - **Responsive Grid**: Auto-adjusts from 1 to 3 columns based on screen size
 
 **Key Components:**
+
 - `DepartmentGroup`: Displays a department card with expandable sections for subjects and their associated sections
 - Search filter that applies to both department names and subject codes
 - Create subject form modal with validation
 
 **API Integration:**
+
 ```
 GET /academics/departments
 GET /academics/subjects
@@ -47,6 +50,7 @@ POST /academics/subjects (with form data)
 Dedicated page for managing all departments with CRUD operations.
 
 **Features:**
+
 - **Department Grid**: Cards showing each department with:
   - Department name and code
   - Icon indicating department
@@ -60,6 +64,7 @@ Dedicated page for managing all departments with CRUD operations.
 - **Subject Preview**: Shows up to 3 subjects per department with credit information
 
 **Key Data Flow:**
+
 ```
 Departments Page
 ├── Fetch all departments
@@ -69,6 +74,7 @@ Departments Page
 ```
 
 **API Integration:**
+
 ```
 GET /academics/departments
 GET /academics/subjects
@@ -82,6 +88,7 @@ DELETE /academics/departments/{id}
 Dedicated page for managing sections and assigning subjects to them.
 
 **Features:**
+
 - **Sections Grid**: Cards grouped by department showing:
   - Section name
   - Department code
@@ -97,6 +104,7 @@ Dedicated page for managing sections and assigning subjects to them.
 - **Responsive**: Grid adapts from 1 to 3 columns
 
 **Key Data Flow:**
+
 ```
 Sections Page
 ├── Fetch all sections with department data
@@ -106,6 +114,7 @@ Sections Page
 ```
 
 **API Integration:**
+
 ```
 GET /academics/sections
 GET /academics/subjects
@@ -115,6 +124,7 @@ POST /academics/sections/{id}/subjects
 ## Data Models
 
 ### Department
+
 ```typescript
 interface Department {
   id: string;
@@ -124,28 +134,31 @@ interface Department {
 ```
 
 ### Subject
+
 ```typescript
 interface Subject {
   id: string;
   name: string;
   code: string;
-  companyId: string;  // Links to department
+  companyId: string; // Links to department
   credits: number;
 }
 ```
 
 ### Section
+
 ```typescript
 interface Section {
   id: string;
   name: string;
-  department: Department;  // Nested department data
+  department: Department; // Nested department data
 }
 ```
 
 ## User Workflows
 
 ### Workflow 1: Create a New Department
+
 1. Navigate to `/academics/departments`
 2. Click "New Department" button
 3. Enter department name and code
@@ -153,6 +166,7 @@ interface Section {
 5. Department appears in grid
 
 ### Workflow 2: Add Subjects to Department
+
 1. Navigate to `/academics`
 2. Scroll to desired department
 3. Click "Add Subject" button on department card
@@ -161,6 +175,7 @@ interface Section {
 6. Subject appears under department
 
 ### Workflow 3: Organize Sections into Subject Assignments
+
 1. Navigate to `/academics/sections`
 2. Find section under appropriate department
 3. Click "Assign Subjects" button
@@ -169,6 +184,7 @@ interface Section {
 6. Section now has subjects assigned
 
 ### Workflow 4: Search and Filter
+
 - Use search box on any academics page to filter by:
   - Department name
   - Department code
@@ -189,6 +205,7 @@ The Academics Module uses the following shared components from the component lib
 - **ProtectedRoute**: Authentication wrapper for all pages
 
 Example component usage:
+
 ```typescript
 import { Card, CardBody } from '@/components/Card';
 import { Button } from '@/components/Button';
@@ -206,11 +223,13 @@ import { Badge } from '@/components/Badge';
 ## Styling & Responsiveness
 
 ### Responsive Breakpoints
+
 - **Mobile**: 1 column grid
 - **Tablet**: 2 column grid
 - **Desktop**: 3 column grid
 
 ### Color Scheme
+
 - **Departments**: Blue accent (#3B82F6)
 - **Sections**: Green accent (#10B981)
 - **Subjects**: Purple accent (#A855F7)
@@ -218,6 +237,7 @@ import { Badge } from '@/components/Badge';
 - **Text**: Neutral-900 (#111827) for headings
 
 ### Interaction Feedback
+
 - Hover states with subtle shadow growth
 - Smooth transitions (200ms)
 - Disabled state styling for buttons
@@ -226,6 +246,7 @@ import { Badge } from '@/components/Badge';
 ## State Management
 
 The Academics Module uses:
+
 - **React Hooks**: useState for UI state (modals, search, selection)
 - **useMemo**: Performance optimization for:
   - Grouping departments with subjects
@@ -234,6 +255,7 @@ The Academics Module uses:
 - **useApi**: Custom hook for fetching and managing API data
 
 Example state pattern:
+
 ```typescript
 const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 const [formData, setFormData] = useState({ name: '', code: '' });
@@ -248,6 +270,7 @@ const handleCreate = async () => {
 ## Error Handling
 
 All pages include:
+
 - **Error Alerts**: Display API errors with user-friendly messages
 - **Loading States**: Skeleton screens while fetching data
 - **Empty States**: Helpful messages when no data exists
@@ -259,24 +282,28 @@ All pages include:
 ## Future Enhancements
 
 ### Phase 1 (Next)
+
 - [ ] Wire up all POST/PATCH/DELETE API calls
 - [ ] Add success/error toast notifications
 - [ ] Implement form field validation with error messages
 - [ ] Add delete confirmation dialogs
 
 ### Phase 2
+
 - [ ] Bulk operations (select multiple and delete)
 - [ ] Export to CSV functionality
 - [ ] Drag-and-drop reordering
 - [ ] Duplicate department functionality
 
 ### Phase 3
+
 - [ ] Advanced search with filters
 - [ ] Batch import from file
 - [ ] Department templates for quick setup
 - [ ] Subject prerequisites/corequisites UI
 
 ### Phase 4
+
 - [ ] Subject scheduling view (timetable integration)
 - [ ] Capacity and enrollment management
 - [ ] Academic year management
@@ -288,10 +315,11 @@ All pages include:
 
 1. Create new folder under `/apps/academics/[feature]/`
 2. Create `page.tsx` with:
+
    ```typescript
    'use client';
    import { ProtectedRoute } from '@/components/ProtectedRoute';
-   
+
    export default function FeaturePage() {
      return (
        <ProtectedRoute>
@@ -300,6 +328,7 @@ All pages include:
      );
    }
    ```
+
 3. Add navigation link on main academics page
 4. Use shared components from `@/components`
 5. Use `useApi` hook for data fetching
@@ -326,21 +355,25 @@ All pages include:
 ## Quick Reference
 
 ### File Locations
+
 - Main Dashboard: `src/app/academics/page.tsx`
 - Departments: `src/app/academics/departments/page.tsx`
 - Sections: `src/app/academics/sections/page.tsx`
 
 ### Navigation URLs
+
 - `/academics` - Main dashboard
 - `/academics/departments` - Departments management
 - `/academics/sections` - Sections management
 
 ### Key Hooks
+
 - `useApi(url)` - Fetch data from API
 - `useState()` - Manage UI state
 - `useMemo()` - Memoize expensive calculations
 
 ### Common Patterns
+
 - Always wrap pages with `<ProtectedRoute>`
 - Use `isLoading` for skeleton screens
 - Use `hasError` for error alerts

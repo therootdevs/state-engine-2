@@ -6,7 +6,13 @@ import { Button } from '@/components/Button';
 import { Card, MetricCard } from '@/components/Card';
 import { useApi } from '@/hooks/useApi';
 import apiClient from '@/lib/api';
-import { BarChart3, Briefcase, GraduationCap, Package, Users } from 'lucide-react';
+import {
+  BarChart3,
+  Briefcase,
+  GraduationCap,
+  Package,
+  Users,
+} from 'lucide-react';
 
 interface LiveKpis {
   totalEnrolledStudentsToday?: number;
@@ -34,8 +40,12 @@ export default function AdminReportsPage() {
   const facultyLoadApi = useApi<any>(
     '/admin-control/reports/faculty-workload-utilization',
   );
-  const inventoryApi = useApi<any>('/admin-control/reports/inventory-consumption');
-  const naacAisheApi = useApi<any>('/admin-control/reports/naac-aishe-template');
+  const inventoryApi = useApi<any>(
+    '/admin-control/reports/inventory-consumption',
+  );
+  const naacAisheApi = useApi<any>(
+    '/admin-control/reports/naac-aishe-template',
+  );
 
   const error =
     kpiApi.error ||
@@ -61,12 +71,15 @@ export default function AdminReportsPage() {
   const runCustomReport = async () => {
     setLoadingCustom(true);
     try {
-      const response = await apiClient.get('/admin-control/reports/custom-builder', {
-        params: {
-          entity: customEntity,
-          format: customFormat,
+      const response = await apiClient.get(
+        '/admin-control/reports/custom-builder',
+        {
+          params: {
+            entity: customEntity,
+            format: customFormat,
+          },
         },
-      });
+      );
       setCustomReportData(response.data?.data || response.data);
     } finally {
       setLoadingCustom(false);
@@ -121,7 +134,9 @@ export default function AdminReportsPage() {
 
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card>
-          <h2 className="text-lg font-semibold text-slate-900">Academic Analytics</h2>
+          <h2 className="text-lg font-semibold text-slate-900">
+            Academic Analytics
+          </h2>
           <pre className="mt-4 max-h-80 overflow-auto rounded-lg bg-slate-50 p-3 text-xs text-slate-700">
             {JSON.stringify(examApi.data || {}, null, 2)}
           </pre>
@@ -170,7 +185,9 @@ export default function AdminReportsPage() {
       <Card>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Custom Report Builder</h2>
+            <h2 className="text-lg font-semibold text-slate-900">
+              Custom Report Builder
+            </h2>
             <p className="text-sm text-slate-600">
               Query backend report builder endpoint by entity and format.
             </p>
@@ -191,7 +208,9 @@ export default function AdminReportsPage() {
             Format
             <select
               value={customFormat}
-              onChange={(e) => setCustomFormat(e.target.value as 'xlsx' | 'json')}
+              onChange={(e) =>
+                setCustomFormat(e.target.value as 'xlsx' | 'json')
+              }
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             >
               <option value="xlsx">XLSX</option>
@@ -221,4 +240,3 @@ export default function AdminReportsPage() {
     </div>
   );
 }
-

@@ -37,7 +37,10 @@ export async function applyForScholarship(payload: {
   studentId: string;
   scholarshipId: string;
 }) {
-  const response = await apiClient.post('/scholarship-applications/apply', payload);
+  const response = await apiClient.post(
+    '/scholarship-applications/apply',
+    payload,
+  );
   return unwrapData<ScholarshipApplication>(response.data);
 }
 
@@ -60,4 +63,3 @@ export async function reviewScholarshipApplication(payload: {
   );
   return unwrapData<ScholarshipApplication>(response.data);
 }
-

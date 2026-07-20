@@ -86,4 +86,3 @@ export interface ScholarshipSummary {
   pending: number;
   total: number;
 }
-

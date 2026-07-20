@@ -52,7 +52,7 @@
     "autoprefixer": "^10.4.27",
     "axios": "^1.14.0",
     "bcrypt": "^5.1.1",
-     "class-validator": "^0.14.4",
+    "class-validator": "^0.14.4",
     "cookie-parser": "^1.4.7",
     "helmet": "^8.1.0",
     "jest-environment-jsdom": "^30.3.0",

@@ -59,7 +59,7 @@ async function seedSections() {
             capacity: 30,
             status: 'ACTIVE',
           },
-          { headers: { Authorization: `Bearer ${authToken}` } }
+          { headers: { Authorization: `Bearer ${authToken}` } },
         );
         console.log('✓ Section created');
       } catch (error) {
@@ -95,7 +95,7 @@ async function seedStudents() {
               gender: i % 2 === 0 ? 'MALE' : 'FEMALE',
               status: 'ACTIVE',
             },
-            { headers: { Authorization: `Bearer ${authToken}` } }
+            { headers: { Authorization: `Bearer ${authToken}` } },
           );
         } catch (error) {
           // Ignore duplicates
@@ -126,7 +126,7 @@ async function seedFees() {
       // Get existing fee demands
       const feesResponse = await axios.get(
         `${API_BASE}/finance/fee-demands?studentId=${studentId}`,
-        { headers: { Authorization: `Bearer ${authToken}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } },
       );
 
       if (feesResponse.data.data.length === 0) {
@@ -144,7 +144,7 @@ async function seedFees() {
               description: 'Monthly tuition fee',
               status: 'PENDING',
             },
-            { headers: { Authorization: `Bearer ${authToken}` } }
+            { headers: { Authorization: `Bearer ${authToken}` } },
           );
           console.log('✓ Fee demand created');
         } catch (error) {
@@ -166,7 +166,7 @@ async function seedAll() {
   if (!authSuccess) {
     console.log('\n❌ Cannot seed: authentication failed');
     console.log(
-      'Make sure backend is running on port 3001 and credentials are correct'
+      'Make sure backend is running on port 3001 and credentials are correct',
     );
     process.exit(1);
   }

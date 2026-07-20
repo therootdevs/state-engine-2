@@ -41,7 +41,12 @@ export class CommunicationService {
     return now >= start || now <= end;
   }
 
-  async sendEmail(companyId: string, to: string, subject: string, body: string) {
+  async sendEmail(
+    companyId: string,
+    to: string,
+    subject: string,
+    body: string,
+  ) {
     const config = await (this.prisma as any).systemConfig.findUnique({
       where: { companyId },
     });
@@ -73,14 +78,20 @@ export class CommunicationService {
     return { ok: true, provider: 'sms-stub', message };
   }
 
-  async sendPush(companyId: string, userId: string, title: string, body: string) {
+  async sendPush(
+    companyId: string,
+    userId: string,
+    title: string,
+    body: string,
+  ) {
     this.logger.log(`Push dispatch [stub] company=${companyId} user=${userId}`);
     return { ok: true, provider: 'fcm-apns-stub', title, body };
   }
 
   async sendWhatsApp(companyId: string, phone: string, message: string) {
-    this.logger.log(`WhatsApp dispatch [stub] company=${companyId} phone=${phone}`);
+    this.logger.log(
+      `WhatsApp dispatch [stub] company=${companyId} phone=${phone}`,
+    );
     return { ok: true, provider: 'whatsapp-stub', message };
   }
 }
-

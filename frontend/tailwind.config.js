@@ -13,7 +13,7 @@ module.exports = {
         danger: '#ef4444',
         warning: '#f59e0b',
         info: '#3b82f6',
-        
+
         // Neutral palette
         neutral: {
           50: '#fafafa',
@@ -29,11 +29,11 @@ module.exports = {
         },
       },
       spacing: {
-        '128': '32rem',
-        '144': '36rem',
+        128: '32rem',
+        144: '36rem',
       },
       boxShadow: {
-        'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
+        soft: '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
         'soft-md': '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
         'soft-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.05)',
       },
@@ -64,4 +64,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+};

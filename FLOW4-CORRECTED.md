@@ -7,6 +7,7 @@
 The original FLOW 4 implementation used **hard cascade deletes**, which violates ERP audit trail requirements. This has been completely reversed to implement a **soft-delete immutable financial pattern**.
 
 ### Before (❌ WRONG):
+
 ```
 DELETE /students/:id
   ↓ Hard delete + CASCADE
@@ -21,6 +22,7 @@ DELETE /students/:id
 ```
 
 ### After (✅ CORRECT):
+
 ```
 DELETE /students/:id
   ↓ Check financial records
@@ -38,20 +40,22 @@ DELETE /students/:id
 ## Schema Changes
 
 ### StudentProfile (Modified)
+
 ```prisma
 model StudentProfile {
   // ... existing fields ...
-  
+
   // NEW: Soft-delete fields
   isActive       Boolean   @default(true)   // Marks student as active/deleted
   deletedAt      DateTime?                  // When was student soft-deleted
   deletionReason String?                    // Why was student deleted
-  
+
   @@index([isActive])  // For efficient filtering of active students
 }
 ```
 
 ### Financial Models (Modified)
+
 All financial records now have **`onDelete: Restrict`** instead of `Cascade`:
 
 ```prisma
@@ -83,6 +87,7 @@ model Result {
 ### StudentsService
 
 #### ❌ OLD: deleteStudent()
+
 ```typescript
 async deleteStudent(studentId: string, companyId: string) {
   await this.getStudent(studentId, companyId);
@@ -93,6 +98,7 @@ async deleteStudent(studentId: string, companyId: string) {
 ```
 
 #### ✅ NEW: deleteStudent()
+
 ```typescript
 async deleteStudent(studentId: string, companyId: string) {
   const student = await this.getStudent(studentId, companyId);
@@ -126,6 +132,7 @@ async deleteStudent(studentId: string, companyId: string) {
 ```
 
 #### ✅ NEW: restoreStudent()
+
 ```typescript
 async restoreStudent(studentId: string, companyId: string) {
   const student = await this.prisma.studentProfile.findUnique({
@@ -152,6 +159,7 @@ async restoreStudent(studentId: string, companyId: string) {
 ```
 
 #### ✅ NEW: getDeletedStudents()
+
 ```typescript
 async getDeletedStudents(companyId: string, skip = 0, take = 10) {
   return this.prisma.studentProfile.findMany({
@@ -168,6 +176,7 @@ async getDeletedStudents(companyId: string, skip = 0, take = 10) {
 ```
 
 #### Modified Query Methods
+
 All queries now filter by `isActive = true`:
 
 ```typescript
@@ -204,6 +213,7 @@ async getStudentsCountForCompany(companyId: string) {
 ## Controller Endpoints
 
 ### Updated DELETE
+
 ```
 DELETE /students/:id
 Content-Type: application/json
@@ -226,6 +236,7 @@ Response 200 OK (if no financial records, soft deleted):
 ```
 
 ### NEW PUT /restore
+
 ```
 PUT /students/:id/restore
 Content-Type: application/json
@@ -241,6 +252,7 @@ Response 200 OK:
 ```
 
 ### NEW GET /deleted
+
 ```
 GET /students/deleted?skip=0&take=10
 
@@ -262,33 +274,39 @@ Response 200 OK:
 ## Test Coverage (FLOW 4)
 
 ### ✅ Test 1: Deletion Rejected if Fee Demands Exist
+
 - Create fee demand for student
 - Attempt DELETE /students/:id
 - Verify: 409 Conflict response with proper error message
 
 ### ✅ Test 2: Deletion Rejected if Fee Payments Exist
+
 - Record fee payment for student
 - Attempt DELETE /students/:id
 - Verify: 409 Conflict response
 
 ### ✅ Test 3: Deletion Rejected if Ledger Entries Exist
+
 - Create ledger entry for student
 - Attempt DELETE /students/:id
 - Verify: 409 Conflict response
 
 ### ✅ Test 4: Soft Delete Succeeds (No Financial Records)
+
 - Create student without financial activity
 - DELETE /students/:id
 - Verify: isActive=false, deletedAt set
 - Verify: Student hidden from normal queries
 
 ### ✅ Test 5: Restore Functionality
+
 - Create and delete a clean student
 - PUT /students/:id/restore
 - Verify: isActive=true, deletedAt=null
 - Verify: Student reappears in queries
 
 ### ✅ Test 6: Financial Records Immutable
+
 - Student with financial records cannot be deleted
 - DELETE attempt returns 409 Conflict
 - Financial records remain intact and queryable
@@ -297,16 +315,16 @@ Response 200 OK:
 
 ## ERP Compliance Checklist
 
-| Requirement | Status | Evidence |
-|------------|--------|----------|
-| ✅ Audit Trail Preserved | PASS | Financial records not cascade-deleted |
-| ✅ Immutable Payments | PASS | `onDelete: Restrict` on FeePayment |
-| ✅ Immutable Ledger | PASS | `onDelete: Restrict` on StudentLedger |
-| ✅ Immutable Demands | PASS | `onDelete: Restrict` on FeeDemand |
-| ✅ Record Deletion Blocked | PASS | 409 Conflict if financial records exist |
-| ✅ Soft Delete Pattern | PASS | isActive flag + deletedAt timestamp |
-| ✅ Restore Capability | PASS | restoreStudent() endpoint added |
-| ✅ Audit Log Visibility | PASS | getDeletedStudents() endpoint added |
+| Requirement                | Status | Evidence                                |
+| -------------------------- | ------ | --------------------------------------- |
+| ✅ Audit Trail Preserved   | PASS   | Financial records not cascade-deleted   |
+| ✅ Immutable Payments      | PASS   | `onDelete: Restrict` on FeePayment      |
+| ✅ Immutable Ledger        | PASS   | `onDelete: Restrict` on StudentLedger   |
+| ✅ Immutable Demands       | PASS   | `onDelete: Restrict` on FeeDemand       |
+| ✅ Record Deletion Blocked | PASS   | 409 Conflict if financial records exist |
+| ✅ Soft Delete Pattern     | PASS   | isActive flag + deletedAt timestamp     |
+| ✅ Restore Capability      | PASS   | restoreStudent() endpoint added         |
+| ✅ Audit Log Visibility    | PASS   | getDeletedStudents() endpoint added     |
 
 ---
 
@@ -334,25 +352,30 @@ npx prisma migrate dev --name add_soft_delete_for_students
 ## Key Architectural Principles
 
 ### 1. **Financial Records are Immutable**
+
 - Once created, payments, demands, and ledger entries can NEVER be deleted
 - `onDelete: Restrict` enforces this at the database level
 
 ### 2. **Students are Soft-Deleted**
+
 - When deleted, student record remains in database with `isActive=false`
 - All history is preserved for audit trail
 - Students can be restored if needed (admin-only)
 
 ### 3. **Deletion is Blocked if Financial Activity Exists**
+
 - Check count of payments, demands, and ledger entries
 - If ANY exist, throw 409 Conflict
 - This prevents orphaned financial records
 
 ### 4. **Queries Are Automatically Filtered**
+
 - All student queries filter by `isActive=true` by default
 - Soft-deleted students are hidden from normal operations
 - Admin can query deleted students separately via GET /deleted endpoint
 
 ### 5. **Audit Trail is Complete**
+
 - deletedAt timestamp shows when student was deleted
 - deletionReason provides context (optional)
 - All financial activity remains queryable
@@ -373,9 +396,9 @@ ALTER TABLE student_profiles ADD COLUMN deletionReason TEXT NULL;
 -- (But this is rare in test data)
 
 -- Update foreign key constraints
-ALTER TABLE fee_demands 
+ALTER TABLE fee_demands
   DROP CONSTRAINT IF EXISTS fee_demands_studentId_fkey,
-  ADD CONSTRAINT fee_demands_studentId_fkey 
+  ADD CONSTRAINT fee_demands_studentId_fkey
     FOREIGN KEY (studentId) REFERENCES student_profiles(id) ON DELETE RESTRICT;
 
 -- (Repeat for FeePayment, StudentLedger, Result...)
@@ -396,6 +419,7 @@ ALTER TABLE fee_demands
 - ✅ Complete database integrity enforced
 
 ### Previously Marked "Ready" (❌ WRONG)
+
 - Hard cascade deletes destroyed audit trail
 - Financial records could be permanently deleted
 - System would fail compliance audits

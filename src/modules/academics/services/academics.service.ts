@@ -525,18 +525,26 @@ export class AcademicsService {
 
     const [branch, department, program, semester, academicYear] =
       await Promise.all([
-        this.prisma.branch.findUnique({ where: { id: createSectionDto.branchId } }),
+        this.prisma.branch.findUnique({
+          where: { id: createSectionDto.branchId },
+        }),
         this.prisma.department.findUnique({
           where: { id: createSectionDto.departmentId },
         }),
         createSectionDto.programId
-          ? this.prisma.program.findUnique({ where: { id: createSectionDto.programId } })
+          ? this.prisma.program.findUnique({
+              where: { id: createSectionDto.programId },
+            })
           : Promise.resolve(null),
         createSectionDto.semesterId
-          ? this.prisma.semester.findUnique({ where: { id: createSectionDto.semesterId } })
+          ? this.prisma.semester.findUnique({
+              where: { id: createSectionDto.semesterId },
+            })
           : Promise.resolve(null),
         createSectionDto.academicYearId
-          ? this.prisma.academicYear.findUnique({ where: { id: createSectionDto.academicYearId } })
+          ? this.prisma.academicYear.findUnique({
+              where: { id: createSectionDto.academicYearId },
+            })
           : Promise.resolve(null),
       ]);
 
@@ -559,7 +567,9 @@ export class AcademicsService {
         program.branchId !== createSectionDto.branchId ||
         program.departmentId !== createSectionDto.departmentId
       ) {
-        throw new BadRequestException('Program does not belong to selected branch and department');
+        throw new BadRequestException(
+          'Program does not belong to selected branch and department',
+        );
       }
     }
 
@@ -567,15 +577,29 @@ export class AcademicsService {
       if (semester.companyId !== companyId || !semester.isActive) {
         throw new NotFoundException('Semester not found');
       }
-      if (createSectionDto.programId && semester.programId && semester.programId !== createSectionDto.programId) {
-        throw new BadRequestException('Semester does not belong to selected program');
+      if (
+        createSectionDto.programId &&
+        semester.programId &&
+        semester.programId !== createSectionDto.programId
+      ) {
+        throw new BadRequestException(
+          'Semester does not belong to selected program',
+        );
       }
-      if (createSectionDto.academicYearId && semester.academicYearId !== createSectionDto.academicYearId) {
-        throw new BadRequestException('Semester does not belong to selected academic year');
+      if (
+        createSectionDto.academicYearId &&
+        semester.academicYearId !== createSectionDto.academicYearId
+      ) {
+        throw new BadRequestException(
+          'Semester does not belong to selected academic year',
+        );
       }
     }
 
-    if (academicYear && (academicYear.companyId !== companyId || !academicYear.isActive)) {
+    if (
+      academicYear &&
+      (academicYear.companyId !== companyId || !academicYear.isActive)
+    ) {
       throw new NotFoundException('Academic year not found');
     }
 
@@ -935,7 +959,11 @@ export class AcademicsService {
     return result;
   }
 
-  async createProgram(companyId: string, userId: string, dto: CreateProgramDto) {
+  async createProgram(
+    companyId: string,
+    userId: string,
+    dto: CreateProgramDto,
+  ) {
     const [branch, department, existingCode] = await Promise.all([
       this.prisma.branch.findUnique({ where: { id: dto.branchId } }),
       this.prisma.department.findUnique({ where: { id: dto.departmentId } }),
@@ -952,7 +980,9 @@ export class AcademicsService {
       throw new BadRequestException('Department does not belong to branch');
     }
     if (existingCode) {
-      throw new ConflictException('Program code already exists for this company');
+      throw new ConflictException(
+        'Program code already exists for this company',
+      );
     }
 
     const program = await this.prisma.program.create({
@@ -1002,7 +1032,9 @@ export class AcademicsService {
     userId: string,
     dto: UpdateProgramDto,
   ) {
-    const program = await this.prisma.program.findUnique({ where: { id: programId } });
+    const program = await this.prisma.program.findUnique({
+      where: { id: programId },
+    });
     if (!program || program.companyId !== companyId) {
       throw new NotFoundException('Program not found');
     }
@@ -1012,7 +1044,9 @@ export class AcademicsService {
         where: { companyId, code: dto.code },
       });
       if (existing) {
-        throw new ConflictException('Program code already exists for this company');
+        throw new ConflictException(
+          'Program code already exists for this company',
+        );
       }
     }
 
@@ -1758,18 +1792,26 @@ export class AcademicsService {
       totalCredits += credit;
       weighted += gp * credit;
     }
-    const sgpa = totalCredits > 0 ? Number((weighted / totalCredits).toFixed(2)) : 0;
+    const sgpa =
+      totalCredits > 0 ? Number((weighted / totalCredits).toFixed(2)) : 0;
 
-    const allSemRecords = await (this.prisma as any).studentSemesterGpa.findMany({
+    const allSemRecords = await (
+      this.prisma as any
+    ).studentSemesterGpa.findMany({
       where: { companyId, studentId: dto.studentId },
     });
-    const cumulative = [...allSemRecords.filter((s: any) => s.semesterId !== dto.semesterId), { sgpa }];
+    const cumulative = [
+      ...allSemRecords.filter((s: any) => s.semesterId !== dto.semesterId),
+      { sgpa },
+    ];
     const cgpa =
       cumulative.length > 0
         ? Number(
             (
-              cumulative.reduce((acc: number, item: any) => acc + Number(item.sgpa || 0), 0) /
-              cumulative.length
+              cumulative.reduce(
+                (acc: number, item: any) => acc + Number(item.sgpa || 0),
+                0,
+              ) / cumulative.length
             ).toFixed(2),
           )
         : sgpa;
@@ -1827,7 +1869,10 @@ export class AcademicsService {
     });
   }
 
-  async createElectiveSlotGroup(companyId: string, dto: CreateElectiveSlotGroupDto) {
+  async createElectiveSlotGroup(
+    companyId: string,
+    dto: CreateElectiveSlotGroupDto,
+  ) {
     return (this.prisma as any).electiveSlotGroup.create({
       data: {
         id: uuidv4(),
@@ -1841,7 +1886,11 @@ export class AcademicsService {
     });
   }
 
-  async assignElectiveSubjects(companyId: string, slotGroupId: string, dto: AssignElectiveSubjectsDto) {
+  async assignElectiveSubjects(
+    companyId: string,
+    slotGroupId: string,
+    dto: AssignElectiveSubjectsDto,
+  ) {
     await (this.prisma as any).electiveSlotSubject.deleteMany({
       where: { companyId, slotGroupId },
     });
@@ -1859,7 +1908,11 @@ export class AcademicsService {
     });
   }
 
-  async selectElective(companyId: string, slotGroupId: string, dto: SelectElectiveDto) {
+  async selectElective(
+    companyId: string,
+    slotGroupId: string,
+    dto: SelectElectiveDto,
+  ) {
     const slot = await (this.prisma as any).electiveSlotGroup.findFirst({
       where: { id: slotGroupId, companyId },
     });
@@ -1882,7 +1935,10 @@ export class AcademicsService {
     });
   }
 
-  async createAcademicCalendarEvent(companyId: string, dto: CreateAcademicCalendarEventDto) {
+  async createAcademicCalendarEvent(
+    companyId: string,
+    dto: CreateAcademicCalendarEventDto,
+  ) {
     return (this.prisma as any).academicCalendarEvent.create({
       data: {
         id: uuidv4(),
@@ -1896,7 +1952,10 @@ export class AcademicsService {
     });
   }
 
-  async recordClassCancellation(companyId: string, dto: CreateClassCancellationDto) {
+  async recordClassCancellation(
+    companyId: string,
+    dto: CreateClassCancellationDto,
+  ) {
     return (this.prisma as any).classCancellation.create({
       data: {
         id: uuidv4(),
@@ -1906,7 +1965,9 @@ export class AcademicsService {
         facultyMasterId: dto.facultyMasterId ?? null,
         cancelledDate: new Date(dto.cancelledDate),
         reason: dto.reason,
-        makeupSessionDate: dto.makeupSessionDate ? new Date(dto.makeupSessionDate) : null,
+        makeupSessionDate: dto.makeupSessionDate
+          ? new Date(dto.makeupSessionDate)
+          : null,
         makeupAttendanceSessionId: dto.makeupAttendanceSessionId ?? null,
         status: dto.makeupSessionDate ? 'MAKEUP_SCHEDULED' : 'CANCELLED',
       },
@@ -1925,7 +1986,10 @@ export class AcademicsService {
     });
   }
 
-  async upsertBatchProgressionRule(companyId: string, dto: UpsertBatchProgressionRuleDto) {
+  async upsertBatchProgressionRule(
+    companyId: string,
+    dto: UpsertBatchProgressionRuleDto,
+  ) {
     const existing = await (this.prisma as any).batchProgressionRule.findFirst({
       where: {
         companyId,
@@ -1946,7 +2010,9 @@ export class AcademicsService {
   }
 
   async evaluateProgression(companyId: string, dto: EvaluateProgressionDto) {
-    const student = await this.prisma.studentProfile.findUnique({ where: { id: dto.studentId } });
+    const student = await this.prisma.studentProfile.findUnique({
+      where: { id: dto.studentId },
+    });
     if (!student || student.companyId !== companyId) {
       throw new NotFoundException('Student not found');
     }
@@ -1954,17 +2020,28 @@ export class AcademicsService {
       where: {
         companyId,
         OR: [
-          { departmentId: student.departmentId || undefined, studyYear: student.studyYear },
+          {
+            departmentId: student.departmentId || undefined,
+            studyYear: student.studyYear,
+          },
           { branchId: student.branchId, studyYear: student.studyYear },
         ],
       },
       orderBy: { createdAt: 'desc' },
     });
     const backlogCount = await (this.prisma as any).studentBacklog.count({
-      where: { companyId, studentId: dto.studentId, status: { in: ['FAILED', 'RE_EXAM_SCHEDULED'] } },
+      where: {
+        companyId,
+        studentId: dto.studentId,
+        status: { in: ['FAILED', 'RE_EXAM_SCHEDULED'] },
+      },
     });
     const gpa = await (this.prisma as any).studentSemesterGpa.findFirst({
-      where: { companyId, studentId: dto.studentId, semesterId: dto.semesterId || undefined },
+      where: {
+        companyId,
+        studentId: dto.studentId,
+        semesterId: dto.semesterId || undefined,
+      },
       orderBy: { calculatedAt: 'desc' },
     });
     const allowed = !rule
@@ -1983,7 +2060,12 @@ export class AcademicsService {
 
   async shareSubjectAcrossDepartments(companyId: string, dto: ShareSubjectDto) {
     return (this.prisma as any).subjectDepartmentShare.create({
-      data: { id: uuidv4(), companyId, ...dto, sectionId: dto.sectionId ?? null },
+      data: {
+        id: uuidv4(),
+        companyId,
+        ...dto,
+        sectionId: dto.sectionId ?? null,
+      },
     });
   }
 

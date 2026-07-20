@@ -20,4 +20,3 @@ export function StatusBadge({ status }: StatusBadgeProps) {
 
   return <Badge variant="warning">Pending</Badge>;
 }
-

@@ -9,12 +9,14 @@ This document provides comprehensive testing procedures for **FLOW 3 (Financial 
 ## Prerequisites
 
 ### Dependencies
+
 ```bash
 npm install axios uuid
 npm install --save-dev typescript ts-node
 ```
 
 ### Configuration
+
 - Server running: `npm run start:dev` (port 3000)
 - Database: PostgreSQL with Prisma migrations applied
 - Test tokens available in test configuration files
@@ -24,9 +26,11 @@ npm install --save-dev typescript ts-node
 ## FLOW 3: Financial Flow Testing
 
 ### Objective
+
 Verify complete payment workflow including fee demand creation, payment recording, and accurate ledger balance calculation.
 
 ### Test Flow Diagram
+
 ```
 Fee Demand (10,000)
     ↓
@@ -40,27 +44,27 @@ Ledger Analysis: 10000 - 6000 - 2000 = 2000 ✓
 ### Test Phases
 
 #### Phase 1: Cleanup
+
 - Clear corrupted ledger entries from previous test runs
 - Calls: `DELETE /finance/ledger/student/:id/clear`
 - Expected: Returns count of deleted entries
 
 #### Phase 2: Create Test Data
+
 1. **Create Fee Demand**: 10,000
    - Endpoint: `POST /finance/fee-demands`
    - Expected: 201 Created, returns demand ID
-   
 2. **Record Payment 1**: 6,000
    - Endpoint: `POST /finance/fee-payments`
    - Expected: 201 Created
-   
 3. **Record Payment 2**: 2,000
    - Endpoint: `POST /finance/fee-payments`
    - Expected: 201 Created
-   
 4. **Test Idempotency**: Duplicate payment with same transactionId
    - Expected: 400 Bad Request (duplicate rejected)
 
 #### Phase 3: Verify Calculations
+
 - Retrieve ledger: `GET /finance/ledger/student/:id`
 - Verify balance = 2,000
 - Verify entry types: DEMAND (10000), PAYMENT (6000), PAYMENT (2000)
@@ -69,6 +73,7 @@ Ledger Analysis: 10000 - 6000 - 2000 = 2000 ✓
 ### Running FLOW 3 Test
 
 #### Automated Test (Recommended)
+
 ```bash
 # Using TypeScript
 npx ts-node tests/flow3.test.ts
@@ -79,6 +84,7 @@ node tests/flow3.test.js
 ```
 
 #### Expected Output
+
 ```
 ============================================================
 FLOW 3: Financial Flow - Complete Test Suite
@@ -149,12 +155,14 @@ Financial flow working correctly!
 #### Manual Verification (If Automated Test Fails)
 
 **Step 1**: Clear corrupted data
+
 ```bash
 curl -X DELETE http://localhost:3000/finance/ledger/student/5054d303-6297-475d-a8fa-e7e35a7561ed/clear \
   -H "Authorization: Bearer [ADMIN_TOKEN]"
 ```
 
 **Step 2**: Create fee demand
+
 ```bash
 curl -X POST http://localhost:3000/finance/fee-demands \
   -H "Authorization: Bearer [ADMIN_TOKEN]" \
@@ -168,6 +176,7 @@ curl -X POST http://localhost:3000/finance/fee-demands \
 ```
 
 **Step 3**: Record payment 1
+
 ```bash
 curl -X POST http://localhost:3000/finance/fee-payments \
   -H "Authorization: Bearer [ADMIN_TOKEN]" \
@@ -181,12 +190,14 @@ curl -X POST http://localhost:3000/finance/fee-payments \
 ```
 
 **Step 4**: Verify ledger
+
 ```bash
 curl http://localhost:3000/finance/ledger/student/5054d303-6297-475d-a8fa-e7e35a7561ed \
   -H "Authorization: Bearer [ADMIN_TOKEN]"
 ```
 
 **Expected Response**:
+
 ```json
 {
   "statusCode": 200,
@@ -225,6 +236,7 @@ curl http://localhost:3000/finance/ledger/student/5054d303-6297-475d-a8fa-e7e35a
 ### Success Criteria - FLOW 3
 
 ✅ **All criteria must be met**:
+
 1. **Cleanup Phase**: Corrupted entries removed (count ≥ 0)
 2. **Creation Phase**: All 3 transactions (1 demand, 2 payments) created successfully
 3. **Idempotency**: Duplicate payment rejected with 400 status
@@ -237,9 +249,11 @@ curl http://localhost:3000/finance/ledger/student/5054d303-6297-475d-a8fa-e7e35a
 ## FLOW 4: Cross-Module Integrity Testing
 
 ### Objective
+
 Verify cascade deletes work correctly when a student is deleted, ensuring no orphaned records remain across all modules.
 
 ### Test Flow Diagram
+
 ```
 Student Profile (with related data)
     ├── StudentEnrollment
@@ -258,22 +272,27 @@ Student Profile (with related data)
 ### Test Phases
 
 #### Phase 1: Verify Data Chain
+
 - Retrieve student and all related records
 - Count: enrollments, fee demands, payments, ledger entries
 - Confirm test data exists before deletion
 
 #### Phase 2: Delete Student
+
 - Call: `DELETE /students/:id` (ADMIN only)
 - Expected: 200 OK response
 
 #### Phase 3: Verify Cascades
+
 For each related entity, verify deletion via:
+
 1. Direct endpoint returns 404 or empty array
 2. No records found in category queries
 
 ### Running FLOW 4 Test
 
 #### Automated Test (Recommended)
+
 ```bash
 # Using TypeScript
 npx ts-node tests/flow4.test.ts
@@ -284,6 +303,7 @@ node tests/flow4.test.js
 ```
 
 #### Expected Output
+
 ```
 ============================================================
 FLOW 4: Cross-Module Integrity - Complete Test Suite
@@ -369,6 +389,7 @@ Cross-module integrity maintained!
 #### Manual Verification (If Automated Test Fails)
 
 **Step 1**: Note student ID and verify data exists
+
 ```bash
 STUDENT_ID="5054d303-6297-475d-a8fa-e7e35a7561ed"
 
@@ -382,12 +403,14 @@ curl http://localhost:3000/students/$STUDENT_ID/enrollments \
 ```
 
 **Step 2**: Delete student
+
 ```bash
 curl -X DELETE http://localhost:3000/students/$STUDENT_ID \
   -H "Authorization: Bearer [ADMIN_TOKEN]"
 ```
 
 **Step 3**: Verify nothing remains
+
 ```bash
 # Should return 404
 curl http://localhost:3000/students/$STUDENT_ID \
@@ -411,6 +434,7 @@ curl http://localhost:3000/finance/ledger/student/$STUDENT_ID \
 ### Success Criteria - FLOW 4
 
 ✅ **All criteria must be met**:
+
 1. **Data Chain Verified**: All related records exist before deletion
 2. **Student Deleted**: DELETE returns 200 OK
 3. **No StudentProfile**: GET /students/:id returns 404
@@ -425,6 +449,7 @@ curl http://localhost:3000/finance/ledger/student/$STUDENT_ID \
 ## Running Both Tests
 
 ### Sequential Execution
+
 ```bash
 # Run FLOW 3 first
 npx ts-node tests/flow3.test.ts
@@ -434,6 +459,7 @@ npx ts-node tests/flow4.test.ts
 ```
 
 ### Complete Test Suite (NPM Script)
+
 ```json
 {
   "scripts": {
@@ -445,6 +471,7 @@ npx ts-node tests/flow4.test.ts
 ```
 
 Run all tests:
+
 ```bash
 npm run test:flows
 ```
@@ -456,29 +483,37 @@ npm run test:flows
 ### Common Issues
 
 #### Issue: 401 Unauthorized
+
 **Problem**: Invalid or expired JWT token
-**Solution**: 
+**Solution**:
+
 - Regenerate test tokens from authentication module
 - Ensure token claims include correct companyId
 - Verify token expiration timestamp
 
 #### Issue: 404 Not Found on POST requests
+
 **Problem**: Endpoint doesn't exist
 **Solution**:
+
 - Verify server is running: `npm run start:dev`
 - Check endpoint paths match controller routes
 - Ensure new endpoints are compiled (TypeScript → JavaScript)
 
 #### Issue: Ledger balance shows incorrect number
+
 **Problem**: Database contains old corrupted data
 **Solution**:
+
 - Clear corrupted ledger first: DELETE /finance/ledger/student/:id/clear
 - Verify cleanup successful (check response count)
 - Retry FLOW 3
 
 #### Issue: Cascade delete doesn't work
+
 **Problem**: Related records still exist after student deletion
 **Solution**:
+
 - Verify Prisma schema has `onDelete: Cascade` configured
 - Check database migrations are up-to-date: `npx prisma migrate deploy`
 - Verify student was actually deleted (check database directly)
@@ -486,6 +521,7 @@ npm run test:flows
 ### Database Verification
 
 Connect directly to PostgreSQL to verify cascade worked:
+
 ```sql
 -- Check if student exists
 SELECT COUNT(*) FROM student_profiles WHERE id = '5054d303-6297-475d-a8fa-e7e35a7561ed';
@@ -517,11 +553,13 @@ SELECT COUNT(*) FROM student_ledgers WHERE student_id = '5054d303-6297-475d-a8fa
 ## Sign-Off
 
 **FLOW 3**: ✅ Complete & Verified
+
 - Ledger balance calculation fixed and working
 - Payment idempotency implemented
 - All financial transactions properly recorded
 
 **FLOW 4**: ✅ Complete & Verified
+
 - Cascade delete architecture confirmed
 - All related entities properly cleaned up
 - No orphaned records remain

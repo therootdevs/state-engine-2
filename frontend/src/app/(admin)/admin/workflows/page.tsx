@@ -8,7 +8,10 @@ import { ToastManager } from '@/components/Alert';
 import { Button } from '@/components/Button';
 import { Card, CardBody, CardHeader } from '@/components/Card';
 import { Input, Select } from '@/components/Input';
-import { CreateWorkflowForm, WorkflowDefinitionForm } from '@/features/workflows/components/WorkflowForms';
+import {
+  CreateWorkflowForm,
+  WorkflowDefinitionForm,
+} from '@/features/workflows/components/WorkflowForms';
 import { WorkflowDetailsDialog } from '@/features/workflows/components/WorkflowDetailsDialog';
 import { WorkflowReviewDialog } from '@/features/workflows/components/WorkflowReviewDialog';
 import { WorkflowErrorState } from '@/features/workflows/components/WorkflowStates';
@@ -27,7 +30,10 @@ import {
   workflowKeys,
 } from '@/features/workflows/hooks';
 import { WorkflowInstance } from '@/features/workflows/types';
-import { getErrorMessage, matchesWorkflowQuery } from '@/features/workflows/utils';
+import {
+  getErrorMessage,
+  matchesWorkflowQuery,
+} from '@/features/workflows/utils';
 
 type RoleFilter = 'ALL' | 'ADMIN' | 'HOD' | 'FACULTY' | 'FINANCE';
 
@@ -43,10 +49,18 @@ export default function AdminWorkflowsPage() {
   const queryClient = useQueryClient();
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('ALL');
   const [query, setQuery] = useState('');
-  const [reviewWorkflow, setReviewWorkflow] = useState<WorkflowInstance | null>(null);
+  const [reviewWorkflow, setReviewWorkflow] = useState<WorkflowInstance | null>(
+    null,
+  );
   const [detailsWorkflowId, setDetailsWorkflowId] = useState('');
-  const [entityForm, setEntityForm] = useState({ entityType: '', entityId: '' });
-  const [entitySearch, setEntitySearch] = useState({ entityType: '', entityId: '' });
+  const [entityForm, setEntityForm] = useState({
+    entityType: '',
+    entityId: '',
+  });
+  const [entitySearch, setEntitySearch] = useState({
+    entityType: '',
+    entityId: '',
+  });
 
   const {
     statsQuery,
@@ -70,7 +84,10 @@ export default function AdminWorkflowsPage() {
   } = useWorkflowMutations();
 
   const activeRows = useMemo(() => activeQuery.data || [], [activeQuery.data]);
-  const pendingRows = useMemo(() => pendingQuery.data || [], [pendingQuery.data]);
+  const pendingRows = useMemo(
+    () => pendingQuery.data || [],
+    [pendingQuery.data],
+  );
   const inboxRows = useMemo(() => inboxQuery.data || [], [inboxQuery.data]);
   const definitionRows = useMemo(
     () => definitionsQuery.data || [],
@@ -86,11 +103,13 @@ export default function AdminWorkflowsPage() {
   );
 
   const filteredPendingRows = useMemo(
-    () => pendingRows.filter((workflow) => matchesWorkflowQuery(workflow, query)),
+    () =>
+      pendingRows.filter((workflow) => matchesWorkflowQuery(workflow, query)),
     [pendingRows, query],
   );
   const filteredActiveRows = useMemo(
-    () => activeRows.filter((workflow) => matchesWorkflowQuery(workflow, query)),
+    () =>
+      activeRows.filter((workflow) => matchesWorkflowQuery(workflow, query)),
     [activeRows, query],
   );
 
@@ -178,7 +197,13 @@ export default function AdminWorkflowsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="secondary" className="gap-2" onClick={refreshAll} isLoading={loading}>
+          <Button
+            type="button"
+            variant="secondary"
+            className="gap-2"
+            onClick={refreshAll}
+            isLoading={loading}
+          >
             <RefreshCw className="h-4 w-4" />
             Refresh
           </Button>
@@ -201,7 +226,10 @@ export default function AdminWorkflowsPage() {
 
       {loadError ? (
         <WorkflowErrorState
-          message={getErrorMessage(loadError, 'Please try refreshing the page.')}
+          message={getErrorMessage(
+            loadError,
+            'Please try refreshing the page.',
+          )}
           onRetry={refreshAll}
         />
       ) : null}
@@ -217,7 +245,9 @@ export default function AdminWorkflowsPage() {
               label="Role Filter"
               options={roleOptions}
               value={roleFilter}
-              onChange={(event) => setRoleFilter(event.target.value as RoleFilter)}
+              onChange={(event) =>
+                setRoleFilter(event.target.value as RoleFilter)
+              }
             />
             <Input
               label="Search"
@@ -349,7 +379,10 @@ export default function AdminWorkflowsPage() {
                   ToastManager.notify({
                     type: 'error',
                     title: 'Recovery failed',
-                    message: getErrorMessage(error, 'Unable to recover workflow.'),
+                    message: getErrorMessage(
+                      error,
+                      'Unable to recover workflow.',
+                    ),
                   });
                 }
               }}
@@ -389,7 +422,10 @@ export default function AdminWorkflowsPage() {
               label="Entity ID"
               value={entityForm.entityId}
               onChange={(event) =>
-                setEntityForm((prev) => ({ ...prev, entityId: event.target.value }))
+                setEntityForm((prev) => ({
+                  ...prev,
+                  entityId: event.target.value,
+                }))
               }
               required
             />
@@ -426,4 +462,3 @@ export default function AdminWorkflowsPage() {
     </div>
   );
 }
-

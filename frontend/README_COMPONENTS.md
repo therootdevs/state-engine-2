@@ -7,6 +7,7 @@ A **production-ready**, **type-safe**, and **fully documented** component librar
 ## 📦 What's Included
 
 ### Components (10+ Reusable)
+
 - **Button** - Primary, secondary, danger, ghost variants with loading states
 - **Card** - Containers with header/body/footer sections
 - **Input** - Text inputs with labels, icons, and error states
@@ -20,6 +21,7 @@ A **production-ready**, **type-safe**, and **fully documented** component librar
 - **ProtectedRoute** - Auth wrapper for pages
 
 ### Design System
+
 - ✅ **Color Palette**: Semantic colors (success, danger, warning, info) + neutral palette
 - ✅ **Typography**: Consistent heading, body, and label styles
 - ✅ **Spacing**: 4px-based scale for consistency
@@ -29,6 +31,7 @@ A **production-ready**, **type-safe**, and **fully documented** component librar
 - ✅ **Accessibility**: Semantic HTML, proper labels, ARIA attributes
 
 ### Documentation
+
 - 📄 **COMPONENT_SYSTEM.md** - Comprehensive guide to all components
 - 📄 **DESIGN_TOKENS.md** - Quick reference for colors, spacing, typography
 - 📄 **This README** - Getting started and best practices
@@ -52,26 +55,19 @@ export default function Example() {
 
   return (
     <Card>
-      <CardHeader 
+      <CardHeader
         title="Student Registration"
         action={<Badge variant="info">New</Badge>}
       />
       <form className="space-y-6 p-6">
-        <Input
-          label="Full Name"
-          placeholder="John Doe"
-          required
-        />
+        <Input label="Full Name" placeholder="John Doe" required />
         <Input
           label="Email"
           type="email"
           placeholder="john@example.com"
           required
         />
-        <Button 
-          onClick={() => setSubmitted(true)}
-          isLoading={submitted}
-        >
+        <Button onClick={() => setSubmitted(true)} isLoading={submitted}>
           Register
         </Button>
       </form>
@@ -85,6 +81,7 @@ export default function Example() {
 ## 📚 Component Documentation
 
 ### File Structure
+
 ```
 src/components/
 ├── Button.tsx          (50 lines)  - CTA with 4 variants + loading
@@ -103,11 +100,12 @@ src/components/
 ### Component Breakdown
 
 #### 1. Button
+
 ```tsx
-<Button 
-  variant="primary"        // primary | secondary | danger | ghost
-  size="md"                // sm | md | lg
-  isLoading={false}        // Shows spinner
+<Button
+  variant="primary" // primary | secondary | danger | ghost
+  size="md" // sm | md | lg
+  isLoading={false} // Shows spinner
   disabled={false}
   onClick={handleClick}
 >
@@ -116,16 +114,15 @@ src/components/
 ```
 
 #### 2. Card
+
 ```tsx
 <Card padding="md" hoverable>
-  <CardHeader 
+  <CardHeader
     title="Title"
     subtitle="Subtitle"
     action={<Button variant="ghost">action</Button>}
   />
-  <CardBody>
-    Content goes here
-  </CardBody>
+  <CardBody>Content goes here</CardBody>
   <CardFooter align="between">
     <Button variant="secondary">Cancel</Button>
     <Button>Submit</Button>
@@ -134,6 +131,7 @@ src/components/
 ```
 
 #### 3. Input / Select
+
 ```tsx
 <Input
   label="Email"
@@ -154,6 +152,7 @@ src/components/
 ```
 
 #### 4. Table
+
 ```tsx
 <Table<Student>
   columns={[
@@ -177,6 +176,7 @@ src/components/
 ```
 
 #### 5. Modal
+
 ```tsx
 <Modal
   isOpen={isOpen}
@@ -202,6 +202,7 @@ src/components/
 ```
 
 #### 6. Badge
+
 ```tsx
 <Badge variant="success">Active</Badge>
 <Badge variant="danger">Inactive</Badge>
@@ -210,14 +211,15 @@ src/components/
 ```
 
 #### 7. Skeleton
-```tsx
-{loading ? (
-  <SkeletonCard />
-) : (
-  <Card>{data}</Card>
-)}
 
-{loading && <Skeleton width="200px" height="24px" />}
+```tsx
+{
+  loading ? <SkeletonCard /> : <Card>{data}</Card>;
+}
+
+{
+  loading && <Skeleton width="200px" height="24px" />;
+}
 ```
 
 ---
@@ -225,30 +227,35 @@ src/components/
 ## 🎨 Design Principles
 
 ### 1. Clean & Minimal
+
 - Soft shadows (no harsh contrast)
 - Rounded corners for friendliness
 - Whitespace for clarity
 - Neutral color base with semantic accents
 
 ### 2. Reusable & Composable
+
 - Small, focused components
 - Props for customization
 - Compose into larger features
 - No component duplication
 
 ### 3. Type-Safe
+
 - Full TypeScript support
 - No `any` types
 - Explicit prop interfaces
 - IDE autocompletion throughout
 
 ### 4. Accessible
+
 - Semantic HTML (labels, buttons, forms)
 - ARIA attributes for screen readers
 - Keyboard navigation support
 - Focus states for visibility
 
 ### 5. Responsive by Default
+
 - Mobile-first approach
 - Responsive utilities (sm, md, lg)
 - Touch-friendly touch targets
@@ -259,6 +266,7 @@ src/components/
 ## 🎭 Real-World Examples
 
 ### Example 1: Student Registration Form
+
 ```tsx
 'use client';
 
@@ -282,7 +290,7 @@ export function StudentForm() {
       });
 
       if (!response.ok) throw new Error('Failed to create student');
-      
+
       // Success
       setData({ name: '', email: '', department: '' });
       alert('Student created successfully');
@@ -335,6 +343,7 @@ export function StudentForm() {
 ```
 
 ### Example 2: Dashboard Stats
+
 ```tsx
 import { Card } from '@/components';
 import { Users, DollarSign, TrendingUp } from 'lucide-react';
@@ -386,6 +395,7 @@ function StatsGrid() {
 ```
 
 ### Example 3: Data Table with Actions
+
 ```tsx
 import { Table, Button, Badge, Modal, ConfirmDialog } from '@/components';
 import { useState } from 'react';
@@ -417,8 +427,8 @@ function StudentList() {
             label: 'Actions',
             render: (id) => (
               <div className="flex gap-2">
-                <Button 
-                  variant="ghost" 
+                <Button
+                  variant="ghost"
                   size="sm"
                   onClick={() => {
                     setSelectedId(id);
@@ -470,6 +480,7 @@ function StudentList() {
 ## 🔧 Development Tips
 
 ### Importing Components
+
 ```tsx
 // Individual imports (recommended for tree-shaking)
 import { Button } from '@/components/Button';
@@ -480,6 +491,7 @@ import { Button, Card, CardHeader, Badge, Modal } from '@/components';
 ```
 
 ### TypeScript Best Practices
+
 ```tsx
 // ✅ Always type your data
 interface Student {
@@ -491,19 +503,20 @@ interface Student {
 // ✅ Use the component types
 <Table<Student>
   columns={[
-    { key: 'name', label: 'Name' },  // TypeScript knows 'name' is valid
+    { key: 'name', label: 'Name' }, // TypeScript knows 'name' is valid
   ]}
   data={students}
-/>
+/>;
 
 // ❌ Avoid using 'any'
-const data: any = undefined;  // Bad!
+const data: any = undefined; // Bad!
 
 // ✅ Use union types
 type Status = 'active' | 'pending' | 'inactive';
 ```
 
 ### Tailwind Best Practices
+
 ```tsx
 // ✅ Use utility classes
 <div className="p-6 bg-white rounded-lg shadow-soft">
@@ -519,6 +532,7 @@ type Status = 'active' | 'pending' | 'inactive';
 ```
 
 ### Form Handling Pattern
+
 ```tsx
 const [formData, setFormData] = useState({
   name: '',
@@ -527,10 +541,10 @@ const [formData, setFormData] = useState({
 const [errors, setErrors] = useState<Record<string, string>>({});
 
 const handleChange = (field: string, value: string) => {
-  setFormData(prev => ({ ...prev, [field]: value }));
+  setFormData((prev) => ({ ...prev, [field]: value }));
   // Clear error on change
   if (errors[field]) {
-    setErrors(prev => ({ ...prev, [field]: '' }));
+    setErrors((prev) => ({ ...prev, [field]: '' }));
   }
 };
 
@@ -568,16 +582,19 @@ When building a new page, ensure:
 ## 🚀 Performance Tips
 
 1. **Memoize Component Props**
+
    ```tsx
    const MemoizedCard = React.memo(YourCard);
    ```
 
 2. **Lazy Load Modals & Heavy Components**
+
    ```tsx
    const Modal = dynamic(() => import('@/components/Modal'));
    ```
 
 3. **Use useCallback for Event Handlers**
+
    ```tsx
    const handleSort = useCallback((key) => {
      setSortBy(key);
@@ -592,16 +609,19 @@ When building a new page, ensure:
 ## 🐛 Debugging Tips
 
 ### Component Not Rendering?
+
 - Check TypeScript errors (`npm run type-check`)
 - Verify conditional rendering logic
 - Check if parent component re-rendered
 
 ### Styling Not Applied?
+
 - Verify class name syntax (no typos)
 - Check if Tailwind classes are in config
 - Use `className` not `class` in JSX
 
 ### Form Not Submitting?
+
 - Verify button `type="submit"` for form submission
 - Check event.preventDefault() in handler
 - Verify form has name attribute on inputs

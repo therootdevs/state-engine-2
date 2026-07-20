@@ -340,55 +340,57 @@ export default function AdmissionsWorkflowPage() {
                               {app.documents?.length || 0} documents
                             </div>
 
-                            {(app.documents || []).map((doc: AdmissionDocument) => (
-                              <div
-                                key={doc.id}
-                                className="border border-neutral-200 rounded p-2"
-                              >
-                                <p className="text-xs font-medium text-neutral-800">
-                                  {doc.documentType}
-                                </p>
-                                <p className="text-xs text-neutral-600">
-                                  {doc.verificationStatus}
-                                </p>
-                                {doc.documentUrl ? (
-                                  <a
-                                    href={doc.documentUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="text-xs text-blue-600 underline"
-                                  >
-                                    View file
-                                  </a>
-                                ) : null}
-                                {doc.verificationRemark ? (
-                                  <p className="text-xs text-neutral-500 mt-1">
-                                    Remark: {doc.verificationRemark}
+                            {(app.documents || []).map(
+                              (doc: AdmissionDocument) => (
+                                <div
+                                  key={doc.id}
+                                  className="border border-neutral-200 rounded p-2"
+                                >
+                                  <p className="text-xs font-medium text-neutral-800">
+                                    {doc.documentType}
                                   </p>
-                                ) : null}
-                                {doc.verificationStatus === 'PENDING' && (
-                                  <div className="flex gap-1 mt-1">
-                                    <Button
-                                      size="sm"
-                                      variant="secondary"
-                                      onClick={() =>
-                                        verifyDocument(doc.id, 'REJECTED')
-                                      }
+                                  <p className="text-xs text-neutral-600">
+                                    {doc.verificationStatus}
+                                  </p>
+                                  {doc.documentUrl ? (
+                                    <a
+                                      href={doc.documentUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="text-xs text-blue-600 underline"
                                     >
-                                      Reject
-                                    </Button>
-                                    <Button
-                                      size="sm"
-                                      onClick={() =>
-                                        verifyDocument(doc.id, 'VERIFIED')
-                                      }
-                                    >
-                                      Verify
-                                    </Button>
-                                  </div>
-                                )}
-                              </div>
-                            ))}
+                                      View file
+                                    </a>
+                                  ) : null}
+                                  {doc.verificationRemark ? (
+                                    <p className="text-xs text-neutral-500 mt-1">
+                                      Remark: {doc.verificationRemark}
+                                    </p>
+                                  ) : null}
+                                  {doc.verificationStatus === 'PENDING' && (
+                                    <div className="flex gap-1 mt-1">
+                                      <Button
+                                        size="sm"
+                                        variant="secondary"
+                                        onClick={() =>
+                                          verifyDocument(doc.id, 'REJECTED')
+                                        }
+                                      >
+                                        Reject
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        onClick={() =>
+                                          verifyDocument(doc.id, 'VERIFIED')
+                                        }
+                                      >
+                                        Verify
+                                      </Button>
+                                    </div>
+                                  )}
+                                </div>
+                              ),
+                            )}
 
                             <div className="border border-dashed border-neutral-300 rounded p-2">
                               <Select
@@ -439,14 +441,19 @@ export default function AdmissionsWorkflowPage() {
                                 }
                               />
                               <div className="mt-2 space-y-2">
-                                <Button size="sm" onClick={() => addDocument(app.id)}>
+                                <Button
+                                  size="sm"
+                                  onClick={() => addDocument(app.id)}
+                                >
                                   Add URL Document
                                 </Button>
                                 <FileUploadField
                                   label="Upload File"
                                   accept=".pdf,.jpg,.jpeg,.png"
                                   helperText="Upload PDF or image. File is stored under the ERP uploads path."
-                                  onUpload={(file) => uploadDocumentFile(app.id, file)}
+                                  onUpload={(file) =>
+                                    uploadDocumentFile(app.id, file)
+                                  }
                                 />
                               </div>
                             </div>
@@ -461,16 +468,26 @@ export default function AdmissionsWorkflowPage() {
                                 </p>
                               ) : (
                                 <div className="space-y-1">
-                                  {(app.timeline || []).map((entry: AdmissionTimeline) => (
-                                    <div key={entry.id} className="text-xs text-neutral-600">
-                                      <span className="font-medium text-neutral-800">
-                                        {entry.fromStatus || 'INITIAL'} {'->'} {entry.toStatus}
-                                      </span>
-                                      {entry.remarks ? ` | ${entry.remarks}` : ''}
-                                      {' | '}
-                                      {new Date(entry.createdAt).toLocaleString()}
-                                    </div>
-                                  ))}
+                                  {(app.timeline || []).map(
+                                    (entry: AdmissionTimeline) => (
+                                      <div
+                                        key={entry.id}
+                                        className="text-xs text-neutral-600"
+                                      >
+                                        <span className="font-medium text-neutral-800">
+                                          {entry.fromStatus || 'INITIAL'} {'->'}{' '}
+                                          {entry.toStatus}
+                                        </span>
+                                        {entry.remarks
+                                          ? ` | ${entry.remarks}`
+                                          : ''}
+                                        {' | '}
+                                        {new Date(
+                                          entry.createdAt,
+                                        ).toLocaleString()}
+                                      </div>
+                                    ),
+                                  )}
                                 </div>
                               )}
                             </div>

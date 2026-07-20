@@ -32,7 +32,8 @@ export default function AdminStudentsPage() {
   const { data, loading, error } = useApi<StudentListResponse | StudentRow[]>(
     '/students?take=25&skip=0',
     {
-      staleTimeMs: 10000, refetchIntervalMs: 15000,
+      staleTimeMs: 10000,
+      refetchIntervalMs: 15000,
     },
   );
 
@@ -149,4 +150,3 @@ export default function AdminStudentsPage() {
     </div>
   );
 }
-

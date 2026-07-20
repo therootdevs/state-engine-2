@@ -890,39 +890,39 @@ async function main() {
   }
 
   await prisma.scholarshipPortal.createMany({
-  data: [
-    {
-      name: 'MahaDBT',
-      state: 'Maharashtra',
-      portalUrl: 'https://mahadbt.maharashtra.gov.in',
-      portalType: 'STATE',
-    },
-    {
-      name: 'National Scholarship Portal',
-      portalUrl: 'https://scholarships.gov.in',
-      portalType: 'CENTRAL',
-    },
-    {
-      name: 'Odisha State Scholarship Portal',
-      state: 'Odisha',
-      portalUrl: 'https://scholarship.odisha.gov.in',
-      portalType: 'STATE',
-    },
-    {
-      name: 'SSP Karnataka',
-      state: 'Karnataka',
-      portalUrl: 'https://ssp.postmatric.karnataka.gov.in',
-      portalType: 'STATE',
-    },
-    {
-      name: 'ePASS Telangana',
-      state: 'Telangana',
-      portalUrl: 'https://telanganaepass.cgg.gov.in',
-      portalType: 'STATE',
-    },
-  ],
-  skipDuplicates: true,
-});
+    data: [
+      {
+        name: 'MahaDBT',
+        state: 'Maharashtra',
+        portalUrl: 'https://mahadbt.maharashtra.gov.in',
+        portalType: 'STATE',
+      },
+      {
+        name: 'National Scholarship Portal',
+        portalUrl: 'https://scholarships.gov.in',
+        portalType: 'CENTRAL',
+      },
+      {
+        name: 'Odisha State Scholarship Portal',
+        state: 'Odisha',
+        portalUrl: 'https://scholarship.odisha.gov.in',
+        portalType: 'STATE',
+      },
+      {
+        name: 'SSP Karnataka',
+        state: 'Karnataka',
+        portalUrl: 'https://ssp.postmatric.karnataka.gov.in',
+        portalType: 'STATE',
+      },
+      {
+        name: 'ePASS Telangana',
+        state: 'Telangana',
+        portalUrl: 'https://telanganaepass.cgg.gov.in',
+        portalType: 'STATE',
+      },
+    ],
+    skipDuplicates: true,
+  });
 
   console.log('🎉 Seeding completed successfully!');
 }

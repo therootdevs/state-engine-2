@@ -20,10 +20,7 @@ import {
   RejectWorkflowDto,
   UpsertWorkflowDefinitionDto,
 } from '@/modules/workflows/dtos/workflows.dto';
-import {
-  WorkflowEngine,
-  WorkflowType,
-} from '@/workflows/workflow.engine';
+import { WorkflowEngine, WorkflowType } from '@/workflows/workflow.engine';
 
 @Controller('workflows')
 @UseGuards(JwtAuthGuard, RolesGuard)

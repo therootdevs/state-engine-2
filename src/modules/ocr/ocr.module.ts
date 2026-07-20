@@ -7,15 +7,7 @@ import { FraudDetectionService } from './fraud-detection.service';
 
 @Module({
   controllers: [OcrController],
-  providers: [
-    OcrService,
-    PrismaService,
-    QrCodeService,
-    FraudDetectionService,
-  ],
-  exports: [
-    OcrService,
-    QrCodeService,
-  ],
+  providers: [OcrService, PrismaService, QrCodeService, FraudDetectionService],
+  exports: [OcrService, QrCodeService],
 })
 export class OcrModule {}

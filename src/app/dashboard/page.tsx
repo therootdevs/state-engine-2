@@ -77,7 +77,8 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
-  const [dashboardState, setDashboardState] = useState<DashboardState>(EMPTY_STATE);
+  const [dashboardState, setDashboardState] =
+    useState<DashboardState>(EMPTY_STATE);
 
   useEffect(() => {
     if (!isAuthenticated()) {
@@ -94,34 +95,41 @@ export default function DashboardPage() {
       setLoading(true);
       setError('');
 
-      const [studentRes, inactiveStudentRes, feeRes, attendanceRes] = await Promise.all([
-        api.get('/students', {
-          params: {
-            take: 1000,
-          },
-        }),
-        api.get('/students/inactive', {
-          params: {
-            take: 1000,
-          },
-        }),
-        api.get('/finance/fee-demands', {
-          params: {
-            take: 1000,
-          },
-        }),
-        api.get('/attendance', {
-          params: {
-            take: 20,
-          },
-        }),
-      ]);
+      const [studentRes, inactiveStudentRes, feeRes, attendanceRes] =
+        await Promise.all([
+          api.get('/students', {
+            params: {
+              take: 1000,
+            },
+          }),
+          api.get('/students/inactive', {
+            params: {
+              take: 1000,
+            },
+          }),
+          api.get('/finance/fee-demands', {
+            params: {
+              take: 1000,
+            },
+          }),
+          api.get('/attendance', {
+            params: {
+              take: 20,
+            },
+          }),
+        ]);
 
       setDashboardState({
-        activeStudents: extractArrayPayload<StudentRecord>(studentRes.data?.data),
-        inactiveStudents: extractArrayPayload<StudentRecord>(inactiveStudentRes.data?.data),
+        activeStudents: extractArrayPayload<StudentRecord>(
+          studentRes.data?.data,
+        ),
+        inactiveStudents: extractArrayPayload<StudentRecord>(
+          inactiveStudentRes.data?.data,
+        ),
         feeDemands: extractArrayPayload<FeeDemandRecord>(feeRes.data?.data),
-        attendanceSessions: extractArrayPayload<AttendanceSessionRecord>(attendanceRes.data?.data),
+        attendanceSessions: extractArrayPayload<AttendanceSessionRecord>(
+          attendanceRes.data?.data,
+        ),
       });
     } catch (err: any) {
       const statusCode = err?.response?.status;
@@ -133,7 +141,11 @@ export default function DashboardPage() {
       }
 
       const message = err?.response?.data?.message;
-      setError(Array.isArray(message) ? message.join(', ') : message || 'Unable to load dashboard');
+      setError(
+        Array.isArray(message)
+          ? message.join(', ')
+          : message || 'Unable to load dashboard',
+      );
     } finally {
       setLoading(false);
     }
@@ -148,13 +160,17 @@ export default function DashboardPage() {
   }
 
   const totalStudents =
-    dashboardState.activeStudents.length + dashboardState.inactiveStudents.length;
+    dashboardState.activeStudents.length +
+    dashboardState.inactiveStudents.length;
   const activeStudents = dashboardState.activeStudents.filter(
     (student) => student.isActive !== false,
   ).length;
   const inactiveStudents = dashboardState.inactiveStudents.length;
   const pendingFeeItems = dashboardState.feeDemands.filter(
-    (fee) => fee.status === 'PENDING' || fee.status === 'PARTIAL' || fee.status === 'OVERDUE',
+    (fee) =>
+      fee.status === 'PENDING' ||
+      fee.status === 'PARTIAL' ||
+      fee.status === 'OVERDUE',
   );
   const pendingFees = pendingFeeItems.reduce(
     (accumulator, fee) => accumulator + (fee.amount || 0),
@@ -166,10 +182,12 @@ export default function DashboardPage() {
   const pendingFeeStudents = new Set(
     pendingFeeItems.map((fee) => fee.studentId).filter(Boolean),
   ).size;
-  const incompleteAttendanceSessions = dashboardState.attendanceSessions.filter((session) => {
-    const markedCount = session.records?.length || 0;
-    return markedCount < (session.totalStudents || 0);
-  });
+  const incompleteAttendanceSessions = dashboardState.attendanceSessions.filter(
+    (session) => {
+      const markedCount = session.records?.length || 0;
+      return markedCount < (session.totalStudents || 0);
+    },
+  );
   const recentActions = [
     ...dashboardState.activeStudents.map((student) => ({
       id: `student-${student.id}`,
@@ -199,9 +217,7 @@ export default function DashboardPage() {
 
   const actionItems = [
     ...(pendingFeeStudents > 0
-      ? [
-          `${pendingFeeStudents} student(s) have pending or overdue fees.`,
-        ]
+      ? [`${pendingFeeStudents} student(s) have pending or overdue fees.`]
       : []),
     ...(incompleteAttendanceSessions.length > 0
       ? [
@@ -318,7 +334,8 @@ export default function DashboardPage() {
             </ul>
           ) : (
             <p className="dashboard-placeholder">
-              No recent actions yet. As records are created, they will appear here.
+              No recent actions yet. As records are created, they will appear
+              here.
             </p>
           )}
         </section>
@@ -359,7 +376,8 @@ function ActionPanel({ items }: { items: string[] }) {
         </ul>
       ) : (
         <p className="dashboard-stat-note">
-          No urgent actions right now. Use a quick action below to keep work moving.
+          No urgent actions right now. Use a quick action below to keep work
+          moving.
         </p>
       )}
     </article>

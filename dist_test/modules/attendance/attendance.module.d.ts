@@ -1,2 +1,1 @@
-export declare class AttendanceModule {
-}
+export declare class AttendanceModule {}

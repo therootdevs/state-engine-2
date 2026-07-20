@@ -92,7 +92,11 @@ export function RoleSidebar({ experience }: RoleSidebarProps) {
     if (item.href === '/admin/platform' && !isSuperAdmin) {
       return false;
     }
-    return canAccessMenuItemByCapability(item.href, normalizedRole, capabilities);
+    return canAccessMenuItemByCapability(
+      item.href,
+      normalizedRole,
+      capabilities,
+    );
   });
 
   return (
@@ -191,7 +195,11 @@ export function MobileRoleNav({ experience }: MobileRoleNavProps) {
       if (item.href === '/admin/platform' && !isSuperAdmin) {
         return false;
       }
-      return canAccessMenuItemByCapability(item.href, normalizedRole, capabilities);
+      return canAccessMenuItemByCapability(
+        item.href,
+        normalizedRole,
+        capabilities,
+      );
     })
     .slice(0, maxItems);
 

@@ -16,6 +16,7 @@ curl -X POST http://localhost:3000/auth/login \
 ```
 
 **Response:**
+
 ```json
 {
   "accessToken": "eyJhbGc...",
@@ -38,6 +39,7 @@ curl -X GET http://localhost:3000/students/profile/student-123 \
 ```
 
 **Expected Response Structure:**
+
 ```json
 {
   "id": "student-123",
@@ -65,6 +67,7 @@ curl -X GET http://localhost:3000/students/profile/student-123 \
 ```
 
 **Validation Checklist:**
+
 - ✓ Attendance data aggregated from attendance module
 - ✓ Fee data aggregated from finance module
 - ✓ Academic data aggregated from academics module
@@ -96,6 +99,7 @@ curl -X GET "http://localhost:3000/attendance/marking?sectionId=sec-001&date=202
 ```
 
 **Expected Response:**
+
 ```json
 {
   "section": {
@@ -147,6 +151,7 @@ curl -X POST http://localhost:3000/attendance/mark \
 ```
 
 **Expected Response:**
+
 ```json
 {
   "sessionId": "session-001",
@@ -157,6 +162,7 @@ curl -X POST http://localhost:3000/attendance/mark \
 ```
 
 **Validation Checklist:**
+
 - ✓ All 3 students marked successfully
 - ✓ Session ID created automatically
 - ✓ Total students count matches
@@ -180,6 +186,7 @@ curl -X GET "http://localhost:3000/attendance/heatmap?sectionId=sec-001&month=20
 ```
 
 **Expected Response Structure:**
+
 ```json
 {
   "section": { "id": "sec-001", "name": "CS-A" },
@@ -216,6 +223,7 @@ curl -X GET "http://localhost:3000/attendance/heatmap?sectionId=sec-001&month=20
 ```
 
 **Validation Checklist:**
+
 - ✓ Color coding correct (green=≥75%, orange=60-75%, red=<60%)
 - ✓ Daily status array contains exactly 26 days of April
 - ✓ Student records show daily attendance (P/A/L/E/-)
@@ -240,6 +248,7 @@ curl -X GET "http://localhost:3000/finance/defaulters" \
 ```
 
 **Expected Response:**
+
 ```json
 {
   "defaulters": [
@@ -266,6 +275,7 @@ curl -X GET "http://localhost:3000/finance/defaulters" \
 ```
 
 **Validation Checklist:**
+
 - ✓ Categorization correct (CRITICAL=>30d, WARNING=1-30d, DUE=≥0d)
 - ✓ Statistics match defaulter count
 - ✓ Days overdue calculated correctly
@@ -303,6 +313,7 @@ curl -X GET "http://localhost:3000/finance/ledger?studentId=student-123&startDat
 ```
 
 **Expected Response:**
+
 ```json
 {
   "studentId": "student-123",
@@ -339,6 +350,7 @@ curl -X GET "http://localhost:3000/finance/ledger?studentId=student-123&startDat
 ```
 
 **Validation Checklist:**
+
 - ✓ Ledger entries in date order (DESC)
 - ✓ Running balance correct (debit+previous=new balance)
 - ✓ Type classification correct (PAYMENT/FEE_DEMAND)
@@ -361,6 +373,7 @@ curl -X POST http://localhost:3000/finance/ledger/payment \
 ```
 
 **Response:**
+
 ```json
 {
   "paymentId": "pay-001",
@@ -395,6 +408,7 @@ curl -X GET "http://localhost:3000/finance/ledger/pay-001/audit-trail" \
 ```
 
 **Expected Response:**
+
 ```json
 {
   "transactionId": "pay-001",
@@ -416,6 +430,7 @@ curl -X GET "http://localhost:3000/finance/ledger/pay-001/audit-trail" \
 ```
 
 **Validation Checklist:**
+
 - ✓ Audit trail captures who and when
 - ✓ oldValues/newValues track changes
 - ✓ Payment is immutable (no changes)
@@ -439,6 +454,7 @@ curl -X GET "http://localhost:3000/students/enhanced/list?search=john&department
 ```
 
 **Validation Checklist:**
+
 - ✓ Search term matches firstName OR lastName OR email OR registrationNo
 - ✓ Pagination works (skip/take)
 - ✓ Department filter applied
@@ -507,6 +523,7 @@ curl -X GET http://localhost:3000/finance/defaulters \
 ### Monitor Response Times
 
 For each endpoint, measure:
+
 - Time to first byte (TTFB)
 - Total response time
 - Expected: < 200ms for simple queries, < 500ms for aggregations
@@ -526,6 +543,7 @@ done
 ## Testing Checklist
 
 ### Functional Tests
+
 - [ ] Student Profile aggregates data from 3+ modules
 - [ ] Attendance marking supports bulk operations (10+ students)
 - [ ] Heatmap calculates percentages correctly
@@ -535,18 +553,21 @@ done
 - [ ] Pagination works correctly
 
 ### Data Integrity Tests
+
 - [ ] No data loss during transactions
 - [ ] Running balance never becomes negative
 - [ ] Audit trail tracks all changes
 - [ ] Attendance percentages add up correctly
 
 ### Security Tests
+
 - [ ] JWT authentication required for all endpoints
 - [ ] Role-based access control enforced
 - [ ] Company isolation maintained
 - [ ] User cannot access other company data
 
 ### Performance Tests
+
 - [ ] Single student profile: < 200ms
 - [ ] Heatmap with 30+ students: < 500ms
 - [ ] Ledger with 100+ transactions: < 300ms
@@ -557,21 +578,27 @@ done
 ## Common Issues & Troubleshooting
 
 ### Issue: "Cannot find module" error
+
 **Solution**: Ensure backend is built with `npm run build`
 
 ### Issue: Connection refused on port 3000
+
 **Solution**: Start server with `npm start`
 
 ### Issue: 401 Unauthorized
+
 **Solution**: Add Authorization header with valid JWT token
 
 ### Issue: 403 Forbidden
+
 **Solution**: Verify user has required role for endpoint
 
 ### Issue: 404 Not Found
+
 **Solution**: Verify student ID/section ID exists in database
 
 ### Issue: Slow response times
+
 **Solution**: Check database connection and indexes (see BACKEND_API_SUMMARY.md)
 
 ---
@@ -579,6 +606,7 @@ done
 ## Next Steps
 
 After manual testing:
+
 1. Run automated tests: `npm run test:integration`
 2. Check code coverage: `npm run test:cov`
 3. Performance profiling: Monitor response times

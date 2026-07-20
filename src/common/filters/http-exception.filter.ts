@@ -45,7 +45,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
         statusCode: status,
         code:
           exception instanceof HttpException
-            ? (exception.name || 'HttpException')
+            ? exception.name || 'HttpException'
             : 'InternalServerError',
         message,
         details,

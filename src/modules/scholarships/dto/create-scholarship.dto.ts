@@ -9,7 +9,6 @@ import {
 import { StudentCategory } from '@prisma/client';
 
 export class CreateScholarshipDto {
-
   @IsString()
   name: string;
 

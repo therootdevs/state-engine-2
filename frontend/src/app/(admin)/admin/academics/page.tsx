@@ -53,9 +53,10 @@ export default function AdminAcademicsPage() {
     '/academics/sections?take=30&skip=0',
     options,
   );
-  const { data: curriculumsData } = useApi<
-    Paged<Curriculum> | Curriculum[]
-  >('/academics/curriculums?take=30&skip=0', options);
+  const { data: curriculumsData } = useApi<Paged<Curriculum> | Curriculum[]>(
+    '/academics/curriculums?take=30&skip=0',
+    options,
+  );
 
   const subjects = extractRows<SubjectRow>(subjectsData);
   const sections = extractRows<SectionRow>(sectionsData);
@@ -100,7 +101,7 @@ export default function AdminAcademicsPage() {
           value={
             loading
               ? '...'
-                : extractTotal<Curriculum>(curriculumsData, curriculums)
+              : extractTotal<Curriculum>(curriculumsData, curriculums)
           }
           subtitle={`Program structures • ${curriculumItemsCount} items`}
           icon={Shapes}
@@ -165,4 +166,3 @@ export default function AdminAcademicsPage() {
     </div>
   );
 }
-

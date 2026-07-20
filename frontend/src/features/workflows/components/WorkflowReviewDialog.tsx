@@ -39,7 +39,12 @@ export function WorkflowReviewDialog({
       size="lg"
       footer={
         <>
-          <Button type="button" variant="secondary" disabled={isLoading} onClick={onClose}>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={isLoading}
+            onClick={onClose}
+          >
             Cancel
           </Button>
           <Button
@@ -60,7 +65,10 @@ export function WorkflowReviewDialog({
         <div className="space-y-5">
           <div className="grid gap-4 text-sm sm:grid-cols-2">
             <Info label="Workflow" value={workflow.type} />
-            <Info label="Entity" value={`${workflow.entityType}: ${workflow.entityId}`} />
+            <Info
+              label="Entity"
+              value={`${workflow.entityType}: ${workflow.entityId}`}
+            />
             <Info label="Created" value={formatDateTime(workflow.createdAt)} />
             <div>
               <p className="text-neutral-500">Status</p>
@@ -90,4 +98,3 @@ function Info({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-

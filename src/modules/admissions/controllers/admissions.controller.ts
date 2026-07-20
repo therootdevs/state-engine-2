@@ -129,7 +129,9 @@ export class AdmissionsController {
 
   @Post('applications/:id/documents/upload')
   @Roles('ADMIN', 'HOD')
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }),
+  )
   @HttpCode(HttpStatus.CREATED)
   async uploadAdmissionDocument(
     @Param('id') applicationId: string,
@@ -372,7 +374,11 @@ export class AdmissionsController {
     @GetCompanyId() companyId: string,
     @Body() dto: GenerateOfferLetterDto,
   ) {
-    return this.admissionsService.generateOfferLetter(applicationId, companyId, dto);
+    return this.admissionsService.generateOfferLetter(
+      applicationId,
+      companyId,
+      dto,
+    );
   }
 
   @Post('applications/:id/payments')
@@ -382,7 +388,11 @@ export class AdmissionsController {
     @GetCompanyId() companyId: string,
     @Body() dto: RecordAdmissionPaymentDto,
   ) {
-    return this.admissionsService.recordAdmissionPayment(applicationId, companyId, dto);
+    return this.admissionsService.recordAdmissionPayment(
+      applicationId,
+      companyId,
+      dto,
+    );
   }
 
   @Post('applications/:id/withdraw')
@@ -408,7 +418,11 @@ export class AdmissionsController {
     @GetUserId() userId: string,
     @Body() dto: BulkImportAdmissionApplicationsDto,
   ) {
-    return this.admissionsService.bulkImportApplications(companyId, userId, dto);
+    return this.admissionsService.bulkImportApplications(
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   @Get('dashboard/funnel')

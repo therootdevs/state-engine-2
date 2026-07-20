@@ -35,11 +35,14 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     companyId = companyRes.data.id;
 
     // Step 3: Create branch
-    const branchRes = await api.post(`/academics/companies/${companyId}/branches`, {
-      name: 'FLOW4 Test Branch',
-      code: `BRANCH-${Date.now()}`,
-      address: 'Branch Address',
-    });
+    const branchRes = await api.post(
+      `/academics/companies/${companyId}/branches`,
+      {
+        name: 'FLOW4 Test Branch',
+        code: `BRANCH-${Date.now()}`,
+        address: 'Branch Address',
+      },
+    );
     expect(branchRes.status).toBe(201);
     branchId = branchRes.data.id;
 
@@ -75,15 +78,18 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
      * TEST INTENT: Verify financial records are immutable
      * ERP COMPLIANCE: Students with financial records cannot be deleted
      */
-    
+
     // Create fee demand for student
-    const demandRes = await api.post(`/finance/companies/${companyId}/fee-demands`, {
-      studentId,
-      amount: 5000,
-      dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-      monthYear: '2024-01',
-      description: 'Monthly fee for Jan 2024',
-    });
+    const demandRes = await api.post(
+      `/finance/companies/${companyId}/fee-demands`,
+      {
+        studentId,
+        amount: 5000,
+        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+        monthYear: '2024-01',
+        description: 'Monthly fee for Jan 2024',
+      },
+    );
     expect(demandRes.status).toBe(201);
     expect(demandRes.data.id).toBeDefined();
 
@@ -91,7 +97,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     const deleteRes = await api.delete(`/students/${studentId}`, {
       params: { companyId },
     });
-    
+
     // Verify deletion is REJECTED
     expect(deleteRes.status).toBe(409); // ConflictException
     expect(deleteRes.data.message).toContain('Cannot delete student');
@@ -103,7 +109,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
      * TEST INTENT: Payments are immutable audit trail records
      * ERP COMPLIANCE: Cannot delete students with payment history
      */
-    
+
     // Create a student without financial activity first
     const userRes = await api.post('/auth/users', {
       email: `student-payment-${Date.now()}@test.com`,
@@ -128,14 +134,17 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     const paymentTestStudentId = studentRes.data.id;
 
     // Record a fee payment for this student
-    const paymentRes = await api.post(`/finance/companies/${companyId}/fee-payments`, {
-      studentId: paymentTestStudentId,
-      amount: 5000,
-      paymentDate: new Date(),
-      paymentMethod: 'ONLINE',
-      transactionId: `TXN-${Date.now()}`,
-      remarks: 'Full payment for Jan 2024',
-    });
+    const paymentRes = await api.post(
+      `/finance/companies/${companyId}/fee-payments`,
+      {
+        studentId: paymentTestStudentId,
+        amount: 5000,
+        paymentDate: new Date(),
+        paymentMethod: 'ONLINE',
+        transactionId: `TXN-${Date.now()}`,
+        remarks: 'Full payment for Jan 2024',
+      },
+    );
     expect(paymentRes.status).toBe(201);
     feePaymentId = paymentRes.data.id;
 
@@ -143,7 +152,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     const deleteRes = await api.delete(`/students/${paymentTestStudentId}`, {
       params: { companyId },
     });
-    
+
     // Verify deletion is REJECTED
     expect(deleteRes.status).toBe(409);
     expect(deleteRes.data.message).toContain('Cannot delete student');
@@ -155,7 +164,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
      * TEST INTENT: Ledger entries form the audit trail
      * ERP COMPLIANCE: Cannot delete students with ledger history
      */
-    
+
     // Create a student for ledger test
     const userRes = await api.post('/auth/users', {
       email: `student-ledger-${Date.now()}@test.com`,
@@ -180,20 +189,23 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     const ledgerTestStudentId = studentRes.data.id;
 
     // Create ledger entry
-    const ledgerRes = await api.post(`/finance/companies/${companyId}/student-ledgers`, {
-      studentId: ledgerTestStudentId,
-      debit: 5000,
-      credit: 0,
-      description: 'Fee demand created',
-      transactionType: 'DEMAND',
-    });
+    const ledgerRes = await api.post(
+      `/finance/companies/${companyId}/student-ledgers`,
+      {
+        studentId: ledgerTestStudentId,
+        debit: 5000,
+        credit: 0,
+        description: 'Fee demand created',
+        transactionType: 'DEMAND',
+      },
+    );
     expect(ledgerRes.status).toBe(201);
 
     // Attempt deletion (SHOULD FAIL)
     const deleteRes = await api.delete(`/students/${ledgerTestStudentId}`, {
       params: { companyId },
     });
-    
+
     // Verify deletion is REJECTED
     expect(deleteRes.status).toBe(409);
     expect(deleteRes.data.message).toContain('Cannot delete student');
@@ -205,7 +217,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
      * TEST INTENT: Clean students (no financial activity) can be soft-deleted
      * ERP COMPLIANCE: Soft delete preserves student record for audit
      */
-    
+
     // Create a student with no financial activity
     const userRes = await api.post('/auth/users', {
       email: `student-clean-${Date.now()}@test.com`,
@@ -258,7 +270,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
      * TEST INTENT: Soft deletes are reversible if needed
      * ERP COMPLIANCE: Admin can restore deleted student records
      */
-    
+
     // Create a student to delete and restore
     const userRes = await api.post('/auth/users', {
       email: `student-restore-${Date.now()}@test.com`,
@@ -290,9 +302,13 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     expect(deleteRes.data.isActive).toBe(false);
 
     // Restore the student
-    const restoreRes = await api.put(`/students/${restoreStudentId}/restore`, {}, {
-      params: { companyId },
-    });
+    const restoreRes = await api.put(
+      `/students/${restoreStudentId}/restore`,
+      {},
+      {
+        params: { companyId },
+      },
+    );
     expect(restoreRes.status).toBe(200);
     expect(restoreRes.data.isActive).toBe(true);
     expect(restoreRes.data.deletedAt).toBeNull();
@@ -310,7 +326,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
      * TEST INTENT: Soft-deleted students' financial records don't cascade delete
      * ERP COMPLIANCE: Financial audit trail is immutable and permanent
      */
-    
+
     // Create student with financial activity
     const userRes = await api.post('/auth/users', {
       email: `student-audit-${Date.now()}@test.com`,
@@ -335,18 +351,24 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
     const auditStudentId = studentRes.data.id;
 
     // Create a fee demand (which prevents deletion)
-    const demandRes = await api.post(`/finance/companies/${companyId}/fee-demands`, {
-      studentId: auditStudentId,
-      amount: 5000,
-      dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-      monthYear: '2024-01',
-    });
+    const demandRes = await api.post(
+      `/finance/companies/${companyId}/fee-demands`,
+      {
+        studentId: auditStudentId,
+        amount: 5000,
+        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+        monthYear: '2024-01',
+      },
+    );
     const demandId = demandRes.data.id;
 
     // Verify financial records exist for active student
-    const activeFinanceRes = await api.get(`/finance/companies/${companyId}/fee-demands`, {
-      params: { studentId: auditStudentId },
-    });
+    const activeFinanceRes = await api.get(
+      `/finance/companies/${companyId}/fee-demands`,
+      {
+        params: { studentId: auditStudentId },
+      },
+    );
     expect(activeFinanceRes.status).toBe(200);
     expect(activeFinanceRes.data.length).toBeGreaterThan(0);
 
@@ -356,11 +378,14 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
       params: { companyId },
     });
     expect(deleteAttempt.status).toBe(409); // Should be rejected
-    
+
     // Verify financial record still exists and is still accessible
-    const demandCheckRes = await api.get(`/finance/companies/${companyId}/fee-demands/${demandId}`, {
-      params: { studentId: auditStudentId },
-    });
+    const demandCheckRes = await api.get(
+      `/finance/companies/${companyId}/fee-demands/${demandId}`,
+      {
+        params: { studentId: auditStudentId },
+      },
+    );
     expect(demandCheckRes.status).toEqual(expect.anything()); // Still exists
   });
 
@@ -375,7 +400,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
  * ========================================
  * FLOW 4: Architecture Summary
  * ========================================
- * 
+ *
  * TESTED SCENARIOS:
  * 1. ✅ Deletion REJECTED if fee demands exist (409 Conflict)
  * 2. ✅ Deletion REJECTED if fee payments exist (409 Conflict)
@@ -384,7 +409,7 @@ describe('FLOW 4: Cross-Module Integration (Soft-Delete & Data Immutability)', (
  * 5. ✅ Soft-deleted students can be restored
  * 6. ✅ Financial history is preserved and auditable
  * 7. ✅ Cascade deletes are NOT allowed for financial records
- * 
+ *
  * BEHAVIORAL RULES:
  * - Students CAN be soft-deleted only without financial records
  * - Financial records (payments, demands, ledger) NEVER cascade delete

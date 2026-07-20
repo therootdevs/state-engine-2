@@ -93,12 +93,14 @@ function getDocumentUrl(url: string) {
     return url;
   }
 
-  const API_URL =
-    process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
   return `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
 }
-function getStatus(profile: StudentProfile | null, document: DocumentDefinition) {
+function getStatus(
+  profile: StudentProfile | null,
+  document: DocumentDefinition,
+) {
   if (!profile) return 'missing' satisfies DocumentStatus;
   if (profile[document.verifiedKey]) return 'verified' satisfies DocumentStatus;
   if (profile[document.urlKey]) return 'pending' satisfies DocumentStatus;

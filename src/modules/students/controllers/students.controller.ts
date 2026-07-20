@@ -136,9 +136,9 @@ export class StudentsController {
   }
 
   @Get('documents/pending')
-async getPendingDocuments() {
-  return this.studentsService.getPendingDocuments();
-}
+  async getPendingDocuments() {
+    return this.studentsService.getPendingDocuments();
+  }
 
   @Get(':id')
   @Roles('ADMIN', 'HOD', 'FACULTY', 'STUDENT')
@@ -320,7 +320,12 @@ async getPendingDocuments() {
     @GetUserId() userId: string,
     @Body() dto: ConvertToAlumniDto,
   ) {
-    return this.studentsService.convertToAlumni(studentId, companyId, userId, dto);
+    return this.studentsService.convertToAlumni(
+      studentId,
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   @Post(':id/id-card-actions')
@@ -331,7 +336,12 @@ async getPendingDocuments() {
     @GetUserId() userId: string,
     @Body() dto: IdCardActionDto,
   ) {
-    return this.studentsService.logIdCardAction(studentId, companyId, userId, dto);
+    return this.studentsService.logIdCardAction(
+      studentId,
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   @Put(':id/disability-accommodation')
@@ -369,7 +379,12 @@ async getPendingDocuments() {
     @GetUserId() userId: string,
     @Body() dto: CreateHealthRecordDto,
   ) {
-    return this.studentsService.addHealthRecord(studentId, companyId, userId, dto);
+    return this.studentsService.addHealthRecord(
+      studentId,
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   @Get(':id/health-records')
@@ -464,7 +479,12 @@ async getPendingDocuments() {
     @GetUserId() userId: string,
     @Body() dto: CreateGrievanceDto,
   ) {
-    return this.studentsService.createGrievance(studentId, companyId, userId, dto);
+    return this.studentsService.createGrievance(
+      studentId,
+      companyId,
+      userId,
+      dto,
+    );
   }
 
   @Get(':id/grievances')
@@ -554,7 +574,9 @@ async getPendingDocuments() {
 
   @Post(':id/photo')
   @Roles('ADMIN', 'HOD')
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }),
+  )
   async uploadStudentPhoto(
     @Param('id') studentId: string,
     @GetCompanyId() companyId: string,
@@ -577,7 +599,9 @@ async getPendingDocuments() {
 
   @Post(':id/documents')
   @Roles('STUDENT', 'ADMIN', 'HOD')
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }),
+  )
   async uploadStudentDocument(
     @Param('id') studentId: string,
     @GetCompanyId() companyId: string,
@@ -628,10 +652,7 @@ async getPendingDocuments() {
   async verifyDocument(
     @Param('id') id: string,
     @Body() dto: VerifyDocumentDto,
-  ){
-    return this.studentsService.verifyDocument(
-      id,
-      dto.documentType,
-    )
+  ) {
+    return this.studentsService.verifyDocument(id, dto.documentType);
   }
 }

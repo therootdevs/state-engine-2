@@ -1,28 +1,17 @@
-export function compareOcrWithStudent(
-  ocr: any,
-  student: any,
-) {
+export function compareOcrWithStudent(ocr: any, student: any) {
   const normalize = (value: string | null | undefined) =>
     value?.toLowerCase().replace(/\s+/g, ' ').trim() ?? '';
 
   const comparison = {
     name:
       normalize(ocr.name) ===
-      normalize(
-        `${student.firstName ?? ''} ${student.lastName ?? ''}`,
-      ),
+      normalize(`${student.firstName ?? ''} ${student.lastName ?? ''}`),
 
-    dob:
-      ocr.dob ===
-      student.dateOfBirth?.toLocaleDateString('en-GB'),
+    dob: ocr.dob === student.dateOfBirth?.toLocaleDateString('en-GB'),
 
-    gender:
-      normalize(ocr.gender) ===
-      normalize(student.gender),
+    gender: normalize(ocr.gender) === normalize(student.gender),
 
-    aadhaar:
-      normalize(ocr.aadhar) ===
-      normalize(student.aadhaarNumber),
+    aadhaar: normalize(ocr.aadhar) === normalize(student.aadhaarNumber),
   };
 
   let score = 0;

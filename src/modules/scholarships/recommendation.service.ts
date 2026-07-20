@@ -8,8 +8,7 @@ export class RecommendationService {
         recommendation: 'HIGHLY_RECOMMENDED',
         priority: 'HIGH',
         color: 'GREEN',
-        message:
-          'Student satisfies almost every eligibility criterion.',
+        message: 'Student satisfies almost every eligibility criterion.',
       };
     }
 
@@ -18,8 +17,7 @@ export class RecommendationService {
         recommendation: 'RECOMMENDED',
         priority: 'MEDIUM',
         color: 'BLUE',
-        message:
-          'Student is eligible for this scholarship.',
+        message: 'Student is eligible for this scholarship.',
       };
     }
 
@@ -28,8 +26,7 @@ export class RecommendationService {
         recommendation: 'MANUAL_REVIEW',
         priority: 'LOW',
         color: 'ORANGE',
-        message:
-          'Some eligibility conditions require manual verification.',
+        message: 'Some eligibility conditions require manual verification.',
       };
     }
 
@@ -37,8 +34,7 @@ export class RecommendationService {
       recommendation: 'NOT_ELIGIBLE',
       priority: 'NONE',
       color: 'RED',
-      message:
-        'Student does not satisfy the eligibility criteria.',
+      message: 'Student does not satisfy the eligibility criteria.',
     };
   }
 }

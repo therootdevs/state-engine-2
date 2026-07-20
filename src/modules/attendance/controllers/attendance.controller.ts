@@ -321,7 +321,11 @@ export class AttendanceController {
     @GetCompanyId() companyId: string,
     @Body() dto: MarkOdAttendanceDto,
   ) {
-    return this.attendanceService.markOnDutyAttendance(sessionId, companyId, dto);
+    return this.attendanceService.markOnDutyAttendance(
+      sessionId,
+      companyId,
+      dto,
+    );
   }
 
   @Get('anomalies/proxy')

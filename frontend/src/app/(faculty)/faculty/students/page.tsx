@@ -32,7 +32,8 @@ export default function FacultyStudentsPage() {
   const { data: sections } = useApi<Section[]>(
     '/academics/sections?take=300&skip=0',
     {
-      staleTimeMs: 10000, refetchIntervalMs: 15000,
+      staleTimeMs: 10000,
+      refetchIntervalMs: 15000,
     },
   );
 
@@ -46,7 +47,8 @@ export default function FacultyStudentsPage() {
   const { data: payload, loading } = useApi<
     EnhancedStudentRow[] | { data?: EnhancedStudentRow[] }
   >(canStudentsView ? endpoint : null, {
-    staleTimeMs: 10000, refetchIntervalMs: 15000,
+    staleTimeMs: 10000,
+    refetchIntervalMs: 15000,
   });
 
   const students = Array.isArray(payload)
@@ -137,4 +139,3 @@ export default function FacultyStudentsPage() {
     </div>
   );
 }
-

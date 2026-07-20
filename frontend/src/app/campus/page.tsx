@@ -183,35 +183,27 @@ export default function CampusServicesPage() {
   );
   const { data: lmsMaterials, refetch: refetchMaterials } = useApi<
     LmsMaterial[]
-  >(
-    '/campus/lms/materials',
-  );
+  >('/campus/lms/materials');
   const { data: inventoryItems, refetch: refetchInventory } = useApi<
     InventoryItem[]
-  >(
-    '/campus/inventory/items',
-  );
+  >('/campus/inventory/items');
   const { data: mentorAssignments, refetch: refetchMentors } = useApi<
     MentorAssignment[]
-  >(
-    '/campus/mentoring/assignments',
-  );
+  >('/campus/mentoring/assignments');
   const { data: tnpJobs, refetch: refetchJobs } =
     useApi<TnpJobPosting[]>('/campus/tnp/jobs');
-  const { data: tnpApps } = useApi<TnpApplication[]>('/campus/tnp/applications');
+  const { data: tnpApps } = useApi<TnpApplication[]>(
+    '/campus/tnp/applications',
+  );
   const { data: hostelBlocks, refetch: refetchHostelBlocks } = useApi<
     HostelBlock[]
-  >(
-    '/campus/hostel/blocks',
-  );
+  >('/campus/hostel/blocks');
   const { data: hostelAllocations, refetch: refetchHostelAllocations } = useApi<
     HostelAllocation[]
   >('/campus/hostel/allocations');
   const { data: certRequests, refetch: refetchCerts } = useApi<
     CertificateRequest[]
-  >(
-    '/campus/certificates/requests',
-  );
+  >('/campus/certificates/requests');
 
   const { mutate: createFeedbackForm, loading: creatingFeedback } = useMutation<
     any,
@@ -256,14 +248,12 @@ export default function CampusServicesPage() {
   const [generatingIdCard, setGeneratingIdCard] = useState(false);
   const [loggingInventory, setLoggingInventory] = useState(false);
 
-  const safeArray = <T,>(value: T[] | { data?: T[] } | null | undefined): T[] =>
-    Array.isArray(value) ? value : value?.data || [];
+  const safeArray = <T,>(
+    value: T[] | { data?: T[] } | null | undefined,
+  ): T[] => (Array.isArray(value) ? value : value?.data || []);
 
   const hostels = safeArray<HostelBlock>(hostelBlocks);
-  const rooms = useMemo(
-    () => hostels.flatMap((b) => b.rooms || []),
-    [hostels],
-  );
+  const rooms = useMemo(() => hostels.flatMap((b) => b.rooms || []), [hostels]);
 
   const showSuccess = (message: string) =>
     setFeedback({ type: 'success', message });
@@ -669,7 +659,10 @@ export default function CampusServicesPage() {
                 <Select
                   value={inventoryLogForm.itemId}
                   onChange={(e) =>
-                    setInventoryLogForm((f) => ({ ...f, itemId: e.target.value }))
+                    setInventoryLogForm((f) => ({
+                      ...f,
+                      itemId: e.target.value,
+                    }))
                   }
                   options={[
                     { value: '', label: 'Select Item' },
@@ -683,7 +676,10 @@ export default function CampusServicesPage() {
                   placeholder="Action"
                   value={inventoryLogForm.action}
                   onChange={(e) =>
-                    setInventoryLogForm((f) => ({ ...f, action: e.target.value }))
+                    setInventoryLogForm((f) => ({
+                      ...f,
+                      action: e.target.value,
+                    }))
                   }
                 />
                 <Input

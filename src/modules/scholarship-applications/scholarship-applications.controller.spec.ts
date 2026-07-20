@@ -9,7 +9,9 @@ describe('ScholarshipApplicationsController', () => {
       controllers: [ScholarshipApplicationsController],
     }).compile();
 
-    controller = module.get<ScholarshipApplicationsController>(ScholarshipApplicationsController);
+    controller = module.get<ScholarshipApplicationsController>(
+      ScholarshipApplicationsController,
+    );
   });
 
   it('should be defined', () => {

@@ -63,7 +63,9 @@ async function run() {
       admissionDate: new Date(),
     });
     assertCondition(
-      /^STU-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+-\d{3}$/.test(studentIdentity.studentId),
+      /^STU-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+-\d{3}$/.test(
+        studentIdentity.studentId,
+      ),
       `Invalid student ID format: ${studentIdentity.studentId}`,
     );
     assertCondition(
@@ -163,4 +165,3 @@ run().catch((error) => {
   console.error('Identity test failed:', error);
   process.exit(1);
 });
-

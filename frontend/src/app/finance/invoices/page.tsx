@@ -40,14 +40,14 @@ interface FeeInvoice {
 }
 
 interface FeeInvoiceLine {
-    id: string;
-    amount: number;
-    paidAmount: number;
-    balanceAmount: number;
-    component?: {
-      code?: string;
-      name?: string;
-    };
+  id: string;
+  amount: number;
+  paidAmount: number;
+  balanceAmount: number;
+  component?: {
+    code?: string;
+    name?: string;
+  };
 }
 
 interface AgingResponse {
@@ -152,14 +152,12 @@ export default function FinanceInvoicesPage() {
   >('/finance/payments?approvalStatus=APPROVED&take=500&skip=0');
   const { data: aging } = useApi<AgingResponse>('/finance/aging/outstanding');
   const { data: jobs } = useApi<ReportJob[]>('/finance/reports/jobs');
-  const {
-    data: allocations,
-    refetch: refetchAllocations,
-  } = useApi<FeeAllocation[]>('/finance/allocations');
-  const {
-    data: creditNotes,
-    refetch: refetchCreditNotes,
-  } = useApi<FeeCreditNote[]>('/finance/credit-notes');
+  const { data: allocations, refetch: refetchAllocations } = useApi<
+    FeeAllocation[]
+  >('/finance/allocations');
+  const { data: creditNotes, refetch: refetchCreditNotes } = useApi<
+    FeeCreditNote[]
+  >('/finance/credit-notes');
 
   const { mutate: createInvoice, loading: creatingInvoice } = useMutation<
     any,
@@ -307,7 +305,10 @@ export default function FinanceInvoicesPage() {
         invoiceId: allocationInvoiceId,
         allocatedAmount: Number(allocationAmount),
       });
-      setNotice({ type: 'success', message: 'Allocation created successfully' });
+      setNotice({
+        type: 'success',
+        message: 'Allocation created successfully',
+      });
       setAllocationAmount('');
       await refetchInvoices();
       await refetchAllocations();
@@ -337,7 +338,10 @@ export default function FinanceInvoicesPage() {
         amount: Number(creditAmount),
         reason: creditReason.trim(),
       });
-      setNotice({ type: 'success', message: 'Credit note applied successfully' });
+      setNotice({
+        type: 'success',
+        message: 'Credit note applied successfully',
+      });
       setCreditAmount('');
       setCreditReason('');
       await refetchInvoices();
@@ -534,7 +538,8 @@ export default function FinanceInvoicesPage() {
                       {allocation.invoice?.invoiceNo || 'Invoice'}
                     </p>
                     <p className="text-neutral-700">
-                      Amount: {Number(allocation.allocatedAmount || 0).toLocaleString()}
+                      Amount:{' '}
+                      {Number(allocation.allocatedAmount || 0).toLocaleString()}
                     </p>
                   </div>
                 ))}

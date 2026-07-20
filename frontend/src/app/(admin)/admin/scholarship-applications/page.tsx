@@ -6,7 +6,10 @@ import { ToastManager } from '@/components/Alert';
 import { Button } from '@/components/Button';
 import { Card, CardBody, CardHeader } from '@/components/Card';
 import { Table } from '@/components/Table';
-import { EmptyState, ErrorState } from '@/features/scholarships/components/States';
+import {
+  EmptyState,
+  ErrorState,
+} from '@/features/scholarships/components/States';
 import { ReviewDialog } from '@/features/scholarships/components/ReviewDialog';
 import { StatusBadge } from '@/features/scholarships/components/StatusBadge';
 import { SummaryCards } from '@/features/scholarships/components/SummaryCards';
@@ -37,7 +40,12 @@ interface ApplicationTableRow extends ScholarshipApplication {
   actionLabel: string;
 }
 
-const STATUS_FILTERS: StatusFilter[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
+const STATUS_FILTERS: StatusFilter[] = [
+  'ALL',
+  'PENDING',
+  'APPROVED',
+  'REJECTED',
+];
 
 export default function AdminScholarshipApplicationsPage() {
   const [query, setQuery] = useState('');
@@ -56,8 +64,10 @@ export default function AdminScholarshipApplicationsPage() {
     () => ({
       eligible: 0,
       applied: applications.length,
-      approved: applications.filter((item) => item.status === 'APPROVED').length,
-      rejected: applications.filter((item) => item.status === 'REJECTED').length,
+      approved: applications.filter((item) => item.status === 'APPROVED')
+        .length,
+      rejected: applications.filter((item) => item.status === 'REJECTED')
+        .length,
       pending: applications.filter((item) => item.status === 'PENDING').length,
       total: applications.length,
     }),
@@ -69,10 +79,16 @@ export default function AdminScholarshipApplicationsPage() {
 
     return applications.filter((application) => {
       const studentName = getStudentName(application).toLowerCase();
-      const registrationNo = String(application.student?.registrationNo || '').toLowerCase();
-      const scholarshipName = String(application.scholarship?.name || '').toLowerCase();
+      const registrationNo = String(
+        application.student?.registrationNo || '',
+      ).toLowerCase();
+      const scholarshipName = String(
+        application.scholarship?.name || '',
+      ).toLowerCase();
       const category = String(
-        application.student?.category || application.scholarship?.eligibleCategory || '',
+        application.student?.category ||
+          application.scholarship?.eligibleCategory ||
+          '',
       ).toLowerCase();
       const matchesStatus =
         statusFilter === 'ALL' || application.status === statusFilter;
@@ -203,12 +219,16 @@ export default function AdminScholarshipApplicationsPage() {
               <select
                 id="scholarship-status-filter"
                 value={statusFilter}
-                onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
+                onChange={(event) =>
+                  setStatusFilter(event.target.value as StatusFilter)
+                }
                 className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               >
                 {STATUS_FILTERS.map((status) => (
                   <option key={status} value={status}>
-                    {status === 'ALL' ? 'All statuses' : status.charAt(0) + status.slice(1).toLowerCase()}
+                    {status === 'ALL'
+                      ? 'All statuses'
+                      : status.charAt(0) + status.slice(1).toLowerCase()}
                   </option>
                 ))}
               </select>
