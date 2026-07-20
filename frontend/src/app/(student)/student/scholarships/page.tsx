@@ -25,8 +25,14 @@ export default function ScholarshipsPage() {
     useStudentScholarships();
   const applyMutation = useApplyForScholarship(studentId);
 
-  const eligibleScholarships = eligibleQuery.data || [];
-  const applications = applicationsQuery.data || [];
+  const eligibleScholarships = useMemo(
+    () => eligibleQuery.data || [],
+    [eligibleQuery.data],
+  );
+  const applications = useMemo(
+    () => applicationsQuery.data || [],
+    [applicationsQuery.data],
+  );
   const appliedScholarshipIds = useMemo(
     () => new Set(applications.map((application) => application.scholarshipId)),
     [applications],
@@ -184,4 +190,3 @@ export default function ScholarshipsPage() {
     </div>
   );
 }
-

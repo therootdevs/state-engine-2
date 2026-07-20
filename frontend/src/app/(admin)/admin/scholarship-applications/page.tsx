@@ -47,7 +47,10 @@ export default function AdminScholarshipApplicationsPage() {
   const applicationsQuery = useScholarshipApplications();
   const reviewMutation = useReviewScholarshipApplication();
 
-  const applications = applicationsQuery.data || [];
+  const applications = useMemo(
+    () => applicationsQuery.data || [],
+    [applicationsQuery.data],
+  );
 
   const summary = useMemo<ScholarshipSummary>(
     () => ({
@@ -271,4 +274,3 @@ export default function AdminScholarshipApplicationsPage() {
     </div>
   );
 }
-
